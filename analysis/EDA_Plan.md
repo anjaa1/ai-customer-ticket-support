@@ -79,6 +79,8 @@ Metadaten im Ordner `0. DataDefinition/`, die wir zusätzlich auswerten:
 
 ### 4.1 Schritte
 
+**Umsetzung:** Die Schritte 1–7 erledigt `uv run python -m jira_eda.setup_data --zip "<Pfad zur Zip>"` mit [docker-compose.yml](docker-compose.yml) (siehe README). Die Befehle unten zeigen, was das Skript im Kern tut.
+
 1. Archivdatei aus der Zip in einen eigenen Ordner außerhalb des Repositorys entpacken, z. B. `C:\jira-dump\` (5,5 GB).
 2. MongoDB-Container starten. Das offizielle Image `mongo` enthält `mongorestore`.
    ```bash

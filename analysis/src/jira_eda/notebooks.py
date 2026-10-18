@@ -19,13 +19,13 @@ NB = [
     ("00_datenzugang", "a00_access", "Datenzugang und Export", "Collect Initial Data",
      """Nur die Collection `Jira` wird aus dem MongoDB-Dump wiederhergestellt und ohne Feldverlust nach Parquet exportiert.
 
-**Einmalige Schritte (eine Person im Team):**
+**Einmalig (eine Person im Team), im Ordner `analysis/`:**
 
 ```bash
-docker run -d --name jira-mongo -p 27017:27017 -v C:/jira-dump:/dump -v jira-mongo-data:/data/db mongo:7.0
-docker exec jira-mongo mongorestore --gzip --archive=/dump/mongodump-JiraReposAnon.archive --nsInclude "JiraReposAnon.Jira"
-uv run python -m jira_eda.export
+uv run python -m jira_eda.setup_data --zip "<Pfad zu 2025-06-23 ThePublicJiraDataset.zip>"
 ```
+
+Das Skript entpackt Archiv und Metadaten aus der Zip, startet MongoDB über `docker-compose.yml`, stellt nur `JiraReposAnon.Jira` wieder her (274.545 Dokumente) und exportiert nach `data/parquet/`.
 
 Danach braucht niemand MongoDB. Dieses Notebook vergleicht die Anzahlen in MongoDB und Parquet."""),
     ("01_schema", "a01_schema", "Schema und Feldabdeckung", "Describe Data",

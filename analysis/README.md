@@ -26,15 +26,36 @@ cd analysis
 uv sync
 ```
 
-Die Daten liegen nicht im Repository (Größe, Lizenz CC BY 4.0). Die Parquet-Dateien gehören nach `analysis/data/parquet/` und kommen aus dem gemeinsamen Datenordner des Teams. Wer sie neu erzeugen will, braucht Docker und den Dump von [Zenodo 15719919](https://zenodo.org/records/15719919) (siehe Notebook 00):
+### Daten
+
+Die Daten liegen nicht im Repository (Größe, Lizenz CC BY 4.0). Es gibt zwei Wege:
+
+1. **Fertige Parquet-Dateien** aus dem gemeinsamen Datenordner des Teams nach `analysis/data/parquet/` und `analysis/data/metadata/` kopieren. Kein Docker nötig.
+2. **Selbst erzeugen.** Dafür braucht man Docker Desktop und die Zip `2025-06-23 ThePublicJiraDataset.zip` von [Zenodo 15719919](https://zenodo.org/records/15719919) (5,8 GB):
+
+   ```bash
+   uv run python -m jira_eda.setup_data --zip "<Pfad zur Zip>"
+   ```
+
+   Das Skript entpackt das MongoDB-Archiv nach `data/dump/` und die Metadaten nach `data/metadata/`. Danach startet es MongoDB über [docker-compose.yml](docker-compose.yml) und stellt nur die Collection `Jira` wieder her (274.545 Dokumente, geprüft). Zum Schluss exportiert es nach `data/parquet/`. Das dauert insgesamt etwa 15–20 Minuten und braucht rund 15 GB freien Speicher. Ein erneuter Aufruf überspringt erledigte Schritte.
+
+   | Option | Wirkung |
+   |---|---|
+   | `--stop` | Container am Ende stoppen |
+   | `--skip-export` | nur bis zur MongoDB, kein Parquet-Export |
+   | `--force-export` | Parquet-Dateien neu erzeugen |
+
+   Läuft schon etwas auf Port 27017, setzt man vorher `JIRA_MONGO_PORT` (z. B. `27018`). Den Containernamen ändert `JIRA_MONGO_CONTAINER`.
+
+Den Container danach stoppen oder samt Datenbank entfernen:
 
 ```bash
-docker run -d --name jira-mongo -p 27017:27017 -v C:/jira-dump:/dump -v jira-mongo-data:/data/db mongo:7.0
-docker exec jira-mongo mongorestore --gzip --archive=/dump/mongodump-JiraReposAnon.archive --nsInclude "JiraReposAnon.Jira"
-uv run python -m jira_eda.export
+docker compose stop
 ```
 
-Die Metadaten unter `data/metadata/` stammen aus dem Ordner `0. DataDefinition` derselben Zip-Datei.
+```bash
+docker compose down -v
+```
 
 ## Notebooks ausführen
 
