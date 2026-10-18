@@ -1,0 +1,298 @@
+{
+ "id": "10_domain",
+ "title": "Domänentransfer zu Customer Support",
+ "crisp": "Explore Data",
+ "bezug": [
+  "P7"
+ ],
+ "frage": "Wie gut lassen sich Ergebnisse aus einem öffentlichen Bug- und Feature-Tracker auf Customer Support übertragen?",
+ "metrics": [
+  {
+   "key": "mapped_share",
+   "label": "Issues mit Entsprechung im Customer Support",
+   "value": 99.1,
+   "unit": "%",
+   "note": "Annahme-Zuordnung"
+  },
+  {
+   "key": "support_request",
+   "label": "Echte Support Requests",
+   "value": 2438,
+   "unit": "Issues",
+   "note": ""
+  },
+  {
+   "key": "types_mapped",
+   "label": "Issue-Typen mit Entsprechung",
+   "value": "4 von 10",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "staff_accounts",
+   "label": "Konten mit Bearbeiterrolle",
+   "value": 4024,
+   "unit": "",
+   "note": "ändern Status, Lösung, Komponente … an fremden Tickets oder sind Assignee"
+  },
+  {
+   "key": "uuid_overlap",
+   "label": "Reporter-UUIDs, die auch als Änderungsautor vorkommen",
+   "value": 80.7,
+   "unit": "%",
+   "note": "Prüft, ob die Anonymisierung personenübergreifend konsistent ist"
+  },
+  {
+   "key": "reported_by_staff",
+   "label": "Issues von Reportern mit Bearbeiterrolle (Näherung „intern“)",
+   "value": 58.1,
+   "unit": "%",
+   "note": "Bearbeiterrolle = ändert Status, Lösung, Komponente, Priorität, Typ oder Assignee an fremden Tickets oder ist Assignee"
+  },
+  {
+   "key": "tech_stack",
+   "label": "Beschreibungen mit Stacktrace",
+   "value": 4.1,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "tech_code",
+   "label": "Beschreibungen mit Code-Block",
+   "value": 11.0,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "data_age",
+   "label": "Letztes Issue im Datensatz",
+   "value": "2022-01-05",
+   "unit": "",
+   "note": "Download Januar 2022"
+  }
+ ],
+ "charts": [
+  {
+   "id": "10_domain_themes",
+   "title": "Issue-Typen nach Themen der Datensatz-Autoren",
+   "kind": "barh",
+   "x": [
+    "Requirements",
+    "Maintenance",
+    "Development",
+    "User Support",
+    "Other"
+   ],
+   "series": [
+    {
+     "name": "Anteil Issues (%)",
+     "y": [
+      50.4,
+      47.8,
+      0.9,
+      0.9,
+      0.0
+     ]
+    }
+   ],
+   "caption": "Quelle: jira_issuetype_thematic_analysis.json (Montgomery et al. 2022).",
+   "xlabel": "Anteil in %",
+   "ylabel": ""
+  },
+  {
+   "id": "10_domain_support_cat",
+   "title": "Zuordnung zu Support-Kategorien (Annahme)",
+   "kind": "barh",
+   "x": [
+    "Funktionswunsch / Feedback",
+    "Störung / Fehlermeldung",
+    "ohne Entsprechung (interne Entwicklung)",
+    "Anfrage / Service Request",
+    "Sicherheitsmeldung"
+   ],
+   "series": [
+    {
+     "name": "Anteil Issues (%)",
+     "y": [
+      50.4,
+      47.7,
+      0.9,
+      0.9,
+      0.0
+     ]
+    }
+   ],
+   "caption": "Annahme der Autoren dieser EDA; vom Team zu prüfen.",
+   "xlabel": "Anteil in %",
+   "ylabel": ""
+  },
+  {
+   "id": "10_domain_outcomes",
+   "title": "Ergebnisse, übersetzt in Support-Begriffe (Annahme)",
+   "kind": "barh",
+   "x": [
+    "Fehler behoben",
+    "Abgelehnt",
+    "offen",
+    "Duplikat",
+    "Keine Rückmeldung",
+    "Anfrage beantwortet",
+    "sonstige",
+    "Nicht reproduzierbar",
+    "Weitergeleitet"
+   ],
+   "series": [
+    {
+     "name": "Anteil Issues (%)",
+     "y": [
+      28.7,
+      23.7,
+      21.1,
+      9.0,
+      5.8,
+      5.0,
+      4.5,
+      1.3,
+      1.0
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Anteil in %",
+   "ylabel": ""
+  },
+  {
+   "id": "10_domain_staff_type",
+   "title": "Reporter mit Bearbeiterrolle je Typ",
+   "kind": "stackedh",
+   "x": [
+    "Suggestion",
+    "Bug",
+    "Sub-task",
+    "Support Request",
+    "Public Security Vulnerability"
+   ],
+   "series": [
+    {
+     "name": "Bearbeiterrolle",
+     "y": [
+      54.8,
+      61.8,
+      92.2,
+      1.8,
+      100.0
+     ]
+    },
+    {
+     "name": "nur Reporter",
+     "y": [
+      45.2,
+      38.2,
+      7.8,
+      98.2,
+      0.0
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Anteil in %",
+   "ylabel": ""
+  }
+ ],
+ "tables": [
+  {
+   "id": "10_domain_support_fields",
+   "title": "Typische Support-Felder im Datensatz",
+   "caption": "Suche über Feldnamen der Instanz; „ja“ = Füllgrad ≥ 10 %.",
+   "columns": [
+    "support_feld",
+    "vorhanden",
+    "bestes_feld",
+    "füllgrad_%"
+   ],
+   "rows": [
+    [
+     "Kanal (E-Mail, Telefon, Portal)",
+     "nein",
+     "—",
+     0.0
+    ],
+    [
+     "SLA / Zielzeiten",
+     "nein",
+     "—",
+     0.0
+    ],
+    [
+     "Kunde / Organisation / Segment",
+     "kaum",
+     "Splunk query to find customers impacted by this bug (customfield_17830)",
+     0.0
+    ],
+    [
+     "Request Type (Service-Katalog)",
+     "nein",
+     "—",
+     0.0
+    ],
+    [
+     "Kundenzufriedenheit (CSAT)",
+     "nein",
+     "—",
+     0.0
+    ],
+    [
+     "Kosten / Aufwand",
+     "kaum",
+     "Σ Time Spent (aggregatetimespent)",
+     1.9
+    ],
+    [
+     "Schweregrad / Auswirkung",
+     "ja",
+     "Symptom Severity (customfield_17130)",
+     20.7
+    ],
+    [
+     "Support-Referenzen (Anzahl Kundenfälle)",
+     "ja",
+     "Support reference count (customfield_10610)",
+     17.3
+    ]
+   ],
+   "n_total": 8
+  }
+ ],
+ "befunde": [
+  {
+   "text": "99 % der Issues haben eine plausible Entsprechung im Customer Support (Annahme-Zuordnung). Echte Support Requests sind mit 2.438 Issues selten.",
+   "klassen": [
+    "P7"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "58 % der Issues stammen von Reportern, die auch Bearbeiterrollen haben (Näherung für intern erstellte Tickets). Ein Customer-Support-System enthält überwiegend Kundentickets.",
+   "klassen": [
+    "P7"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Es fehlen typische Support-Felder: Kanal (E-Mail, Telefon, Portal), SLA / Zielzeiten, Kunde / Organisation / Segment, Request Type (Service-Katalog), Kundenzufriedenheit (CSAT), Kosten / Aufwand. Kennzahlen zu Kanal, SLA und Kosten müssen aus externen Annahmen kommen.",
+   "klassen": [
+    "P7",
+    "P6"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Übertragbar sind: Textklassifikation nach Typ und Produkt, Routing auf Teams/Komponenten, Duplikaterkennung, Messung von Umklassifizierungen. Nicht übertragbar sind: Bearbeitungszeiten, Prioritätslogik eines Herstellers, Kundensprache (die Texte sind technischer als typische Kundenanfragen).",
+   "klassen": [
+    "P7"
+   ],
+   "art": "Bewertung"
+  }
+ ],
+ "extra": {}
+}

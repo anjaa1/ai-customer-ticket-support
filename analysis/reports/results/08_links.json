@@ -1,0 +1,263 @@
+{
+ "id": "08_links",
+ "title": "Issue-Links und Duplikate",
+ "crisp": "Explore Data",
+ "bezug": [
+  "P1",
+  "P4",
+  "P7"
+ ],
+ "frage": "Wie sind Tickets verknüpft, und wie groß ist der Anteil an Duplikaten?",
+ "metrics": [
+  {
+   "key": "n_links",
+   "label": "Link-Einträge (aus Sicht beider Issues)",
+   "value": 202376,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "with_link",
+   "label": "Issues mit mindestens einem Link",
+   "value": 46.3,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "external",
+   "label": "Links auf Issues außerhalb der Collection",
+   "value": 1.1,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "dup_res",
+   "label": "Issues mit Lösung „Duplicate“",
+   "value": 9.0,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "dup_link",
+   "label": "Issues mit Duplikat-Link",
+   "value": 12.5,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "dup_res_with_link",
+   "label": "„Duplicate“-Lösungen mit Duplikat-Link",
+   "value": 73.0,
+   "unit": "%",
+   "note": "Anteil, bei dem das Original verlinkt ist"
+  },
+  {
+   "key": "clone_issues",
+   "label": "Issues mit Klon-Link",
+   "value": 2.1,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "deg_median",
+   "label": "Median Links je verlinktem Issue",
+   "value": 1.0,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "deg_max",
+   "label": "Maximum Links eines Issues",
+   "value": 90,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "cc_max",
+   "label": "Größte verbundene Gruppe",
+   "value": 15132,
+   "unit": "Issues",
+   "note": ""
+  }
+ ],
+ "charts": [
+  {
+   "id": "08_links_types",
+   "title": "Link-Typen (eindeutige Links, Kategorie laut Datensatz-Mapping)",
+   "kind": "barh",
+   "x": [
+    "Relate",
+    "Duplicate",
+    "Detail",
+    "Clone",
+    "Incorporate",
+    "Cause",
+    "Block",
+    "Derive",
+    "Supercede",
+    "Breaks",
+    "Bonfire Testing",
+    "Split",
+    "Depend",
+    "Fix",
+    "Follow"
+   ],
+   "series": [
+    {
+     "name": "Links",
+     "y": [
+      65062,
+      22867,
+      3565,
+      3075,
+      2570,
+      1875,
+      1087,
+      561,
+      513,
+      399,
+      240,
+      193,
+      168,
+      78,
+      50
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Links",
+   "ylabel": ""
+  },
+  {
+   "id": "08_links_dup_type",
+   "title": "Anteil „Duplicate“ je Typ",
+   "kind": "bar",
+   "x": [
+    "Suggestion",
+    "Bug",
+    "Support Request"
+   ],
+   "series": [
+    {
+     "name": "Lösung Duplicate (%)",
+     "y": [
+      8.4,
+      9.9,
+      2.3
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "",
+   "ylabel": "Anteil in %"
+  },
+  {
+   "id": "08_links_dup_year",
+   "title": "Anteil „Duplicate“ je Erstelljahr",
+   "kind": "line",
+   "x": [
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "series": [
+    {
+     "name": "Duplicate (%)",
+     "y": [
+      11.0,
+      12.2,
+      10.0,
+      9.9,
+      7.1,
+      7.5,
+      8.9,
+      11.4,
+      11.8,
+      11.1,
+      11.8,
+      9.9,
+      6.8,
+      6.1,
+      4.8,
+      3.9,
+      2.9,
+      0.0
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "",
+   "ylabel": "Anteil in %"
+  },
+  {
+   "id": "08_links_cc",
+   "title": "Größe verbundener Ticket-Gruppen",
+   "kind": "bar",
+   "x": [
+    "2",
+    "3–4",
+    "5–9",
+    "10–49",
+    "≥ 50"
+   ],
+   "series": [
+    {
+     "name": "Gruppen",
+     "y": [
+      32056,
+      5721,
+      2213,
+      843,
+      31
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Issues pro Gruppe",
+   "ylabel": "Gruppen"
+  }
+ ],
+ "tables": [],
+ "befunde": [
+  {
+   "text": "9,0 % der Issues sind als „Duplicate“ geschlossen; bei 73 % davon ist das Original verlinkt. Damit gibt es gelabelte Paare für eine Duplikaterkennung.",
+   "klassen": [
+    "P1",
+    "P4"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "46 % der Issues sind verlinkt; die häufigste Kategorie ist „Relate“. Nur 2,1 % der Issues haben einen Klon-Link. Die Server/Cloud-Zwillinge aus Notebook 02 sind also überwiegend nicht verlinkt und nur über die gemeinsame Ticketnummer erkennbar.",
+   "klassen": [
+    "P7",
+    "P1"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Duplikate gehören vor einer Modellierung in denselben Split wie ihr Original, sonst lernt ein Modell Texte auswendig.",
+   "klassen": [
+    "P1",
+    "P3"
+   ],
+   "art": "Bewertung"
+  }
+ ],
+ "extra": {}
+}
