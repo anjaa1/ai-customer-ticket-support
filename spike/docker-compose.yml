@@ -1,0 +1,45 @@
+# Spike: alle Verfahren einmal auf allen Aufgaben.
+# Pfade kommen aus .env (Vorlage: .env.example). Aufruf siehe README.md.
+services:
+  worker:
+    build: .
+    image: spike-worker:latest
+    environment:
+      SPIKE_DATA: /data
+      SPIKE_WORK: /work
+      SPIKE_PROMPTS: /app/prompts
+      OLLAMA_URL: http://llm:11434
+      LAYA_BASE: /laya/laya-base-7b928d8
+    volumes:
+      - ${JIRA_DATA_DIR:?JIRA_DATA_DIR in .env setzen}:/data:ro   # analysis/data (parquet/, metadata/)
+      - ./work:/work                                             # Datensätze, Ergebnisse, Checkpoints
+      - ./src:/app/src                                           # Code live, ohne Neubau
+      - ./prompts:/app/prompts
+      - ${LAYA_CHECKPOINTS:?LAYA_CHECKPOINTS in .env setzen}:/laya:ro
+      - spike-hf-cache:/cache
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+    depends_on: [llm]
+
+  llm:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_KEEP_ALIVE: 5m
+      OLLAMA_NUM_PARALLEL: "1"        # eine Anfrage zur Zeit (Hardware schonen)
+      OLLAMA_MAX_LOADED_MODELS: "1"   # nie zwei LLMs gleichzeitig im GPU-Speicher
+    volumes:
+      - spike-ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+
+volumes:
+  spike-hf-cache:
+    external: true
+  spike-ollama:
+    external: true
