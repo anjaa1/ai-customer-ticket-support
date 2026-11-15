@@ -24,7 +24,7 @@ from .retrieval import evaluate, load
 DEVICE = "cuda"
 
 
-def train_pairs(corpus: pd.DataFrame, X: np.ndarray, rng) -> list[tuple[str, str, float]]:
+def train_pairs(corpus: pd.DataFrame, X: np.ndarray, rng, neg_from: int = 0, neg_to: int = 4) -> list[tuple[str, str, float]]:
     links = pd.read_parquet(C.PARQUET / "issuelinks.parquet", columns=["issue_key", "type_name", "linked_key"])
     links = links[links["type_name"] == "Duplicate"]
     core = pd.read_parquet(C.PARQUET / "issues_core.parquet", columns=["key", "resolution"]).drop_duplicates("key")
@@ -43,18 +43,27 @@ def train_pairs(corpus: pd.DataFrame, X: np.ndarray, rng) -> list[tuple[str, str
         pairs.append((txt[q], txt[t], 1.0))
         s = X @ X[q]
         s[(cre >= cre[q]) | (gid == gid[q]) | (gid == gid[t])] = -1
-        for j in np.argpartition(-s, 4)[:4]:
+        top = np.argpartition(-s, neg_to)[:neg_to]
+        top = top[np.argsort(-s[top])][neg_from:]
+        for j in (rng.choice(top, 4, replace=False) if len(top) > 4 else top):
             pairs.append((txt[q], txt[j], 0.0))
     rng.shuffle(pairs)
     return pairs
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--neg-from", type=int, default=0, help="Negative aus den Dense-Rängen ab hier (V6: 0, V6b: 10)")
+    ap.add_argument("--neg-to", type=int, default=4)
+    ap.add_argument("--epochs", type=int, default=1)
+    ap.add_argument("--name", default="ce_ft")
+    args = ap.parse_args()
     t0 = time.time()
     rng = np.random.default_rng(C.SEED)
     q, corpus = load()
     X = np.load(C.WORK / "emb" / "E3_corpus.npy")
-    pairs = train_pairs(corpus, X, rng)
+    pairs = train_pairs(corpus, X, rng, args.neg_from, args.neg_to)
     print(f"V6: {len(pairs)} Trainingspaare ({sum(p[2] for p in pairs):.0f} positiv)", flush=True)
     tok = AutoTokenizer.from_pretrained(C.CROSS_ENCODER)
     model = AutoModelForSequenceClassification.from_pretrained(C.CROSS_ENCODER).to(DEVICE)
@@ -62,6 +71,7 @@ def main():
     lossf = torch.nn.BCEWithLogitsLoss()
     model.train()
     bs = 32
+    pairs = pairs * args.epochs
     for b in range(0, len(pairs), bs):
         a, c, y = zip(*pairs[b:b + bs])
         enc = tok(list(a), list(c), truncation=True, max_length=384, padding=True, return_tensors="pt").to(DEVICE)
@@ -80,13 +90,13 @@ def main():
             s = model(**enc).logits.view(-1).float().cpu().numpy()
             o = np.argsort(-s)
             ranked.append((idx[o], s[o]))
-    res = {"task": "E3", "method": "ce_ft", "laufzeit_s": round(time.time() - t0, 1),
-           "info": {"basis": C.CROSS_ENCODER, "trainingspaare": len(pairs), "epochen": 1, "lr": 2e-5,
-                    "negative": "4 ähnlichste ältere Tickets laut Dense-Suche je positivem Paar"},
+    res = {"task": "E3", "method": args.name, "laufzeit_s": round(time.time() - t0, 1),
+           "info": {"basis": C.CROSS_ENCODER, "trainingspaare": len(pairs) // args.epochs, "epochen": args.epochs, "lr": 2e-5,
+                    "negative": f"4 zufällige aus den Dense-Rängen {args.neg_from + 1}–{args.neg_to} je positivem Paar"},
            "alle": evaluate(q, corpus, ranked),
            "test": evaluate(q[q.split == "test"].reset_index(drop=True), corpus, [r for r, s in zip(ranked, q["split"]) if s == "test"])}
-    (C.RESULTS / "E3" / "ce_ft.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
-    print("E3/ce_ft:", res["alle"], flush=True)
+    (C.RESULTS / "E3" / f"{args.name}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"E3/{args.name}:", res["alle"], flush=True)
 
 
 if __name__ == "__main__":
