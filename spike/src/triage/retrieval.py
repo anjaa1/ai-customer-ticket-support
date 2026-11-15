@@ -54,12 +54,24 @@ def score_tfidf(q, corpus, M):
     return out
 
 
-def score_bm25(q, corpus, M):
-    from rank_bm25 import BM25Okapi
-    import re
-    tok = lambda s: re.findall(r"[a-z0-9]+", s.lower())
-    bm = BM25Okapi([tok(t) for t in corpus["txt"]])
-    return [topk(bm.get_scores(tok(t)), M[i]) for i, t in enumerate(q["txt"])]
+def score_bm25(q, corpus, M, k1=1.5, b=0.75):
+    """BM25 Okapi (gleiche Formel und Parameter wie rank_bm25.BM25Okapi) als Sparse-Matrix.
+    rank_bm25 rechnet je Abfrage in einer Python-Schleife über alle Dokumente (Stunden bei 274.000 Tickets)."""
+    from scipy import sparse
+    from sklearn.feature_extraction.text import CountVectorizer
+    cv = CountVectorizer(token_pattern=r"[a-z0-9]+", lowercase=True)
+    tf = cv.fit_transform(corpus["txt"]).tocsc().astype(np.float32)
+    n = tf.shape[0]
+    dl = np.asarray(tf.sum(1)).ravel()
+    df = np.diff(tf.indptr)
+    idf = np.log((n - df + 0.5) / (df + 0.5))
+    idf = np.where(idf < 0, 0.25 * idf[idf > 0].mean(), idf)  # wie rank_bm25: negative IDF durch epsilon * mittlere IDF
+    tf = tf.tocoo()
+    denom = tf.data + k1 * (1 - b + b * dl[tf.row] / dl.mean())
+    W = sparse.csr_matrix((tf.data * (k1 + 1) / denom * idf[tf.col], (tf.row, tf.col)), shape=tf.shape)
+    Q = cv.transform(q["txt"])  # Häufigkeit des Begriffs in der Abfrage zählt wie in rank_bm25 mehrfach
+    S = (Q @ W.T).toarray() if len(q) * n < 2e8 else None
+    return [topk((S[i] if S is not None else (Q[i] @ W.T).toarray().ravel()), M[i]) for i in range(len(q))]
 
 
 def score_dense(q, corpus, M):
@@ -150,8 +162,14 @@ def main():
     out_dir = C.RESULTS / "E3"
     out_dir.mkdir(parents=True, exist_ok=True)
     cache = {}
+    rank_dir = C.WORK / "emb"
 
     def get(name):
+        """Ranglisten werden auf Platte gespeichert, damit parallele Prozesse sie wiederverwenden (z. B. hybrid aus bm25 + dense)."""
+        f = rank_dir / f"E3_rank_{name.replace('@', '_')}.pkl"
+        if name not in cache and f.exists():
+            import pickle
+            cache[name], cache[name + ":s"], cache[name + ":info"] = pickle.loads(f.read_bytes())
         if name not in cache:
             t0 = time.time()
             if name == "tfidf": cache[name] = score_tfidf(q, corpus, M)
@@ -163,6 +181,9 @@ def main():
                 cache[name], extra = rerank_llm(q, corpus, get("hybrid"), name.split("@")[1])
                 cache[name + ":info"] = extra
             cache[name + ":s"] = round(time.time() - t0, 1)
+            import pickle
+            rank_dir.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(pickle.dumps((cache[name], cache[name + ":s"], cache.get(name + ":info", {}))))
         return cache[name]
 
     for m in args.method.split(","):

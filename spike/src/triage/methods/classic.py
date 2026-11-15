@@ -110,7 +110,7 @@ class LGBM(Method):
     def _X(self, df, fit=False):
         T = self.vec.fit_transform(tfidf_text(df)) if fit else self.vec.transform(tfidf_text(df))
         Z = self.svd.fit_transform(T) if fit else self.svd.transform(T)
-        F = df[FEAT].to_numpy(dtype=float)
+        F = df[FEAT].to_numpy(dtype=float, copy=True)
         F[:, :2] = np.log1p(F[:, :2])
         return np.hstack([Z, F])
 

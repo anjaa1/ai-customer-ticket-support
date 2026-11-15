@@ -24,7 +24,7 @@ def chat_json(backend: str, system: str, user: str, schema: dict) -> tuple[dict,
     cfg = C.LLM_BACKENDS[backend]
     if cfg["kind"] == "ollama":
         body = {"model": cfg["model"], "stream": False, "think": False, "format": schema,
-                "options": {"temperature": 0, "num_ctx": 6144, "seed": C.SEED},
+                "options": {"temperature": 0, "num_ctx": 4096, "seed": C.SEED},
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         for attempt in range(4):
             try:
@@ -116,3 +116,21 @@ METHODS = {}
 for b in C.LLM_BACKENDS:
     METHODS[f"L1@{b}"] = (lambda t, b=b: LLM(t, b))
     METHODS[f"L2@{b}"] = (lambda t, b=b: LLMFewShot(t, b))
+
+
+class LLMBaseRate(LLM):
+    """L3 (Folgeversuch V7): wie L1, zusätzlich die Häufigkeit jeder Klasse im Training im Prompt."""
+    variante = "L3"
+
+    def options_text(self, train):
+        share = train["y"].value_counts(normalize=True)
+        lines = []
+        for c in self.classes_:
+            desc = self.task.describe(c)
+            head = f"- {c}: {desc}" if desc != c else f"- {c}"
+            lines.append(f"{head} (about {share.get(c, 0) * 100:.0f} % of past tickets)")
+        return "\n".join(lines) + "\nMost tickets belong to the most frequent option; choose a rarer option only if the text clearly supports it."
+
+
+for b in C.LLM_BACKENDS:
+    METHODS[f"L3@{b}"] = (lambda t, b=b: LLMBaseRate(t, b))
