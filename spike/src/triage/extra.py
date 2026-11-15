@@ -236,7 +236,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--v", required=True)
     for v in ap.parse_args().v.split(","):
-        {"9": v9, "10": v10, "11": v11, "12": v12, "13": v13, "14": v14}[v.strip()]()
+        {"9": v9, "10": v10, "11": v11, "12": v12, "13": v13, "14": v14, "17": v17}[v.strip()]()
 
 
 
@@ -289,6 +289,94 @@ def v14():
     yi = np.array([list(m.classes_).index(v) for v in te["y"]])
     out["mehrheit_kosten_je_100"] = round(float(t.kosten(m.classes_)[yi, list(m.classes_).index("Low")].mean() * 100), 1)
     save("V14_kontext_prioritaet", out)
+
+
+
+# ---------------------------------------------------------------- V17 Frühsignale für die Priorität
+def v17():
+    """Wie viel der V14-Obergrenze ist früh erreichbar? Kontext zum Zeitpunkt Eingang + h (0, 1, 7 Tage),
+    rekonstruiert aus der Änderungshistorie: Support reference count, UIS, Symptom Severity (Stand zu t),
+    Anzahl RemoteIssueLink-/Link-/Attachment-Änderungen und Kommentare bis t. Votes/Watches haben keine Historie
+    und fehlen deshalb. Ziel: Priorität im Endzustand."""
+    import duckdb
+    import lightgbm as lgb
+    from sklearn.decomposition import TruncatedSVD
+    from sklearn.metrics import roc_auc_score
+    from .data import field_id, ts
+    from .methods.base import tfidf_text
+    from .methods.classic import vectorizer
+    from .metriken import bewerten
+    d = pd.read_parquet(C.TASKS_DIR / "D1.parquet")
+    import pyarrow as pa
+    keys = pa.table({"key": d["key"].astype(object).tolist()})  # duckdb kennt den pandas-3-Stringtyp nicht
+    con = duckdb.connect()
+    con.register("k", keys)
+    ch = con.execute(f"""select c.issue_key, c.created, c.field, c.from_string, c.to_string
+        from '{(C.PARQUET / 'changelog_items.parquet').as_posix()}' c join k on c.issue_key = k.key
+        where c.field in ('Support reference count', 'UIS', 'Symptom Severity', 'RemoteIssueLink', 'Link', 'Attachment')""").df()
+    ch["created"] = ts(ch["created"])
+    cm = con.execute(f"""select c.issue_key, c.created, c.author from '{(C.PARQUET / 'comments.parquet').as_posix()}' c
+        join k on c.issue_key = k.key""").df()
+    cm["created"] = ts(cm["created"])
+    ids = {n: field_id(n) for n in ["Support reference count", "UIS", "Symptom Severity"]}
+    fin = pd.read_parquet(C.PARQUET / "issues_fields.parquet", columns=["key"] + list(ids.values())).drop_duplicates("key").set_index("key")
+    sevmap = {"Severity 1 - Critical": 3, "Severity 2 - Major": 2, "Severity 3 - Minor": 1, "Major": 2, "Minor": 1, "Critical": 3}
+    final = {"Support reference count": pd.to_numeric(fin[ids["Support reference count"]], errors="coerce"),
+             "UIS": pd.to_numeric(fin[ids["UIS"]], errors="coerce"),
+             "Symptom Severity": fin[ids["Symptom Severity"]].map(lambda v: v.get("value") if isinstance(v, dict) else v).map(sevmap)}
+    c0 = d.set_index("key")["created"]
+
+    def as_of(field, h):
+        x = ch[ch["field"] == field].copy()
+        x["t"] = x["issue_key"].map(c0) + pd.Timedelta(days=h)
+        x = x.sort_values("created")
+        before = x[x["created"] <= x["t"]].groupby("issue_key")["to_string"].last()
+        first_from = x.groupby("issue_key")["from_string"].first()
+        val = pd.Series(index=d["key"], dtype=object)
+        val[:] = final[field].reindex(d["key"]).to_numpy() if field != "Symptom Severity" else final[field].reindex(d["key"]).to_numpy()
+        has = d["key"][d["key"].isin(first_from.index)]
+        val.loc[has] = first_from.reindex(has).to_numpy()   # vor der ersten Änderung galt from_string
+        val.loc[before.index.intersection(val.index)] = before.reindex(before.index.intersection(val.index)).to_numpy()
+        if field == "Symptom Severity":
+            return pd.to_numeric(val.map(lambda v: sevmap.get(v, np.nan) if isinstance(v, str) else v), errors="coerce").fillna(0).to_numpy()
+        return pd.to_numeric(val, errors="coerce").fillna(0).to_numpy()
+
+    def count_until(frame, field, h):
+        x = frame if field is None else frame[frame["field"] == field]
+        lim = x["issue_key"].map(c0) + pd.Timedelta(days=h)
+        n = x[x["created"] <= lim].groupby("issue_key").size()
+        return n.reindex(d["key"]).fillna(0).to_numpy()
+
+    feats = {}
+    for h in [0, 1, 7]:
+        feats[h] = np.column_stack([as_of("Support reference count", h), as_of("UIS", h), as_of("Symptom Severity", h),
+                                    count_until(ch, "RemoteIssueLink", h), count_until(ch, "Link", h),
+                                    count_until(ch, "Attachment", h), count_until(cm, None, h)])
+    names = ["support_refs", "uis", "severity", "remote_links", "links", "attachments", "kommentare"]
+    sp = d["split"].to_numpy()
+    tr, ca, te = sp == "train", sp == "cal", sp == "test"
+    vec, svd = vectorizer(100_000), TruncatedSVD(128, random_state=SEED)
+    Z = np.zeros((len(d), 128))
+    Z[tr] = svd.fit_transform(vec.fit_transform(tfidf_text(d[tr])))
+    for m in (ca, te):
+        Z[m] = svd.transform(vec.transform(tfidf_text(d[m])))
+    t = TASKS["D1"]
+    y = d["y"].to_numpy()
+    out = {"hinweis": "Kontext rekonstruiert zum Zeitpunkt Eingang + h Tage; Votes/Watches ohne Historie, daher nicht enthalten",
+           "anteil_mit_signal_test_%": {f"{h}_tage": {n: round(float((feats[h][te][:, i] > 0).mean() * 100), 1) for i, n in enumerate(names)} for h in feats}}
+    for h in [0, 1, 7]:
+        for name, X in [(f"kontext_{h}_tage", np.log1p(feats[h])), (f"text_und_kontext_{h}_tage", np.hstack([Z, np.log1p(feats[h])]))]:
+            m = lgb.LGBMClassifier(n_estimators=400, learning_rate=0.05, num_leaves=31, random_state=SEED, verbose=-1, n_jobs=8)
+            m.fit(X[tr], y[tr])
+            Pt, Pc = m.predict_proba(X[te]), m.predict_proba(X[ca])
+            r = bewerten(y[te], Pt, m.classes_, Pc, y[ca], C=t.kosten(m.classes_), mensch=t.mensch)
+            hi = [list(m.classes_).index(c) for c in ("Highest", "High")]
+            out[name] = {"macro_f1": r["macro_f1"], "kosten_optimal": r["kosten"]["kosten_je_100_kostenoptimal"],
+                         "dringend_auroc": round(roc_auc_score(np.isin(y[te], ["Highest", "High"]), Pt[:, hi].sum(1)), 3)}
+            if name.startswith("kontext"):
+                out[name]["wichtigkeit"] = {n: int(v) for n, v in zip(names, m.feature_importances_)}
+            print(name, out[name], flush=True)
+    save("V17_fruehsignale_prioritaet", out)
 
 
 if __name__ == "__main__":
