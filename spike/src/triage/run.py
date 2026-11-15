@@ -23,9 +23,10 @@ from .tasks import TASKS
 
 PLAN = {  # welche Verfahren auf welcher Aufgabe laufen (Methodenmatrix der Planseite)
     "E1": ["R", "K1", "K2", "K3", "E1", "E2", "S1b", "S1", "L1@qwen3-8b", "L1@qwen3-14b"],
+    "E1b": ["R", "K1", "E1", "E2", "S1", "L1@qwen3-14b"],  # Folgeversuch V15
     "E2": ["R", "K1", "E1", "L1@qwen3-8b", "L1@qwen3-14b", "L2@qwen3-8b", "L2@qwen3-14b"],  # L2: Folgeversuch V1
-    "R1": ["R", "K1", "K2", "K3", "E1", "E2", "S1b", "S1", "L1@qwen3-8b", "L1@qwen3-14b", "L2@qwen3-8b", "L2@qwen3-14b"],
-    "R2": ["R", "K1", "K2", "E1", "E2", "S1b", "S1", "L2@qwen3-8b", "L2@qwen3-14b"],
+    "R1": ["R", "K1", "K2", "K3", "E1", "E2", "S1b", "S1", "L1@qwen3-8b", "L1@qwen3-14b", "L2@qwen3-8b", "L2@qwen3-14b", "L4@qwen3-14b"],  # L4: V16
+    "R2": ["R", "K1", "K2", "E1", "E2", "S1b", "S1", "L2@qwen3-8b", "L2@qwen3-14b", "L4@qwen3-14b"],  # L4: V16
     "R3": ["R", "K1", "E1", "kNN"],
     "D1": ["R", "K1", "K4", "S1b", "S1", "L1@qwen3-8b", "L1@qwen3-14b", "L3@qwen3-8b"],  # L3: Folgeversuch V7
     "D2": ["R", "K1", "K2", "K3", "K4", "E1", "E2", "S1b", "S1", "L1@qwen3-8b", "L1@qwen3-14b", "L2@qwen3-8b", "L2@qwen3-14b", "L3@qwen3-8b"],  # L3: V7

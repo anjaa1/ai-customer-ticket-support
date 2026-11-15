@@ -134,3 +134,54 @@ class LLMBaseRate(LLM):
 
 for b in C.LLM_BACKENDS:
     METHODS[f"L3@{b}"] = (lambda t, b=b: LLMBaseRate(t, b))
+
+
+class LLMRetrieval(LLM):
+    """L4 (Folgeversuch V16): Kontext aus ähnlichen, bereits zugeordneten Tickets.
+    Für jedes Ticket kommen die k ähnlichsten Trainings-Tickets (bge-Embeddings) mit ihrer richtigen Antwort in den Prompt.
+    Annäherung an Kontext Engineering mit Firmenwissen, das der Datensatz hergibt (keine interne Dokumentation)."""
+    variante = "L4"
+    k = 10
+
+    def fit(self, train, cal):
+        from .neural import embed
+        super().fit(train, cal)
+        self.train = train.reset_index(drop=True)
+        self.Xtr = embed(self.task.id, self.train)
+        self.info.update({"kontext": f"{self.k} ähnlichste Trainings-Tickets mit Label (bge-base)", "variante": "L4"})
+
+    def predict_proba(self, df):
+        from .neural import embed
+        Q = embed(self.task.id, df)
+        S = Q @ self.Xtr.T
+        top = np.argsort(-S, axis=1)[:, :self.k]
+        texts = []
+        for i, (t, d) in enumerate(zip(df["title"], df["desc"].str.slice(0, 1200))):
+            ex = "\n".join(f'- "{self.train.at[j, "title"]}" → {self.train.at[j, "y"]}' for j in top[i])
+            texts.append(f"Similar past tickets and their correct answer:\n{ex}\n\nNEW TICKET\nTitle: {t}\n\nDescription:\n{d}")
+        df = df.assign(title="", desc="")  # Text steckt komplett in texts
+        return self._predict_texts(texts, len(df))
+
+    def _predict_texts(self, texts, n):
+        with ThreadPoolExecutor(int(os.environ.get("LLM_PARALLEL", "1"))) as ex:
+            res = list(ex.map(self._one, texts))
+        k = len(self.classes_)
+        P = np.full((n, k), 1.0 / k)
+        pos = {c: i for i, c in enumerate(self.classes_)}
+        fails, tin, tout = 0, 0, 0
+        for r, (lab, conf, use) in enumerate(res):
+            tin += use.get("in", 0); tout += use.get("out", 0)
+            if lab not in pos:
+                fails += 1
+                continue
+            conf = min(max(conf if conf <= 1 else conf / 100, 1.0 / k), 0.999)
+            P[r, :] = (1 - conf) / (k - 1)
+            P[r, pos[lab]] = conf
+        self.info["fehlgeschlagen"] = self.info.get("fehlgeschlagen", 0) + fails
+        self.info["tokens_ein"] = self.info.get("tokens_ein", 0) + tin
+        self.info["tokens_aus"] = self.info.get("tokens_aus", 0) + tout
+        return P
+
+
+for b in C.LLM_BACKENDS:
+    METHODS[f"L4@{b}"] = (lambda t, b=b: LLMRetrieval(t, b))

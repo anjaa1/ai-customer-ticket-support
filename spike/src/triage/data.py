@@ -39,7 +39,10 @@ PRIO = ["Highest", "High", "Medium", "Low"]
 SEV = ["Severity 1 - Critical", "Severity 2 - Major", "Severity 3 - Minor"]
 TEMPLATE = re.compile(r"steps to reproduce|expected result|actual result", re.I)
 QUESTION = re.compile(r"\?\s*$|\?\s*\n|could you|can you|please (?:provide|attach|share)", re.I)
-TASKS = ["E1", "E2", "E3", "R1", "R2", "R3", "D1", "D2", "D3"]
+TASKS = ["E1", "E1b", "E2", "E3", "R1", "R2", "R3", "D1", "D2", "D3"]
+# E1b (Folgeversuch V15): Ist ein als Bug gemeldetes Ticket wirklich ein Produktfehler? Label aus der Lösung.
+BUG_JA = {"Fixed", "Won't Fix"}
+BUG_NEIN = {"Not a bug", "Invalid", "Support Request", "Answered", "Handled by Support"}
 
 
 def log(*a):
@@ -143,6 +146,13 @@ def build(task: str, allx: pd.DataFrame, df: pd.DataFrame) -> tuple[pd.DataFrame
     if task == "E1":
         d = finish(df.assign(y=df["issuetype_initial"].map(TYPEMAP)).dropna(subset=["y"]), "y")
         info = {"frage": "Bug oder Suggestion?", "label": "Typ im Anfangszustand; Improvement/New Feature/Story → Suggestion"}
+    elif task == "E1b":
+        sub = df[(df["issuetype_initial"] == "Bug") & df["resolution"].isin(BUG_JA | BUG_NEIN)]
+        sub = sub.assign(y=np.where(sub["resolution"].isin(BUG_JA), "echter Bug", "kein Bug"))
+        d = finish(sub, "y", late=True)
+        info = {"frage": "Ist das gemeldete Ticket wirklich ein Produktfehler oder eine Support-Anfrage / Fehlbedienung?",
+                "label": "Lösung: Fixed, Won't Fix = echter Bug; Not a bug, Invalid, Support Request, Answered, Handled by Support = kein Bug. Ohne Duplicate, Timed out, Obsolete, Cannot Reproduce, offene.",
+                "hinweis": "nur gelöste Tickets; Test bis 30.09.2021"}
     elif task == "E2":
         cm = pd.read_parquet(C.PARQUET / "comments.parquet", columns=["issue_key", "author", "created", "body"])
         cm = cm.merge(df[["key", "reporter", "created"]].rename(columns={"created": "c0"}), left_on="issue_key", right_on="key")
