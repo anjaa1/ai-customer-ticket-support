@@ -8,7 +8,7 @@ Dieser Ordner enthält die Datenanalyse. Wir prüfen, ob KI Support-Tickets auto
 
 | Pfad | Inhalt |
 |---|---|
-| [entscheidungsvorlage/](entscheidungsvorlage/) | Entscheidungsvorlage zum Projektfokus (HTML, Empfehlungen vorausgewählt) |
+| [entscheidungsvorlage/](entscheidungsvorlage/) | Entscheidungsvorlage zum Projektfokus (HTML, Empfehlungen vorausgewählt). Stand vor dem Spike, in Teilen überholt; maßgeblich ist [spike/README.md](../spike/README.md) |
 | [EDA_Plan.md](EDA_Plan.md) | Plan der explorativen Datenanalyse (CRISP-DM: Data Understanding) |
 | [notebooks/](notebooks/) | Notebooks 00–12 mit Ausgaben |
 | [reports/eda_bericht.html](reports/eda_bericht.html) | Interaktiver EDA-Bericht |

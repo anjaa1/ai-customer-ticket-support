@@ -4,19 +4,19 @@ Wir haben neun Triage-Aufgaben mit allen gängigen Verfahren je einmal gerechnet
 
 ## Ergebnis
 
-Gemessen auf je 1.000 Test-Tickets aus 2021. Fehlerkosten: siehe Abschnitt „Bewertung“.
+Gemessen auf je 1.000 Test-Tickets aus 2021. Fehlerkosten: siehe Abschnitt „Bewertung“. Kürzel der Aufgaben und Verfahren: [README im Hauptordner](../README.md#kürzel). Die Verfahren stehen hier mit Namen, weil die Kürzel E1 und E2 auch Aufgaben bezeichnen.
 
 | Aufgabe | Frage | Bestes Ergebnis | Einordnung |
 |---|---|---|---|
-| D2 | Wie schwer ist der Fehler (Severity)? | K4: Fehlerkosten 31,6 statt 63,2 je 100 Bugs; „kritisch“ AUROC 0,94 | trägt aus dem Text |
-| R1 | Welches Produkt? | E2: 63 % genau; K1 Top-3 85 %; grob (Jira-Familie oder anderes Produkt) 81 % (V11) | grob trägt |
+| D2 | Wie schwer ist der Fehler (Severity)? | ordinales Modell (K4): Fehlerkosten 31,6 statt 63,2 je 100 Bugs; „kritisch“ AUROC 0,94 | trägt aus dem Text |
+| R1 | Welches Produkt? | ModernBERT (E2): 63 % genau; TF-IDF (K1) Top-3 85 %; grob (Jira-Familie oder anderes Produkt) 81 % (V11) | grob trägt |
 | E3 | Gibt es das Ticket schon (Duplikat)? | Hybrid + nachtrainierter Cross-Encoder: Original bei 55 % unter den Top 5, 65 % unter den Top 10 | trägt als Vorschlag |
 | D1 | Welche Priorität? | aus dem Text kein Verfahren besser als „immer Low“; mit Support-Signalen nach 7 Tagen Fehlerkosten 52,5 → 33,8 (V17) | erst mit Kontext |
-| R2 | Welche Komponente? | S1 Top-3 82 %; LLM mit 10 ähnlichen Tickets als Kontext 24 % → 49 % (V16) | erst mit Kontext |
-| E1 | Bug oder Wunsch? | E2: Macro-F1 0,95 (Regel 0,91) | zu leicht: Tickets sind vom Support aufbereitet (V15) |
+| R2 | Welche Komponente? | Laya fine-getunt (S1) Top-3 82 %; LLM mit 10 ähnlichen Tickets als Kontext 24 % → 49 % (V16) | erst mit Kontext |
+| E1 | Bug oder Wunsch? | ModernBERT (E2): Macro-F1 0,95 (Regel 0,91) | zu leicht: Tickets sind vom Support aufbereitet (V15); ersetzt durch E1b |
 | E1b | Ist der gemeldete Bug ein echter Fehler? | kein Verfahren besser als die Mehrheitsregel | trägt nicht |
-| E2 | Braucht das Ticket eine Rückfrage? | K1: Macro-F1 0,56; Label ist eine Heuristik | trägt nicht |
-| R3 | Welche Person bearbeitet? | K1: 40 % genau, Top-3 64 % | trägt nicht |
+| E2 | Braucht das Ticket eine Rückfrage? | TF-IDF (K1): Macro-F1 0,56; Label ist eine Heuristik | trägt nicht |
+| R3 | Welche Person bearbeitet? | TF-IDF (K1): 40 % genau, Top-3 64 % | trägt nicht |
 | D3 | Gehört der Wunsch zu den 10 % mit den meisten Votes? | kein Verfahren besser als die Mehrheitsregel | trägt nicht |
 
 Alle Zahlen je Verfahren: `work/results/zusammenfassung.md`. Befunde und Folgeversuche mit Begründung: [BEFUNDE.md](BEFUNDE.md).
