@@ -1,8 +1,10 @@
-# Spike: alle Verfahren einmal auf allen Aufgaben.
-# Pfade kommen aus .env (Vorlage: .env.example). Aufruf siehe README.md.
+# Spike: Worker (Python, GPU) und llm (Ollama). Pfade aus .env (Vorlage: .env.example).
+# Aufruf: siehe README.md.
 services:
   worker:
-    build: .
+    build:
+      context: .
+      args: {LAYA: "${LAYA:-0}"}
     image: spike-worker:latest
     environment:
       SPIKE_DATA: /data
@@ -16,7 +18,7 @@ services:
       - ./work:/work                                             # Datensätze, Ergebnisse, Checkpoints
       - ./src:/app/src                                           # Code live, ohne Neubau
       - ./prompts:/app/prompts
-      - ${LAYA_CHECKPOINTS:?LAYA_CHECKPOINTS in .env setzen}:/laya:ro
+      - ${LAYA_CHECKPOINTS:-./work/laya_checkpoint}:/laya:ro    # nur für S1b/S1
       - spike-hf-cache:/cache
     deploy:
       resources:
@@ -28,7 +30,7 @@ services:
     image: ollama/ollama:latest
     environment:
       OLLAMA_KEEP_ALIVE: 5m
-      OLLAMA_NUM_PARALLEL: "${OLLAMA_NUM_PARALLEL:-1}"   # 1 = schonend; run_parallel.sh setzt 4
+      OLLAMA_NUM_PARALLEL: "${OLLAMA_NUM_PARALLEL:-1}"   # 1 = schonend
       OLLAMA_MAX_LOADED_MODELS: "1"   # nie zwei LLMs gleichzeitig im GPU-Speicher
     volumes:
       - spike-ollama:/root/.ollama

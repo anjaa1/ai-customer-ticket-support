@@ -1,7 +1,6 @@
-# Spike-Worker: Datenaufbereitung, klassisches ML, Encoder, Laya und Auswertung.
-# Baut auf dem Image des NLP-Projekts auf (torch mit CUDA, laya 0.4.29, scikit-learn 1.9.1, transformers),
-# damit torch und Laya nicht neu geladen werden. Ohne dieses Image: FROM python:3.12-slim + torch + laya==0.4.29.
-FROM nlp-experiment:latest
+# Spike-Worker mit Grafikkarte: alle Verfahren außer dem LLM (das läuft im Container "llm").
+# torch für CUDA 12.8 (läuft auch auf RTX-50-Karten). Laya ist optional: LAYA=1 in .env.
+FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
@@ -11,19 +10,18 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# libgomp1: OpenMP-Laufzeit für LightGBM
+# libgomp1: wird von LightGBM gebraucht
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 
-# Versionen fest (Stand 15.11.2026). Ohne sentence-transformers: es stuft huggingface_hub herunter und bricht datasets/laya.
-RUN pip install \
-    duckdb==1.4.2 \
-    lightgbm==4.6.0 \
-    rank-bm25==0.2.2 \
-    statsmodels==0.14.5 \
-    requests==2.32.5
+RUN pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt transformers==4.57.1
+
+ARG LAYA=0
+RUN if [ "$LAYA" = "1" ]; then pip install laya==0.4.29; fi
 
 COPY src/ /app/src/
 COPY prompts/ /app/prompts/
 
 ENTRYPOINT ["python", "-m"]
-CMD ["triage.data"]
+CMD ["triage.s01_daten"]

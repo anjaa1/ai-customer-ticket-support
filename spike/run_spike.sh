@@ -50,19 +50,19 @@ trap 'kill $GUARD 2>/dev/null' EXIT
 say "Spike startet (Grenzen: Pause ab ${HOT_C} °C, Start erst unter ${COOL_C} °C)"
 docker compose stop llm >> "$LOG" 2>&1
 
-job "CPU: klassische Verfahren"        triage.run --task all --method R,K1,K2,K3,K4,G
-job "E3: TF-IDF und BM25 (CPU)"        triage.retrieval --method tfidf,bm25
-job "E3: Dense, Hybrid, Cross-Encoder" triage.retrieval --method dense,hybrid,ce
-job "GPU: Embeddings und kNN"          triage.run --task all --method E1,kNN
-job "GPU: Encoder-Fine-Tuning"         triage.run --task all --method E2
-job "GPU: Laya Basis"                  triage.run --task all --method S1b
+job "CPU: klassische Verfahren"        triage.s03_laeufe --task all --method R,K1,K2,K3,K4,G
+job "E3: TF-IDF und BM25 (CPU)"        triage.s02_duplikate --method tfidf,bm25
+job "E3: Dense, Hybrid, Cross-Encoder" triage.s02_duplikate --method dense,hybrid,ce
+job "GPU: Embeddings und kNN"          triage.s03_laeufe --task all --method E1,kNN
+job "GPU: Encoder-Fine-Tuning"         triage.s03_laeufe --task all --method E2
+job "GPU: Laya Basis"                  triage.s03_laeufe --task all --method S1b
 
 docker compose up -d llm >> "$LOG" 2>&1; sleep 10
-job "LLM: Qwen3 8B"                    triage.run --task all --method L1@qwen3-8b,L2@qwen3-8b
-job "LLM: E3 Reranking Qwen3 8B"       triage.retrieval --method llm@qwen3-8b
-job "LLM: Qwen3 14B"                   triage.run --task all --method L1@qwen3-14b,L2@qwen3-14b
+job "LLM: Qwen3 8B"                    triage.s03_laeufe --task all --method L1@qwen3-8b,L2@qwen3-8b
+job "LLM: E3 Reranking Qwen3 8B"       triage.s02_duplikate --method llm@qwen3-8b
+job "LLM: Qwen3 14B"                   triage.s03_laeufe --task all --method L1@qwen3-14b,L2@qwen3-14b
 docker compose stop llm >> "$LOG" 2>&1
 
-job "GPU: Laya fine-tuned (lang)"      triage.run --task all --method S1
-job "Bericht"                          triage.report
+job "GPU: Laya fine-tuned (lang)"      triage.s03_laeufe --task all --method S1
+job "Bericht"                          triage.s04_bericht
 say "Spike fertig"

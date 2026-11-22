@@ -46,34 +46,34 @@ guard() {
 }
 
 lane_cpu() {
-  job cpu "Duplikate TF-IDF + BM25"  triage.retrieval --method tfidf,bm25
-  job cpu "K4 ordinal neu (D1, D2)"  triage.run --task D1,D2 --method K4 --force
+  job cpu "Duplikate TF-IDF + BM25"  triage.s02_duplikate --method tfidf,bm25
+  job cpu "K4 ordinal neu (D1, D2)"  triage.s03_laeufe --task D1,D2 --method K4 --force
   touch $FLAGS/cpu_done
 }
 
 lane_enc() {
-  job enc "Embeddings + kNN"             triage.run --task all --method E1,kNN
-  job enc "Duplikate Dense"              triage.retrieval --method dense
+  job enc "Embeddings + kNN"             triage.s03_laeufe --task all --method E1,kNN
+  job enc "Duplikate Dense"              triage.s02_duplikate --method dense
   waitfile work/emb/E3_rank_bm25.pkl
-  job enc "Duplikate Hybrid + Cross-Enc." triage.retrieval --method hybrid,ce
+  job enc "Duplikate Hybrid + Cross-Enc." triage.s02_duplikate --method hybrid,ce
   touch $FLAGS/hybrid_done
-  job enc "Encoder-Fine-Tuning"          triage.run --task all --method E2
-  job enc "Laya Basis"                   triage.run --task all --method S1b
+  job enc "Encoder-Fine-Tuning"          triage.s03_laeufe --task all --method E2
+  job enc "Laya Basis"                   triage.s03_laeufe --task all --method S1b
   waitfile $FLAGS/llm8_done             # Laya-Fine-Tuning nicht neben dem 8B-Modell (Grafikspeicher)
-  job enc "Laya fine-tuned"              triage.run --task all --method S1
+  job enc "Laya fine-tuned"              triage.s03_laeufe --task all --method S1
   touch $FLAGS/laya_done
 }
 
 lane_llm() {
   docker compose up -d llm >> "$MAIN" 2>&1; sleep 10
-  job llm "Qwen3 8B"                     triage.run --task all --method L1@qwen3-8b,L2@qwen3-8b
+  job llm "Qwen3 8B"                     triage.s03_laeufe --task all --method L1@qwen3-8b,L2@qwen3-8b
   waitfile $FLAGS/hybrid_done
-  job llm "Duplikat-Reranking 8B"        triage.retrieval --method llm@qwen3-8b
+  job llm "Duplikat-Reranking 8B"        triage.s02_duplikate --method llm@qwen3-8b
   docker compose stop llm >> "$MAIN" 2>&1    # gibt den Grafikspeicher für das Laya-Fine-Tuning frei
   touch $FLAGS/llm8_done
   waitfile $FLAGS/laya_done
   docker compose up -d llm >> "$MAIN" 2>&1; sleep 10
-  job llm "Qwen3 14B"                    triage.run --task all --method L1@qwen3-14b,L2@qwen3-14b
+  job llm "Qwen3 14B"                    triage.s03_laeufe --task all --method L1@qwen3-14b,L2@qwen3-14b
   docker compose stop llm >> "$MAIN" 2>&1
   touch $FLAGS/llm_done
 }
@@ -86,5 +86,5 @@ lane_cpu & P1=$!
 lane_enc & P2=$!
 lane_llm & P3=$!
 wait $P1 $P2 $P3
-job main "Bericht" triage.report
+job main "Bericht" triage.s04_bericht
 say "Spike fertig"

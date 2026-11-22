@@ -1,0 +1,10 @@
+# Pakete für die Verfahren ohne Grafikkarte (R, K1–K4, G) und für alle Auswertungen.
+# Für E1, E2, kNN und Cross-Encoder zusätzlich torch und transformers (siehe Dockerfile).
+numpy==2.5.4
+pandas==3.0.6
+pyarrow==26.0.0
+scipy==1.18.1
+scikit-learn==1.9.1
+duckdb==1.4.2
+lightgbm==4.6.0
+requests==2.32.5

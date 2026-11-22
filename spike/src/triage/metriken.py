@@ -1,15 +1,7 @@
-"""Gemeinsame Auswertung für alle Verfahren (Regel, klassisches ML, Encoder, LLM).
+"""Gemeinsame Bewertung aller Verfahren aus der Wahrscheinlichkeitsmatrix P (Tickets × Klassen).
 
-Jedes Verfahren liefert für die Testtickets eine Wahrscheinlichkeitsmatrix P (Zeilen = Tickets, Spalten = Klassen).
-Daraus berechnet `bewerten` dieselben Kennzahlen für alle:
-
-1. Güte: Accuracy, Macro-F1, Precision und Recall je Klasse, Top-3.
-2. Kalibrierung: ECE (15 Bereiche), Brier-Score, Zuverlässigkeitstabelle, AUROC der Konfidenz (trennt sie richtige
-   von falschen Antworten?), optional nach Temperature Scaling auf einem eigenen Kalibrierungssplit.
-3. Übergabe an den Menschen (Eskalation) je Schwelle: Anteil automatisch, Trefferquote der automatischen Fälle,
-   berechtigte und unnötige Eskalationen, verpasste Fehler je 100 Tickets.
-4. Kosten: Fehler sind unterschiedlich teuer (Kostenmatrix). Vergleich „wahrscheinlichste Klasse“ gegen
-   „kostengünstigste Entscheidung“ (Bayes-Entscheidung über die Wahrscheinlichkeiten).
+Güte (Accuracy, Macro-F1, Top-3), Kalibrierung (ECE, Brier, Temperature Scaling), Übergabe an den Menschen je Schwelle,
+Fehlerkosten nach Kostenmatrix (wahrscheinlichste Klasse gegen kostengünstigste Entscheidung).
 """
 from __future__ import annotations
 

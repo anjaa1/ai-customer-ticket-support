@@ -1,0 +1,458 @@
+{
+ "V2_E1_ohne_vorlage": {
+  "E1": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.8,
+   "macro_f1_mit_vorlage": 0.774
+  },
+  "E2": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.857,
+   "macro_f1_mit_vorlage": 0.848
+  },
+  "K1": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.847,
+   "macro_f1_mit_vorlage": 0.7
+  },
+  "K2": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.841,
+   "macro_f1_mit_vorlage": 0.69
+  },
+  "K3": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.829,
+   "macro_f1_mit_vorlage": 0.644
+  },
+  "L1@qwen3-14b": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.8,
+   "macro_f1_mit_vorlage": 0.787
+  },
+  "L1@qwen3-8b": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.767,
+   "macro_f1_mit_vorlage": 0.709
+  },
+  "R": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.478,
+   "macro_f1_mit_vorlage": 0.472
+  },
+  "S1": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.854,
+   "macro_f1_mit_vorlage": 0.843
+  },
+  "S1b": {
+   "n_ohne_vorlage": 571,
+   "macro_f1_ohne_vorlage": 0.724,
+   "macro_f1_mit_vorlage": 0.709
+  }
+ },
+ "V3_R1_jira_familie": {
+  "E1": {
+   "accuracy": 0.598,
+   "accuracy_stufe1_jira_familie_zusammen": 0.787,
+   "anteil_fehler_innerhalb_jira_familie_%": 47.0
+  },
+  "E2": {
+   "accuracy": 0.632,
+   "accuracy_stufe1_jira_familie_zusammen": 0.801,
+   "anteil_fehler_innerhalb_jira_familie_%": 45.9
+  },
+  "K1": {
+   "accuracy": 0.618,
+   "accuracy_stufe1_jira_familie_zusammen": 0.801,
+   "anteil_fehler_innerhalb_jira_familie_%": 47.9
+  },
+  "K2": {
+   "accuracy": 0.61,
+   "accuracy_stufe1_jira_familie_zusammen": 0.786,
+   "anteil_fehler_innerhalb_jira_familie_%": 45.1
+  },
+  "K3": {
+   "accuracy": 0.577,
+   "accuracy_stufe1_jira_familie_zusammen": 0.775,
+   "anteil_fehler_innerhalb_jira_familie_%": 46.8
+  },
+  "L1@qwen3-14b": {
+   "accuracy": 0.624,
+   "accuracy_stufe1_jira_familie_zusammen": 0.776,
+   "anteil_fehler_innerhalb_jira_familie_%": 40.4
+  },
+  "L1@qwen3-8b": {
+   "accuracy": 0.604,
+   "accuracy_stufe1_jira_familie_zusammen": 0.758,
+   "anteil_fehler_innerhalb_jira_familie_%": 38.9
+  },
+  "L2@qwen3-14b": {
+   "accuracy": 0.627,
+   "accuracy_stufe1_jira_familie_zusammen": 0.768,
+   "anteil_fehler_innerhalb_jira_familie_%": 37.8
+  },
+  "L2@qwen3-8b": {
+   "accuracy": 0.621,
+   "accuracy_stufe1_jira_familie_zusammen": 0.76,
+   "anteil_fehler_innerhalb_jira_familie_%": 36.7
+  },
+  "R": {
+   "accuracy": 0.511,
+   "accuracy_stufe1_jira_familie_zusammen": 0.713,
+   "anteil_fehler_innerhalb_jira_familie_%": 41.3
+  },
+  "S1": {
+   "accuracy": 0.622,
+   "accuracy_stufe1_jira_familie_zusammen": 0.809,
+   "anteil_fehler_innerhalb_jira_familie_%": 49.5
+  },
+  "S1b": {
+   "accuracy": 0.362,
+   "accuracy_stufe1_jira_familie_zusammen": 0.624,
+   "anteil_fehler_innerhalb_jira_familie_%": 41.1
+  }
+ },
+ "V4_uebereinstimmung_k1_llm": {
+  "E1:K1+L1@qwen3-14b": {
+   "automatisch_%": 94.7,
+   "trefferquote_automatisch_%": 95.4,
+   "trefferquote_K1_allein_%": 93.4,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 95.8
+  },
+  "E1:K1+L1@qwen3-8b": {
+   "automatisch_%": 93.8,
+   "trefferquote_automatisch_%": 94.9,
+   "trefferquote_K1_allein_%": 93.4,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 95.9
+  },
+  "R1:K1+L1@qwen3-14b": {
+   "automatisch_%": 72.4,
+   "trefferquote_automatisch_%": 74.3,
+   "trefferquote_K1_allein_%": 61.8,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 72.9
+  },
+  "R1:K1+L1@qwen3-8b": {
+   "automatisch_%": 73.1,
+   "trefferquote_automatisch_%": 72.0,
+   "trefferquote_K1_allein_%": 61.8,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 72.5
+  },
+  "R1:K1+L2@qwen3-14b": {
+   "automatisch_%": 71.0,
+   "trefferquote_automatisch_%": 75.8,
+   "trefferquote_K1_allein_%": 61.8,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 73.7
+  },
+  "R1:K1+L2@qwen3-8b": {
+   "automatisch_%": 71.9,
+   "trefferquote_automatisch_%": 74.5,
+   "trefferquote_K1_allein_%": 61.8,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 73.3
+  },
+  "R2:K1+L2@qwen3-14b": {
+   "automatisch_%": 26.9,
+   "trefferquote_automatisch_%": 46.8,
+   "trefferquote_K1_allein_%": 48.5,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 76.6
+  },
+  "R2:K1+L2@qwen3-8b": {
+   "automatisch_%": 40.6,
+   "trefferquote_automatisch_%": 57.6,
+   "trefferquote_K1_allein_%": 48.5,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 70.2
+  },
+  "D2:K1+L1@qwen3-14b": {
+   "automatisch_%": 52.0,
+   "trefferquote_automatisch_%": 85.0,
+   "trefferquote_K1_allein_%": 79.9,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 90.2
+  },
+  "D2:K1+L1@qwen3-8b": {
+   "automatisch_%": 28.7,
+   "trefferquote_automatisch_%": 77.7,
+   "trefferquote_K1_allein_%": 79.9,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 92.7
+  },
+  "D2:K1+L2@qwen3-14b": {
+   "automatisch_%": 40.5,
+   "trefferquote_automatisch_%": 84.2,
+   "trefferquote_K1_allein_%": 79.9,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 91.6
+  },
+  "D2:K1+L2@qwen3-8b": {
+   "automatisch_%": 33.9,
+   "trefferquote_automatisch_%": 83.2,
+   "trefferquote_K1_allein_%": 79.9,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 92.0
+  },
+  "D2:K1+L3@qwen3-8b": {
+   "automatisch_%": 35.6,
+   "trefferquote_automatisch_%": 81.2,
+   "trefferquote_K1_allein_%": 79.9,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 91.6
+  },
+  "D1:K1+L1@qwen3-14b": {
+   "automatisch_%": 6.3,
+   "trefferquote_automatisch_%": 69.8,
+   "trefferquote_K1_allein_%": 83.5,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 88.9
+  },
+  "D1:K1+L1@qwen3-8b": {
+   "automatisch_%": 4.5,
+   "trefferquote_automatisch_%": 66.7,
+   "trefferquote_K1_allein_%": 83.5,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 88.9
+  },
+  "D1:K1+L3@qwen3-8b": {
+   "automatisch_%": 16.0,
+   "trefferquote_automatisch_%": 90.6,
+   "trefferquote_K1_allein_%": 83.5,
+   "trefferquote_K1_bei_gleicher_abdeckung_%": 91.2
+  }
+ },
+ "V8_kaskade": {
+  "E1:K1→E2": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.03,
+    "stufe1_%": 63.7,
+    "stufe2_%": 33.9,
+    "mensch_%": 2.4,
+    "kosten_je_100": 4.1,
+    "ms_je_ticket": 1.9
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 5.6,
+    "mensch_%": 5.3,
+    "ms_je_ticket": 0.14
+   },
+   "nur_E2+Mensch": {
+    "kosten_je_100": 4.2,
+    "mensch_%": 2.6,
+    "ms_je_ticket": 4.79
+   }
+  },
+  "E1:K1→S1": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.03,
+    "stufe1_%": 63.7,
+    "stufe2_%": 34.0,
+    "mensch_%": 2.3,
+    "kosten_je_100": 4.2,
+    "ms_je_ticket": 7.9
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 5.6,
+    "mensch_%": 5.3,
+    "ms_je_ticket": 0.14
+   },
+   "nur_S1+Mensch": {
+    "kosten_je_100": 4.5,
+    "mensch_%": 2.5,
+    "ms_je_ticket": 21.42
+   }
+  },
+  "E1:K1→L1@qwen3-14b": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.24,
+    "stufe1_%": 91.4,
+    "stufe2_%": 8.2,
+    "mensch_%": 0.4,
+    "kosten_je_100": 6.3,
+    "ms_je_ticket": 26.4
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 5.6,
+    "mensch_%": 5.3,
+    "ms_je_ticket": 0.14
+   },
+   "nur_L1@qwen3-14b+Mensch": {
+    "kosten_je_100": 7.4,
+    "mensch_%": 1.0,
+    "ms_je_ticket": 304.94
+   }
+  },
+  "R1:K1→E2": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.0,
+    "stufe1_%": 0.0,
+    "stufe2_%": 54.5,
+    "mensch_%": 45.5,
+    "kosten_je_100": 21.8,
+    "ms_je_ticket": 4.8
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 24.3,
+    "mensch_%": 48.8,
+    "ms_je_ticket": 0.15
+   },
+   "nur_E2+Mensch": {
+    "kosten_je_100": 21.8,
+    "mensch_%": 45.5,
+    "ms_je_ticket": 4.67
+   }
+  },
+  "R1:K1→S1": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.09,
+    "stufe1_%": 25.1,
+    "stufe2_%": 34.4,
+    "mensch_%": 40.5,
+    "kosten_je_100": 24.3,
+    "ms_je_ticket": 15.9
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 24.3,
+    "mensch_%": 48.8,
+    "ms_je_ticket": 0.15
+   },
+   "nur_S1+Mensch": {
+    "kosten_je_100": 24.4,
+    "mensch_%": 42.9,
+    "ms_je_ticket": 20.97
+   }
+  },
+  "R1:K1→L2@qwen3-14b": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.12,
+    "stufe1_%": 29.8,
+    "stufe2_%": 46.5,
+    "mensch_%": 23.7,
+    "kosten_je_100": 26.4,
+    "ms_je_ticket": 135.4
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 24.3,
+    "mensch_%": 48.8,
+    "ms_je_ticket": 0.15
+   },
+   "nur_L2@qwen3-14b+Mensch": {
+    "kosten_je_100": 27.0,
+    "mensch_%": 25.7,
+    "ms_je_ticket": 192.62
+   }
+  },
+  "R2:K1→S1": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.27,
+    "stufe1_%": 24.8,
+    "stufe2_%": 2.7,
+    "mensch_%": 72.5,
+    "kosten_je_100": 27.7,
+    "ms_je_ticket": 16.1
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 28.1,
+    "mensch_%": 71.3,
+    "ms_je_ticket": 0.14
+   },
+   "nur_S1+Mensch": {
+    "kosten_je_100": 28.8,
+    "mensch_%": 89.5,
+    "ms_je_ticket": 21.28
+   }
+  },
+  "R2:K1→L2@qwen3-14b": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.27,
+    "stufe1_%": 24.8,
+    "stufe2_%": 0.0,
+    "mensch_%": 75.2,
+    "kosten_je_100": 27.4,
+    "ms_je_ticket": 152.1
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 28.1,
+    "mensch_%": 71.3,
+    "ms_je_ticket": 0.14
+   },
+   "nur_L2@qwen3-14b+Mensch": {
+    "kosten_je_100": 30.0,
+    "mensch_%": 100.0,
+    "ms_je_ticket": 202.04
+   }
+  },
+  "D2:K4→S1": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.8,
+    "stufe1_%": 99.9,
+    "stufe2_%": 0.1,
+    "mensch_%": 0.0,
+    "kosten_je_100": 31.6,
+    "ms_je_ticket": 0.2
+   },
+   "nur_K4+Mensch": {
+    "kosten_je_100": 31.6,
+    "mensch_%": 0.0,
+    "ms_je_ticket": 0.2
+   },
+   "nur_S1+Mensch": {
+    "kosten_je_100": 35.4,
+    "mensch_%": 0.0,
+    "ms_je_ticket": 20.73
+   }
+  },
+  "D2:K1→S1": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.3,
+    "stufe1_%": 24.1,
+    "stufe2_%": 75.9,
+    "mensch_%": 0.0,
+    "kosten_je_100": 34.1,
+    "ms_je_ticket": 15.9
+   },
+   "nur_K1+Mensch": {
+    "kosten_je_100": 35.4,
+    "mensch_%": 0.0,
+    "ms_je_ticket": 0.18
+   },
+   "nur_S1+Mensch": {
+    "kosten_je_100": 35.4,
+    "mensch_%": 0.0,
+    "ms_je_ticket": 20.73
+   }
+  },
+  "D2:K4→L2@qwen3-14b": {
+   "n": 1000,
+   "temperaturen": null,
+   "beste_kaskade": {
+    "schwelle_stufe1": 0.9,
+    "stufe1_%": 100.0,
+    "stufe2_%": 0.0,
+    "mensch_%": 0.0,
+    "kosten_je_100": 31.6,
+    "ms_je_ticket": 0.2
+   },
+   "nur_K4+Mensch": {
+    "kosten_je_100": 31.6,
+    "mensch_%": 0.0,
+    "ms_je_ticket": 0.2
+   },
+   "nur_L2@qwen3-14b+Mensch": {
+    "kosten_je_100": 88.7,
+    "mensch_%": 0.0,
+    "ms_je_ticket": 215.18
+   }
+  }
+ }
+}

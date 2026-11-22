@@ -1,0 +1,602 @@
+{
+ "task": "R1",
+ "method": "E1",
+ "n_train": 95854,
+ "info": {
+  "modell": "BAAI/bge-base-en-v1.5"
+ },
+ "laufzeit": {
+  "fit_s": 2301.8,
+  "ms_je_ticket": 3.56
+ },
+ "test": {
+  "n_test": 10989,
+  "klassen": 14,
+  "accuracy": 0.612,
+  "macro_f1": 0.543,
+  "top3": 0.85,
+  "je_klasse": {
+   "Advanced Roadmaps": {
+    "precision": 0.532,
+    "recall": 0.184,
+    "n": 179
+   },
+   "Atlassian Cloud": {
+    "precision": 0.13,
+    "recall": 0.017,
+    "n": 176
+   },
+   "Bamboo": {
+    "precision": 0.854,
+    "recall": 0.882,
+    "n": 313
+   },
+   "Bitbucket": {
+    "precision": 0.847,
+    "recall": 0.813,
+    "n": 1209
+   },
+   "Confluence": {
+    "precision": 0.763,
+    "recall": 0.892,
+    "n": 2069
+   },
+   "Crowd": {
+    "precision": 0.828,
+    "recall": 0.615,
+    "n": 78
+   },
+   "Crucible": {
+    "precision": 0.438,
+    "recall": 0.636,
+    "n": 11
+   },
+   "FishEye": {
+    "precision": 0.833,
+    "recall": 0.455,
+    "n": 22
+   },
+   "ID": {
+    "precision": 0.377,
+    "recall": 0.361,
+    "n": 166
+   },
+   "Jira": {
+    "precision": 0.407,
+    "recall": 0.789,
+    "n": 2204
+   },
+   "Jira Service Management": {
+    "precision": 0.743,
+    "recall": 0.388,
+    "n": 1984
+   },
+   "Jira Software": {
+    "precision": 0.541,
+    "recall": 0.436,
+    "n": 964
+   },
+   "Sonstige": {
+    "precision": 0.6,
+    "recall": 0.111,
+    "n": 1162
+   },
+   "Sourcetree": {
+    "precision": 0.876,
+    "recall": 0.894,
+    "n": 452
+   }
+  },
+  "kalibrierung": {
+   "ece": 0.1138,
+   "brier": 0.5361,
+   "auroc_konfidenz": 0.783,
+   "zuverlaessigkeit": [
+    {
+     "bereich": "0.13–0.20",
+     "n": 3,
+     "konfidenz": 0.193,
+     "trefferquote": 0.0
+    },
+    {
+     "bereich": "0.20–0.27",
+     "n": 67,
+     "konfidenz": 0.242,
+     "trefferquote": 0.299
+    },
+    {
+     "bereich": "0.27–0.33",
+     "n": 267,
+     "konfidenz": 0.304,
+     "trefferquote": 0.236
+    },
+    {
+     "bereich": "0.33–0.40",
+     "n": 518,
+     "konfidenz": 0.369,
+     "trefferquote": 0.249
+    },
+    {
+     "bereich": "0.40–0.47",
+     "n": 754,
+     "konfidenz": 0.435,
+     "trefferquote": 0.346
+    },
+    {
+     "bereich": "0.47–0.53",
+     "n": 894,
+     "konfidenz": 0.499,
+     "trefferquote": 0.349
+    },
+    {
+     "bereich": "0.53–0.60",
+     "n": 940,
+     "konfidenz": 0.567,
+     "trefferquote": 0.428
+    },
+    {
+     "bereich": "0.60–0.67",
+     "n": 878,
+     "konfidenz": 0.632,
+     "trefferquote": 0.456
+    },
+    {
+     "bereich": "0.67–0.73",
+     "n": 894,
+     "konfidenz": 0.701,
+     "trefferquote": 0.549
+    },
+    {
+     "bereich": "0.73–0.80",
+     "n": 947,
+     "konfidenz": 0.768,
+     "trefferquote": 0.603
+    },
+    {
+     "bereich": "0.80–0.87",
+     "n": 1112,
+     "konfidenz": 0.834,
+     "trefferquote": 0.719
+    },
+    {
+     "bereich": "0.87–0.93",
+     "n": 1213,
+     "konfidenz": 0.9,
+     "trefferquote": 0.773
+    },
+    {
+     "bereich": "0.93–1.00",
+     "n": 2502,
+     "konfidenz": 0.978,
+     "trefferquote": 0.935
+    }
+   ],
+   "temperatur": 1.211,
+   "ece_nach_scaling": 0.0511
+  },
+  "eskalation": [
+   {
+    "schwelle": 0.5,
+    "automatisch_%": 81.1,
+    "trefferquote_automatisch_%": 68.3,
+    "eskaliert_je_100": 18.9,
+    "davon_berechtigt_%": 69.2,
+    "davon_unnoetig_%": 30.8,
+    "verpasste_fehler_je_100": 25.73,
+    "anteil_aller_fehler_abgefangen_%": 33.6
+   },
+   {
+    "schwelle": 0.6,
+    "automatisch_%": 68.7,
+    "trefferquote_automatisch_%": 73.4,
+    "eskaliert_je_100": 31.3,
+    "davon_berechtigt_%": 65.5,
+    "davon_unnoetig_%": 34.5,
+    "verpasste_fehler_je_100": 18.25,
+    "anteil_aller_fehler_abgefangen_%": 52.9
+   },
+   {
+    "schwelle": 0.7,
+    "automatisch_%": 56.8,
+    "trefferquote_automatisch_%": 78.8,
+    "eskaliert_je_100": 43.2,
+    "davon_berechtigt_%": 61.9,
+    "davon_unnoetig_%": 38.1,
+    "verpasste_fehler_je_100": 12.04,
+    "anteil_aller_fehler_abgefangen_%": 69.0
+   },
+   {
+    "schwelle": 0.8,
+    "automatisch_%": 43.9,
+    "trefferquote_automatisch_%": 84.5,
+    "eskaliert_je_100": 56.1,
+    "davon_berechtigt_%": 57.0,
+    "davon_unnoetig_%": 43.0,
+    "verpasste_fehler_je_100": 6.82,
+    "anteil_aller_fehler_abgefangen_%": 82.4
+   },
+   {
+    "schwelle": 0.9,
+    "automatisch_%": 28.4,
+    "trefferquote_automatisch_%": 91.1,
+    "eskaliert_je_100": 71.6,
+    "davon_berechtigt_%": 50.6,
+    "davon_unnoetig_%": 49.4,
+    "verpasste_fehler_je_100": 2.54,
+    "anteil_aller_fehler_abgefangen_%": 93.5
+   },
+   {
+    "schwelle": 0.95,
+    "automatisch_%": 19.7,
+    "trefferquote_automatisch_%": 94.6,
+    "eskaliert_je_100": 80.3,
+    "davon_berechtigt_%": 47.0,
+    "davon_unnoetig_%": 53.0,
+    "verpasste_fehler_je_100": 1.07,
+    "anteil_aller_fehler_abgefangen_%": 97.2
+   }
+  ],
+  "eskalation_nach_scaling": [
+   {
+    "schwelle": 0.5,
+    "automatisch_%": 72.4,
+    "trefferquote_automatisch_%": 72.0,
+    "eskaliert_je_100": 27.6,
+    "davon_berechtigt_%": 67.0,
+    "davon_unnoetig_%": 33.0,
+    "verpasste_fehler_je_100": 20.3,
+    "anteil_aller_fehler_abgefangen_%": 47.7
+   },
+   {
+    "schwelle": 0.6,
+    "automatisch_%": 58.2,
+    "trefferquote_automatisch_%": 78.4,
+    "eskaliert_je_100": 41.8,
+    "davon_berechtigt_%": 62.7,
+    "davon_unnoetig_%": 37.3,
+    "verpasste_fehler_je_100": 12.57,
+    "anteil_aller_fehler_abgefangen_%": 67.6
+   },
+   {
+    "schwelle": 0.7,
+    "automatisch_%": 45.2,
+    "trefferquote_automatisch_%": 84.2,
+    "eskaliert_je_100": 54.8,
+    "davon_berechtigt_%": 57.8,
+    "davon_unnoetig_%": 42.2,
+    "verpasste_fehler_je_100": 7.13,
+    "anteil_aller_fehler_abgefangen_%": 81.6
+   },
+   {
+    "schwelle": 0.8,
+    "automatisch_%": 31.8,
+    "trefferquote_automatisch_%": 89.3,
+    "eskaliert_je_100": 68.2,
+    "davon_berechtigt_%": 51.9,
+    "davon_unnoetig_%": 48.1,
+    "verpasste_fehler_je_100": 3.41,
+    "anteil_aller_fehler_abgefangen_%": 91.2
+   },
+   {
+    "schwelle": 0.9,
+    "automatisch_%": 19.4,
+    "trefferquote_automatisch_%": 94.7,
+    "eskaliert_je_100": 80.6,
+    "davon_berechtigt_%": 46.9,
+    "davon_unnoetig_%": 53.1,
+    "verpasste_fehler_je_100": 1.04,
+    "anteil_aller_fehler_abgefangen_%": 97.3
+   },
+   {
+    "schwelle": 0.95,
+    "automatisch_%": 12.8,
+    "trefferquote_automatisch_%": 96.6,
+    "eskaliert_je_100": 87.2,
+    "davon_berechtigt_%": 44.0,
+    "davon_unnoetig_%": 56.0,
+    "verpasste_fehler_je_100": 0.44,
+    "anteil_aller_fehler_abgefangen_%": 98.9
+   }
+  ],
+  "kosten": {
+   "kosten_je_100_wahrscheinlichste_klasse": 38.8,
+   "kosten_je_100_kostenoptimal": 38.8,
+   "kosten_je_100_mit_mensch": 23.6,
+   "an_mensch_%": 54.8
+  },
+  "unbekannte_klasse_im_test": 0,
+  "kosten_mehrheit_je_100": 79.9
+ },
+ "stichprobe": {
+  "n_test": 1000,
+  "klassen": 14,
+  "accuracy": 0.598,
+  "macro_f1": 0.5,
+  "top3": 0.84,
+  "je_klasse": {
+   "Advanced Roadmaps": {
+    "precision": 0.5,
+    "recall": 0.19,
+    "n": 21
+   },
+   "Atlassian Cloud": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 25
+   },
+   "Bamboo": {
+    "precision": 0.92,
+    "recall": 1.0,
+    "n": 23
+   },
+   "Bitbucket": {
+    "precision": 0.91,
+    "recall": 0.843,
+    "n": 108
+   },
+   "Confluence": {
+    "precision": 0.735,
+    "recall": 0.904,
+    "n": 178
+   },
+   "Crowd": {
+    "precision": 0.75,
+    "recall": 0.5,
+    "n": 6
+   },
+   "Crucible": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 0
+   },
+   "FishEye": {
+    "precision": 1.0,
+    "recall": 0.667,
+    "n": 3
+   },
+   "ID": {
+    "precision": 0.167,
+    "recall": 0.2,
+    "n": 10
+   },
+   "Jira": {
+    "precision": 0.4,
+    "recall": 0.803,
+    "n": 208
+   },
+   "Jira Service Management": {
+    "precision": 0.742,
+    "recall": 0.377,
+    "n": 183
+   },
+   "Jira Software": {
+    "precision": 0.453,
+    "recall": 0.326,
+    "n": 89
+   },
+   "Sonstige": {
+    "precision": 0.733,
+    "recall": 0.105,
+    "n": 105
+   },
+   "Sourcetree": {
+    "precision": 0.923,
+    "recall": 0.878,
+    "n": 41
+   }
+  },
+  "kalibrierung": {
+   "ece": 0.1361,
+   "brier": 0.5637,
+   "auroc_konfidenz": 0.768,
+   "zuverlaessigkeit": [
+    {
+     "bereich": "0.20–0.27",
+     "n": 6,
+     "konfidenz": 0.258,
+     "trefferquote": 0.5
+    },
+    {
+     "bereich": "0.27–0.33",
+     "n": 21,
+     "konfidenz": 0.299,
+     "trefferquote": 0.048
+    },
+    {
+     "bereich": "0.33–0.40",
+     "n": 43,
+     "konfidenz": 0.367,
+     "trefferquote": 0.209
+    },
+    {
+     "bereich": "0.40–0.47",
+     "n": 72,
+     "konfidenz": 0.437,
+     "trefferquote": 0.361
+    },
+    {
+     "bereich": "0.47–0.53",
+     "n": 81,
+     "konfidenz": 0.501,
+     "trefferquote": 0.42
+    },
+    {
+     "bereich": "0.53–0.60",
+     "n": 97,
+     "konfidenz": 0.566,
+     "trefferquote": 0.433
+    },
+    {
+     "bereich": "0.60–0.67",
+     "n": 71,
+     "konfidenz": 0.632,
+     "trefferquote": 0.366
+    },
+    {
+     "bereich": "0.67–0.73",
+     "n": 66,
+     "konfidenz": 0.701,
+     "trefferquote": 0.53
+    },
+    {
+     "bereich": "0.73–0.80",
+     "n": 77,
+     "konfidenz": 0.767,
+     "trefferquote": 0.597
+    },
+    {
+     "bereich": "0.80–0.87",
+     "n": 110,
+     "konfidenz": 0.832,
+     "trefferquote": 0.691
+    },
+    {
+     "bereich": "0.87–0.93",
+     "n": 122,
+     "konfidenz": 0.899,
+     "trefferquote": 0.721
+    },
+    {
+     "bereich": "0.93–1.00",
+     "n": 234,
+     "konfidenz": 0.98,
+     "trefferquote": 0.906
+    }
+   ],
+   "temperatur": 1.242,
+   "ece_nach_scaling": 0.0631
+  },
+  "eskalation": [
+   {
+    "schwelle": 0.5,
+    "automatisch_%": 82.0,
+    "trefferquote_automatisch_%": 66.3,
+    "eskaliert_je_100": 18.0,
+    "davon_berechtigt_%": 70.0,
+    "davon_unnoetig_%": 30.0,
+    "verpasste_fehler_je_100": 27.6,
+    "anteil_aller_fehler_abgefangen_%": 31.3
+   },
+   {
+    "schwelle": 0.6,
+    "automatisch_%": 68.0,
+    "trefferquote_automatisch_%": 71.0,
+    "eskaliert_je_100": 32.0,
+    "davon_berechtigt_%": 64.1,
+    "davon_unnoetig_%": 35.9,
+    "verpasste_fehler_je_100": 19.7,
+    "anteil_aller_fehler_abgefangen_%": 51.0
+   },
+   {
+    "schwelle": 0.7,
+    "automatisch_%": 57.3,
+    "trefferquote_automatisch_%": 76.6,
+    "eskaliert_je_100": 42.7,
+    "davon_berechtigt_%": 62.8,
+    "davon_unnoetig_%": 37.2,
+    "verpasste_fehler_je_100": 13.4,
+    "anteil_aller_fehler_abgefangen_%": 66.7
+   },
+   {
+    "schwelle": 0.8,
+    "automatisch_%": 46.6,
+    "trefferquote_automatisch_%": 80.7,
+    "eskaliert_je_100": 53.4,
+    "davon_berechtigt_%": 58.4,
+    "davon_unnoetig_%": 41.6,
+    "verpasste_fehler_je_100": 9.0,
+    "anteil_aller_fehler_abgefangen_%": 77.6
+   },
+   {
+    "schwelle": 0.9,
+    "automatisch_%": 29.6,
+    "trefferquote_automatisch_%": 87.2,
+    "eskaliert_je_100": 70.4,
+    "davon_berechtigt_%": 51.7,
+    "davon_unnoetig_%": 48.3,
+    "verpasste_fehler_je_100": 3.8,
+    "anteil_aller_fehler_abgefangen_%": 90.5
+   },
+   {
+    "schwelle": 0.95,
+    "automatisch_%": 20.5,
+    "trefferquote_automatisch_%": 92.7,
+    "eskaliert_je_100": 79.5,
+    "davon_berechtigt_%": 48.7,
+    "davon_unnoetig_%": 51.3,
+    "verpasste_fehler_je_100": 1.5,
+    "anteil_aller_fehler_abgefangen_%": 96.3
+   }
+  ],
+  "eskalation_nach_scaling": [
+   {
+    "schwelle": 0.5,
+    "automatisch_%": 70.6,
+    "trefferquote_automatisch_%": 70.8,
+    "eskaliert_je_100": 29.4,
+    "davon_berechtigt_%": 66.7,
+    "davon_unnoetig_%": 33.3,
+    "verpasste_fehler_je_100": 20.6,
+    "anteil_aller_fehler_abgefangen_%": 48.8
+   },
+   {
+    "schwelle": 0.6,
+    "automatisch_%": 57.8,
+    "trefferquote_automatisch_%": 76.5,
+    "eskaliert_je_100": 42.2,
+    "davon_berechtigt_%": 63.0,
+    "davon_unnoetig_%": 37.0,
+    "verpasste_fehler_je_100": 13.6,
+    "anteil_aller_fehler_abgefangen_%": 66.2
+   },
+   {
+    "schwelle": 0.7,
+    "automatisch_%": 45.7,
+    "trefferquote_automatisch_%": 81.0,
+    "eskaliert_je_100": 54.3,
+    "davon_berechtigt_%": 58.0,
+    "davon_unnoetig_%": 42.0,
+    "verpasste_fehler_je_100": 8.7,
+    "anteil_aller_fehler_abgefangen_%": 78.4
+   },
+   {
+    "schwelle": 0.8,
+    "automatisch_%": 31.1,
+    "trefferquote_automatisch_%": 86.2,
+    "eskaliert_je_100": 68.9,
+    "davon_berechtigt_%": 52.1,
+    "davon_unnoetig_%": 47.9,
+    "verpasste_fehler_je_100": 4.3,
+    "anteil_aller_fehler_abgefangen_%": 89.3
+   },
+   {
+    "schwelle": 0.9,
+    "automatisch_%": 19.5,
+    "trefferquote_automatisch_%": 93.8,
+    "eskaliert_je_100": 80.5,
+    "davon_berechtigt_%": 48.4,
+    "davon_unnoetig_%": 51.6,
+    "verpasste_fehler_je_100": 1.2,
+    "anteil_aller_fehler_abgefangen_%": 97.0
+   },
+   {
+    "schwelle": 0.95,
+    "automatisch_%": 13.4,
+    "trefferquote_automatisch_%": 94.8,
+    "eskaliert_je_100": 86.6,
+    "davon_berechtigt_%": 45.6,
+    "davon_unnoetig_%": 54.4,
+    "verpasste_fehler_je_100": 0.7,
+    "anteil_aller_fehler_abgefangen_%": 98.3
+   }
+  ],
+  "kosten": {
+   "kosten_je_100_wahrscheinlichste_klasse": 40.2,
+   "kosten_je_100_kostenoptimal": 40.2,
+   "kosten_je_100_mit_mensch": 25.0,
+   "an_mensch_%": 54.3
+  },
+  "unbekannte_klasse_im_test": 0,
+  "kosten_mehrheit_je_100": 79.2
+ }
+}

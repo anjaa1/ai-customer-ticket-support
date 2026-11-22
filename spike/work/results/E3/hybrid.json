@@ -1,0 +1,28 @@
+{
+ "task": "E3",
+ "method": "hybrid",
+ "laufzeit_s": 0.0,
+ "info": {},
+ "alle": {
+  "n": 426,
+  "recall@1": 0.305,
+  "recall@3": 0.43,
+  "recall@5": 0.516,
+  "recall@10": 0.603,
+  "recall@20": 0.695,
+  "recall@50": 0.777,
+  "mrr": 0.402,
+  "top1_score_trennt_auroc": 0.723
+ },
+ "test": {
+  "n": 140,
+  "recall@1": 0.429,
+  "recall@3": 0.543,
+  "recall@5": 0.621,
+  "recall@10": 0.686,
+  "recall@20": 0.779,
+  "recall@50": 0.857,
+  "mrr": 0.517,
+  "top1_score_trennt_auroc": 0.707
+ }
+}

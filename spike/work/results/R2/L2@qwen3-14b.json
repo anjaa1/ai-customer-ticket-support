@@ -1,0 +1,375 @@
+{
+ "task": "R2",
+ "method": "L2@qwen3-14b",
+ "n_train": 11177,
+ "info": {
+  "backend": {
+   "kind": "ollama",
+   "base_url": "http://llm:11434",
+   "model": "qwen3:14b"
+  },
+  "prompt": "prompts/klassifikation.txt",
+  "variante": "L2",
+  "system_prompt_zeichen": 5952,
+  "fehlgeschlagen": 0,
+  "tokens_ein": 2927822,
+  "tokens_aus": 44504
+ },
+ "laufzeit": {
+  "fit_s": 0.0,
+  "ms_je_ticket": 202.04
+ },
+ "stichprobe": {
+  "n_test": 1000,
+  "klassen": 31,
+  "accuracy": 0.236,
+  "macro_f1": 0.249,
+  "top3": 0.24,
+  "je_klasse": {
+   "Administration - Workflows": {
+    "precision": 0.094,
+    "recall": 0.714,
+    "n": 7
+   },
+   "Application Links": {
+    "precision": 0.75,
+    "recall": 0.429,
+    "n": 21
+   },
+   "Backup and Restore": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 1
+   },
+   "Dashboard & Gadgets": {
+    "precision": 0.104,
+    "recall": 0.933,
+    "n": 15
+   },
+   "Dashboards & Gadgets": {
+    "precision": 1.0,
+    "recall": 0.009,
+    "n": 109
+   },
+   "Documentation": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 0
+   },
+   "Documentation - All": {
+    "precision": 0.667,
+    "recall": 0.923,
+    "n": 26
+   },
+   "Ecosystem": {
+    "precision": 0.214,
+    "recall": 0.086,
+    "n": 35
+   },
+   "Email notifications": {
+    "precision": 0.125,
+    "recall": 0.2,
+    "n": 5
+   },
+   "Global Administration - System - General Configuration": {
+    "precision": 0.312,
+    "recall": 0.147,
+    "n": 34
+   },
+   "Infrastructure & Services": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 0
+   },
+   "Installation": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "n": 4
+   },
+   "Integration - Identity": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 24
+   },
+   "Issue - Actions": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 1
+   },
+   "Issue - Attachments": {
+    "precision": 0.263,
+    "recall": 0.769,
+    "n": 13
+   },
+   "Issue - Comments": {
+    "precision": 0.242,
+    "recall": 0.8,
+    "n": 10
+   },
+   "Issue - Create - Global": {
+    "precision": 0.25,
+    "recall": 0.035,
+    "n": 57
+   },
+   "Issue - Create Issue": {
+    "precision": 0.059,
+    "recall": 0.8,
+    "n": 5
+   },
+   "Issue - Fields": {
+    "precision": 0.074,
+    "recall": 0.6,
+    "n": 15
+   },
+   "Issue - Navigation": {
+    "precision": 0.364,
+    "recall": 0.125,
+    "n": 32
+   },
+   "Issue - View": {
+    "precision": 0.704,
+    "recall": 0.132,
+    "n": 288
+   },
+   "Issue - View Issue": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 3
+   },
+   "JQL": {
+    "precision": 0.148,
+    "recall": 0.5,
+    "n": 8
+   },
+   "Jira Importers Plugin": {
+    "precision": 0.667,
+    "recall": 0.667,
+    "n": 3
+   },
+   "Mobile": {
+    "precision": 0.333,
+    "recall": 0.25,
+    "n": 4
+   },
+   "Notification - Email": {
+    "precision": 0.773,
+    "recall": 0.472,
+    "n": 36
+   },
+   "Project Administration - Issue type, fields and Other": {
+    "precision": 0.421,
+    "recall": 0.233,
+    "n": 103
+   },
+   "Project Administration - Workflows and statuses": {
+    "precision": 0.571,
+    "recall": 0.14,
+    "n": 57
+   },
+   "REST API": {
+    "precision": 0.17,
+    "recall": 0.75,
+    "n": 12
+   },
+   "Search - Frontend": {
+    "precision": 0.545,
+    "recall": 0.455,
+    "n": 66
+   },
+   "User Management - Others": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 6
+   }
+  },
+  "kalibrierung": {
+   "ece": 0.6474,
+   "brier": 1.3582,
+   "auroc_konfidenz": 0.545,
+   "zuverlaessigkeit": [
+    {
+     "bereich": "0.07–0.13",
+     "n": 1,
+     "konfidenz": 0.1,
+     "trefferquote": 0.0
+    },
+    {
+     "bereich": "0.27–0.33",
+     "n": 5,
+     "konfidenz": 0.3,
+     "trefferquote": 0.0
+    },
+    {
+     "bereich": "0.53–0.60",
+     "n": 29,
+     "konfidenz": 0.6,
+     "trefferquote": 0.138
+    },
+    {
+     "bereich": "0.67–0.73",
+     "n": 41,
+     "konfidenz": 0.7,
+     "trefferquote": 0.049
+    },
+    {
+     "bereich": "0.73–0.80",
+     "n": 106,
+     "konfidenz": 0.799,
+     "trefferquote": 0.16
+    },
+    {
+     "bereich": "0.80–0.87",
+     "n": 98,
+     "konfidenz": 0.85,
+     "trefferquote": 0.224
+    },
+    {
+     "bereich": "0.87–0.93",
+     "n": 327,
+     "konfidenz": 0.9,
+     "trefferquote": 0.297
+    },
+    {
+     "bereich": "0.93–1.00",
+     "n": 393,
+     "konfidenz": 0.95,
+     "trefferquote": 0.239
+    }
+   ],
+   "temperatur": 2.351,
+   "ece_nach_scaling": 0.048
+  },
+  "eskalation": [
+   {
+    "schwelle": 0.5,
+    "automatisch_%": 99.4,
+    "trefferquote_automatisch_%": 23.7,
+    "eskaliert_je_100": 0.6,
+    "davon_berechtigt_%": 100.0,
+    "davon_unnoetig_%": 0.0,
+    "verpasste_fehler_je_100": 75.8,
+    "anteil_aller_fehler_abgefangen_%": 0.8
+   },
+   {
+    "schwelle": 0.6,
+    "automatisch_%": 99.4,
+    "trefferquote_automatisch_%": 23.7,
+    "eskaliert_je_100": 0.6,
+    "davon_berechtigt_%": 100.0,
+    "davon_unnoetig_%": 0.0,
+    "verpasste_fehler_je_100": 75.8,
+    "anteil_aller_fehler_abgefangen_%": 0.8
+   },
+   {
+    "schwelle": 0.7,
+    "automatisch_%": 96.5,
+    "trefferquote_automatisch_%": 24.0,
+    "eskaliert_je_100": 3.5,
+    "davon_berechtigt_%": 88.6,
+    "davon_unnoetig_%": 11.4,
+    "verpasste_fehler_je_100": 73.3,
+    "anteil_aller_fehler_abgefangen_%": 4.1
+   },
+   {
+    "schwelle": 0.8,
+    "automatisch_%": 92.2,
+    "trefferquote_automatisch_%": 24.9,
+    "eskaliert_je_100": 7.8,
+    "davon_berechtigt_%": 92.3,
+    "davon_unnoetig_%": 7.7,
+    "verpasste_fehler_je_100": 69.2,
+    "anteil_aller_fehler_abgefangen_%": 9.4
+   },
+   {
+    "schwelle": 0.9,
+    "automatisch_%": 72.0,
+    "trefferquote_automatisch_%": 26.5,
+    "eskaliert_je_100": 28.0,
+    "davon_berechtigt_%": 83.9,
+    "davon_unnoetig_%": 16.1,
+    "verpasste_fehler_je_100": 52.9,
+    "anteil_aller_fehler_abgefangen_%": 30.8
+   },
+   {
+    "schwelle": 0.95,
+    "automatisch_%": 39.3,
+    "trefferquote_automatisch_%": 23.9,
+    "eskaliert_je_100": 60.7,
+    "davon_berechtigt_%": 76.6,
+    "davon_unnoetig_%": 23.4,
+    "verpasste_fehler_je_100": 29.9,
+    "anteil_aller_fehler_abgefangen_%": 60.9
+   }
+  ],
+  "eskalation_nach_scaling": [
+   {
+    "schwelle": 0.5,
+    "automatisch_%": 0.0,
+    "trefferquote_automatisch_%": null,
+    "eskaliert_je_100": 100.0,
+    "davon_berechtigt_%": 76.4,
+    "davon_unnoetig_%": 23.6,
+    "verpasste_fehler_je_100": 0.0,
+    "anteil_aller_fehler_abgefangen_%": 100.0
+   },
+   {
+    "schwelle": 0.6,
+    "automatisch_%": 0.0,
+    "trefferquote_automatisch_%": null,
+    "eskaliert_je_100": 100.0,
+    "davon_berechtigt_%": 76.4,
+    "davon_unnoetig_%": 23.6,
+    "verpasste_fehler_je_100": 0.0,
+    "anteil_aller_fehler_abgefangen_%": 100.0
+   },
+   {
+    "schwelle": 0.7,
+    "automatisch_%": 0.0,
+    "trefferquote_automatisch_%": null,
+    "eskaliert_je_100": 100.0,
+    "davon_berechtigt_%": 76.4,
+    "davon_unnoetig_%": 23.6,
+    "verpasste_fehler_je_100": 0.0,
+    "anteil_aller_fehler_abgefangen_%": 100.0
+   },
+   {
+    "schwelle": 0.8,
+    "automatisch_%": 0.0,
+    "trefferquote_automatisch_%": null,
+    "eskaliert_je_100": 100.0,
+    "davon_berechtigt_%": 76.4,
+    "davon_unnoetig_%": 23.6,
+    "verpasste_fehler_je_100": 0.0,
+    "anteil_aller_fehler_abgefangen_%": 100.0
+   },
+   {
+    "schwelle": 0.9,
+    "automatisch_%": 0.0,
+    "trefferquote_automatisch_%": null,
+    "eskaliert_je_100": 100.0,
+    "davon_berechtigt_%": 76.4,
+    "davon_unnoetig_%": 23.6,
+    "verpasste_fehler_je_100": 0.0,
+    "anteil_aller_fehler_abgefangen_%": 100.0
+   },
+   {
+    "schwelle": 0.95,
+    "automatisch_%": 0.0,
+    "trefferquote_automatisch_%": null,
+    "eskaliert_je_100": 100.0,
+    "davon_berechtigt_%": 76.4,
+    "davon_unnoetig_%": 23.6,
+    "verpasste_fehler_je_100": 0.0,
+    "anteil_aller_fehler_abgefangen_%": 100.0
+   }
+  ],
+  "kosten": {
+   "kosten_je_100_wahrscheinlichste_klasse": 76.4,
+   "kosten_je_100_kostenoptimal": 76.4,
+   "kosten_je_100_mit_mensch": 30.0,
+   "an_mensch_%": 100.0
+  },
+  "unbekannte_klasse_im_test": 0,
+  "kosten_mehrheit_je_100": 71.2
+ }
+}

@@ -15,7 +15,7 @@ PROMPTS = Path(os.environ.get("SPIKE_PROMPTS", Path(__file__).resolve().parents[
 
 SEED = 42
 
-# Zeitliche Aufteilung (Team-Sync, Beschluss d4)
+# Zeitliche Aufteilung: Training, Kalibrierung, Test
 SPLITS = {"train": ("2015-01-01", "2020-01-01"), "cal": ("2020-01-01", "2021-01-01"), "test": ("2021-01-01", "2022-01-01")}
 # Späte Labels (Duplikat, Rückfrage) sind am Datenende unvollständig: Test endet am 30.09.2021
 LATE_END = "2021-10-01"
@@ -29,12 +29,12 @@ SAMPLE_N = 1000
 LLM_BACKENDS = {
     "qwen3-8b": {"kind": "ollama", "base_url": os.environ.get("OLLAMA_URL", "http://llm:11434"), "model": "qwen3:8b"},
     "qwen3-14b": {"kind": "ollama", "base_url": os.environ.get("OLLAMA_URL", "http://llm:11434"), "model": "qwen3:14b"},
-    # Finaler Lauf (Plan 3.7), noch nicht aktiv:
+    # API-Modelle, noch nicht angebunden (methods/l1_zero_shot.py: chat_json):
     # "haiku-5-5": {"kind": "anthropic", "model": "claude-haiku-5-5"},
     # "gpt-6-luna": {"kind": "openai", "model": "gpt-6-luna"},
 }
 
-# Hugging-Face-Modelle (Downloads freigegeben am 15.11.2026)
+# Hugging-Face-Modelle
 EMBED_MODEL = "BAAI/bge-base-en-v1.5"
 ENCODER_MODEL = "answerdotai/ModernBERT-base"
 CROSS_ENCODER = "cross-encoder/ms-marco-MiniLM-L6-v2"

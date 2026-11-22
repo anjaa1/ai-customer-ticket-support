@@ -1,7 +1,4 @@
-"""Aufgaben-Steckbriefe für den Spike: Klassenbeschreibungen, Kostenmatrix, „dringend“-Klassen.
-
-Die Beschreibungen nutzen Laya und die LLMs als Optionen; klassische Verfahren brauchen sie nicht.
-"""
+"""Aufgaben: Frage, Klassenbeschreibungen (für LLM und Laya), Kostenmatrix, „dringend“-Klassen."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

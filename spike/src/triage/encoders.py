@@ -1,4 +1,4 @@
-"""Satz-Embeddings und Cross-Encoder direkt mit transformers (ohne sentence-transformers, siehe Dockerfile)."""
+"""Satz-Embeddings (bge) und Cross-Encoder direkt mit transformers."""
 from __future__ import annotations
 
 import numpy as np

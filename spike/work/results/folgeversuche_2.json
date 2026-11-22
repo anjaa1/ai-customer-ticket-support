@@ -1,0 +1,631 @@
+{
+ "V9_statistik": {
+  "E1": {
+   "verfahren": {
+    "E2": {
+     "macro_f1": 0.951,
+     "macro_f1_ki95": [
+      0.937,
+      0.964
+     ],
+     "kosten_je_100": 4.2,
+     "kosten_ki95": [
+      3.1,
+      5.4
+     ]
+    },
+    "S1": {
+     "macro_f1": 0.948,
+     "macro_f1_ki95": [
+      0.934,
+      0.962
+     ],
+     "kosten_je_100": 4.4,
+     "kosten_ki95": [
+      3.3,
+      5.7
+     ]
+    },
+    "K1": {
+     "macro_f1": 0.934,
+     "macro_f1_ki95": [
+      0.917,
+      0.948
+     ],
+     "kosten_je_100": 5.6,
+     "kosten_ki95": [
+      4.4,
+      7.0
+     ]
+    }
+   },
+   "mcnemar": {
+    "paar": "E2 gegen S1",
+    "nur_a_richtig": 13,
+    "nur_b_richtig": 10,
+    "p": 0.6776
+   },
+   "kostendifferenz_a_minus_b_je_100": {
+    "mittel": -0.3,
+    "ki95": [
+     -0.9,
+     0.4
+    ]
+   },
+   "n": 1000
+  },
+  "R1": {
+   "verfahren": {
+    "E2": {
+     "macro_f1": 0.545,
+     "macro_f1_ki95": [
+      0.466,
+      0.58
+     ],
+     "kosten_je_100": 21.8,
+     "kosten_ki95": [
+      20.3,
+      23.5
+     ]
+    },
+    "K1": {
+     "macro_f1": 0.548,
+     "macro_f1_ki95": [
+      0.467,
+      0.587
+     ],
+     "kosten_je_100": 24.3,
+     "kosten_ki95": [
+      22.6,
+      26.1
+     ]
+    },
+    "S1": {
+     "macro_f1": 0.519,
+     "macro_f1_ki95": [
+      0.448,
+      0.555
+     ],
+     "kosten_je_100": 24.4,
+     "kosten_ki95": [
+      22.5,
+      26.3
+     ]
+    }
+   },
+   "mcnemar": {
+    "paar": "E2 gegen K1",
+    "nur_a_richtig": 67,
+    "nur_b_richtig": 53,
+    "p": 0.2352
+   },
+   "kostendifferenz_a_minus_b_je_100": {
+    "mittel": -2.5,
+    "ki95": [
+     -4.1,
+     -0.9
+    ]
+   },
+   "n": 1000
+  },
+  "R2": {
+   "verfahren": {
+    "S1": {
+     "macro_f1": 0.327,
+     "macro_f1_ki95": [
+      0.284,
+      0.357
+     ],
+     "kosten_je_100": 28.8,
+     "kosten_ki95": [
+      28.1,
+      29.7
+     ]
+    },
+    "K1": {
+     "macro_f1": 0.309,
+     "macro_f1_ki95": [
+      0.258,
+      0.342
+     ],
+     "kosten_je_100": 28.1,
+     "kosten_ki95": [
+      26.8,
+      29.5
+     ]
+    },
+    "K2": {
+     "macro_f1": 0.31,
+     "macro_f1_ki95": [
+      0.26,
+      0.343
+     ],
+     "kosten_je_100": 28.7,
+     "kosten_ki95": [
+      27.4,
+      29.9
+     ]
+    }
+   },
+   "mcnemar": {
+    "paar": "S1 gegen K1",
+    "nur_a_richtig": 148,
+    "nur_b_richtig": 117,
+    "p": 0.0651
+   },
+   "kostendifferenz_a_minus_b_je_100": {
+    "mittel": 0.8,
+    "ki95": [
+     -0.6,
+     2.2
+    ]
+   },
+   "n": 1000
+  },
+  "D1": {
+   "verfahren": {
+    "S1": {
+     "macro_f1": 0.266,
+     "macro_f1_ki95": [
+      0.241,
+      0.295
+     ],
+     "kosten_je_100": 51.4,
+     "kosten_ki95": [
+      45.2,
+      58.3
+     ]
+    },
+    "K4": {
+     "macro_f1": 0.235,
+     "macro_f1_ki95": [
+      0.227,
+      0.248
+     ],
+     "kosten_je_100": 52.5,
+     "kosten_ki95": [
+      46.0,
+      59.6
+     ]
+    },
+    "K1": {
+     "macro_f1": 0.233,
+     "macro_f1_ki95": [
+      0.226,
+      0.245
+     ],
+     "kosten_je_100": 51.6,
+     "kosten_ki95": [
+      45.0,
+      59.2
+     ]
+    }
+   },
+   "mcnemar": {
+    "paar": "S1 gegen K4",
+    "nur_a_richtig": 22,
+    "nur_b_richtig": 48,
+    "p": 0.0025
+   },
+   "kostendifferenz_a_minus_b_je_100": {
+    "mittel": -1.1,
+    "ki95": [
+     -7.2,
+     4.7
+    ]
+   },
+   "n": 1000
+  },
+  "D2": {
+   "verfahren": {
+    "K4": {
+     "macro_f1": 0.464,
+     "macro_f1_ki95": [
+      0.393,
+      0.535
+     ],
+     "kosten_je_100": 31.6,
+     "kosten_ki95": [
+      27.4,
+      36.2
+     ]
+    },
+    "K3": {
+     "macro_f1": 0.414,
+     "macro_f1_ki95": [
+      0.351,
+      0.477
+     ],
+     "kosten_je_100": 33.7,
+     "kosten_ki95": [
+      29.4,
+      38.3
+     ]
+    },
+    "E1": {
+     "macro_f1": 0.456,
+     "macro_f1_ki95": [
+      0.391,
+      0.519
+     ],
+     "kosten_je_100": 34.2,
+     "kosten_ki95": [
+      30.0,
+      38.9
+     ]
+    },
+    "S1": {
+     "macro_f1": 0.554,
+     "macro_f1_ki95": [
+      0.479,
+      0.62
+     ],
+     "kosten_je_100": 35.4,
+     "kosten_ki95": [
+      31.3,
+      40.0
+     ]
+    }
+   },
+   "mcnemar": {
+    "paar": "K4 gegen K3",
+    "nur_a_richtig": 18,
+    "nur_b_richtig": 19,
+    "p": 1.0
+   },
+   "kostendifferenz_a_minus_b_je_100": {
+    "mittel": -2.1,
+    "ki95": [
+     -5.4,
+     1.4
+    ]
+   },
+   "n": 1000
+  }
+ },
+ "V11_zweistufiges_routing": {
+  "flach_K1": {
+   "accuracy": 0.618,
+   "kosten_je_100": 23.7,
+   "automatisch_%": 41.8,
+   "schwelle": 0.85
+  },
+  "zweistufig_K1": {
+   "accuracy": 0.612,
+   "kosten_je_100": 23.6,
+   "automatisch_%": 38.2,
+   "schwelle": 0.875
+  },
+  "nur_stufe1": {
+   "accuracy": 0.812,
+   "kosten_je_100": 16.2,
+   "automatisch_%": 77.5,
+   "schwelle": 0.725
+  },
+  "hinweis": "Kosten: Fehler 1, Mensch 0,3; beste Schwelle auf der Test-Stichprobe gewählt (optimistisch, für beide gleich)"
+ },
+ "V14_kontext_prioritaet": {
+  "hinweis": "Kontextfelder im Endstand: Obergrenze, kein einsatzfähiges Modell",
+  "fuellgrad_test_%": {
+   "support_refs": 74.1,
+   "uis": 19.6,
+   "severity": 100.0,
+   "votes": 100.0,
+   "watches": 100.0
+  },
+  "nur_text": {
+   "macro_f1": 0.233,
+   "accuracy": 0.85,
+   "kosten": {
+    "kosten_je_100_wahrscheinlichste_klasse": 51.9,
+    "kosten_je_100_kostenoptimal": 52.5,
+    "kosten_je_100_mit_mensch": 52.3,
+    "an_mensch_%": 2.1
+   },
+   "dringend_auroc": 0.659
+  },
+  "nur_kontext": {
+   "macro_f1": 0.321,
+   "accuracy": 0.813,
+   "kosten": {
+    "kosten_je_100_wahrscheinlichste_klasse": 41.6,
+    "kosten_je_100_kostenoptimal": 34.0,
+    "kosten_je_100_mit_mensch": 33.8,
+    "an_mensch_%": 1.9
+   },
+   "dringend_auroc": 0.859,
+   "wichtigkeit_kontext": {
+    "support_refs": 10929,
+    "uis": 10498,
+    "severity": 3279,
+    "votes": 10760,
+    "watches": 12534
+   }
+  },
+  "text_und_kontext": {
+   "macro_f1": 0.339,
+   "accuracy": 0.835,
+   "kosten": {
+    "kosten_je_100_wahrscheinlichste_klasse": 41.4,
+    "kosten_je_100_kostenoptimal": 29.7,
+    "kosten_je_100_mit_mensch": 29.8,
+    "an_mensch_%": 0.5
+   },
+   "dringend_auroc": 0.882,
+   "wichtigkeit_kontext": {
+    "support_refs": 614,
+    "uis": 463,
+    "severity": 696,
+    "votes": 351,
+    "watches": 895
+   }
+  },
+  "mehrheit_kosten_je_100": 50.9
+ },
+ "V12_transfer_B": {
+  "n": {
+   "train": 22869,
+   "test": 2859,
+   "cal": 2859
+  },
+  "sprachen": {
+   "en": 16338,
+   "de": 12249
+  },
+  "hinweis": "synthetischer Datensatz (Tobi-Bueck/customer-support-tickets, CC BY-NC 4.0); zufälliger, nach Queue geschichteter Split",
+  "queue": {
+   "K1": {
+    "macro_f1": 0.509,
+    "accuracy": 0.597,
+    "top3": 0.877,
+    "ece": 0.1011,
+    "kosten": {
+     "kosten_je_100_wahrscheinlichste_klasse": 40.3,
+     "kosten_je_100_kostenoptimal": 40.3,
+     "kosten_je_100_mit_mensch": 26.4,
+     "an_mensch_%": 74.7
+    },
+    "macro_f1_en": 0.607,
+    "macro_f1_de": 0.354
+   },
+   "mehrheit_kosten_je_100": 69.2,
+   "E2_ModernBERT": {
+    "macro_f1": 0.328,
+    "accuracy": 0.457,
+    "top3": 0.788,
+    "ece": 0.0477,
+    "kosten": {
+     "kosten_je_100_wahrscheinlichste_klasse": 54.3,
+     "kosten_je_100_kostenoptimal": 54.3,
+     "kosten_je_100_mit_mensch": 27.7,
+     "an_mensch_%": 89.5
+    },
+    "macro_f1_en": 0.353,
+    "macro_f1_de": 0.292
+   }
+  },
+  "priority": {
+   "K1": {
+    "macro_f1": 0.605,
+    "accuracy": 0.637,
+    "top3": null,
+    "ece": 0.0274,
+    "kosten": {
+     "kosten_je_100_wahrscheinlichste_klasse": 84.8,
+     "kosten_je_100_kostenoptimal": 38.6,
+     "kosten_je_100_mit_mensch": 38.6,
+     "an_mensch_%": 0.0
+    },
+    "macro_f1_en": 0.682,
+    "macro_f1_de": 0.505
+   },
+   "mehrheit_kosten_je_100": 208.8,
+   "E2_ModernBERT": {
+    "macro_f1": 0.419,
+    "accuracy": 0.501,
+    "top3": null,
+    "ece": 0.039,
+    "kosten": {
+     "kosten_je_100_wahrscheinlichste_klasse": 127.0,
+     "kosten_je_100_kostenoptimal": 40.6,
+     "kosten_je_100_mit_mensch": 40.6,
+     "an_mensch_%": 0.0
+    },
+    "macro_f1_en": 0.444,
+    "macro_f1_de": 0.373
+   }
+  },
+  "type": {
+   "K1": {
+    "macro_f1": 0.873,
+    "accuracy": 0.877,
+    "top3": 1.0,
+    "ece": 0.0553,
+    "kosten": {
+     "kosten_je_100_wahrscheinlichste_klasse": 12.3,
+     "kosten_je_100_kostenoptimal": 12.3,
+     "kosten_je_100_mit_mensch": 11.0,
+     "an_mensch_%": 18.9
+    },
+    "macro_f1_en": 0.893,
+    "macro_f1_de": 0.849
+   },
+   "mehrheit_kosten_je_100": 58.7,
+   "E2_ModernBERT": {
+    "macro_f1": 0.841,
+    "accuracy": 0.843,
+    "top3": 1.0,
+    "ece": 0.0182,
+    "kosten": {
+     "kosten_je_100_wahrscheinlichste_klasse": 15.7,
+     "kosten_je_100_kostenoptimal": 15.7,
+     "kosten_je_100_mit_mensch": 13.3,
+     "an_mensch_%": 27.7
+    },
+    "macro_f1_en": 0.861,
+    "macro_f1_de": 0.816
+   }
+  }
+ },
+ "V10_merkmale_H2": {
+  "E1": {
+   "K1_nur_titel": 0.875,
+   "K1_titel_beschreibung": 0.934,
+   "K3_text_und_merkmale": 0.927,
+   "K3_merkmale_wichtigkeit": {
+    "f_desc_len": 263,
+    "f_title_len": 324,
+    "f_template": 29,
+    "f_code": 26,
+    "f_url": 3,
+    "f_stack": 8,
+    "f_env": 97,
+    "f_lines": 80
+   },
+   "K3_nur_text": 0.927
+  },
+  "R1": {
+   "K1_nur_titel": 0.465,
+   "K1_titel_beschreibung": 0.59,
+   "K3_text_und_merkmale": 0.449,
+   "K3_merkmale_wichtigkeit": {
+    "f_desc_len": 3568,
+    "f_title_len": 4374,
+    "f_template": 50,
+    "f_code": 76,
+    "f_url": 46,
+    "f_stack": 52,
+    "f_env": 963,
+    "f_lines": 1202
+   },
+   "K3_nur_text": 0.47
+  },
+  "D2": {
+   "K1_nur_titel": 0.459,
+   "K1_titel_beschreibung": 0.464,
+   "K3_text_und_merkmale": 0.448,
+   "K3_merkmale_wichtigkeit": {
+    "f_desc_len": 318,
+    "f_title_len": 520,
+    "f_template": 22,
+    "f_code": 5,
+    "f_url": 11,
+    "f_stack": 24,
+    "f_env": 123,
+    "f_lines": 152
+   },
+   "K3_nur_text": 0.45
+  }
+ },
+ "V13_llm_dringlichkeit_B": {
+  "verteilung_wahr_%": {
+   "high": 39.7,
+   "medium": 39.7,
+   "low": 20.6
+  },
+  "verteilung_vorhergesagt_%": {
+   "high": 44.8,
+   "medium": 36.8,
+   "low": 18.4
+  },
+  "macro_f1": 0.399,
+  "accuracy": 0.429,
+  "kosten": {
+   "kosten_je_100_wahrscheinlichste_klasse": 156.1,
+   "kosten_je_100_kostenoptimal": 40.4,
+   "kosten_je_100_mit_mensch": 40.4,
+   "an_mensch_%": 0.0
+  },
+  "ece": 0.425,
+  "fehlgeschlagen": 0
+ },
+ "V17_fruehsignale_prioritaet": {
+  "hinweis": "Kontext rekonstruiert zum Zeitpunkt Eingang + h Tage; Votes/Watches ohne Historie, daher nicht enthalten",
+  "anteil_mit_signal_test_%": {
+   "0_tage": {
+    "support_refs": 29.4,
+    "uis": 14.3,
+    "severity": 96.5,
+    "remote_links": 0.0,
+    "links": 0.0,
+    "attachments": 0.0,
+    "kommentare": 0.0
+   },
+   "1_tage": {
+    "support_refs": 67.6,
+    "uis": 14.3,
+    "severity": 96.6,
+    "remote_links": 11.3,
+    "links": 8.6,
+    "attachments": 14.5,
+    "kommentare": 12.5
+   },
+   "7_tage": {
+    "support_refs": 72.4,
+    "uis": 16.3,
+    "severity": 96.6,
+    "remote_links": 19.5,
+    "links": 11.2,
+    "attachments": 16.2,
+    "kommentare": 22.3
+   }
+  },
+  "kontext_0_tage": {
+   "macro_f1": 0.285,
+   "kosten_optimal": 42.3,
+   "dringend_auroc": 0.755,
+   "wichtigkeit": {
+    "support_refs": 17468,
+    "uis": 25295,
+    "severity": 3923,
+    "remote_links": 0,
+    "links": 0,
+    "attachments": 0,
+    "kommentare": 1314
+   }
+  },
+  "text_und_kontext_0_tage": {
+   "macro_f1": 0.268,
+   "kosten_optimal": 41.0,
+   "dringend_auroc": 0.778
+  },
+  "kontext_1_tage": {
+   "macro_f1": 0.299,
+   "kosten_optimal": 40.3,
+   "dringend_auroc": 0.801,
+   "wichtigkeit": {
+    "support_refs": 10077,
+    "uis": 13718,
+    "severity": 4297,
+    "remote_links": 5389,
+    "links": 4215,
+    "attachments": 4732,
+    "kommentare": 5572
+   }
+  },
+  "text_und_kontext_1_tage": {
+   "macro_f1": 0.285,
+   "kosten_optimal": 39.8,
+   "dringend_auroc": 0.802
+  },
+  "kontext_7_tage": {
+   "macro_f1": 0.358,
+   "kosten_optimal": 35.1,
+   "dringend_auroc": 0.838,
+   "wichtigkeit": {
+    "support_refs": 9013,
+    "uis": 10899,
+    "severity": 4031,
+    "remote_links": 6600,
+    "links": 4620,
+    "attachments": 4845,
+    "kommentare": 7992
+   }
+  },
+  "text_und_kontext_7_tage": {
+   "macro_f1": 0.377,
+   "kosten_optimal": 33.8,
+   "dringend_auroc": 0.849
+  }
+ }
+}
