@@ -2,7 +2,7 @@
 
 **Potenziale und Grenzen KI-basierter Ticketoptimierung** · KI-Consulting-Projekt im Team
 
-Dieser Ordner enthält die Datenanalyse. Wir prüfen, ob KI Support-Tickets automatisch einordnen kann (Typ, Priorität, zuständiges Team) und ab welchem Volumen sich das lohnt. Datengrundlage ist die Instanz **Jira** (jira.atlassian.com) aus dem Public Jira Dataset: 274.535 Tickets von 2002 bis Januar 2022.
+Dieser Ordner enthält die Datenanalyse. Wir prüfen, ob KI Support-Tickets automatisch einordnen kann (Typ, Priorität, zuständiges Team) und ab welchem Volumen sich das lohnt. Datengrundlage ist die Instanz **Jira** (jira.atlassian.com) aus dem Public Jira Dataset: 274.535 Tickets von 2002 bis Januar 2022 (im Rohexport 274.545; 10 davon sind doppelt).
 
 ## Inhalt
 
@@ -30,7 +30,7 @@ uv sync
 
 Die Daten liegen nicht im Repository (Größe, Lizenz CC BY 4.0). Es gibt zwei Wege:
 
-1. **Fertige Parquet-Dateien** aus dem gemeinsamen Datenordner des Teams nach `analysis/data/parquet/` und `analysis/data/metadata/` kopieren. Kein Docker nötig.
+1. **Fertige Parquet-Dateien** aus dem gemeinsamen Datenordner des Teams nach `analysis/data/parquet/` und `analysis/data/metadata/` kopieren. Kein Docker nötig. Nur für das Team; wer keinen Zugang hat, nutzt Weg 2.
 2. **Selbst erzeugen.** Dafür braucht man Docker Desktop und die Zip `2025-06-23 ThePublicJiraDataset.zip` von [Zenodo 15719919](https://zenodo.org/records/15719919) (5,8 GB):
 
    ```bash

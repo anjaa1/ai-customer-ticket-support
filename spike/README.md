@@ -88,7 +88,7 @@ uv run python -m triage.s01_daten --task D2
 uv run python -m triage.s03_laeufe --task D2 --method R,K1,K4
 ```
 
-**Mit Grafikkarte** über Docker (alle Verfahren):
+**Mit Grafikkarte** über Docker (alle Verfahren). Hinweis: Das Image mit der öffentlichen Basis (`python:3.12-slim` plus torch für CUDA 12.8) ist noch nicht getestet. Wenn der Build scheitert, zuerst den Weg ohne Grafikkarte nutzen.
 
 ```bash
 cp .env.example .env                      # JIRA_DATA_DIR eintragen

@@ -1,6 +1,6 @@
 # Ticket-Triage mit KI
 
-KI-Consulting-Projekt im Team. Wir untersuchen, welche Schritte der Ticket-Triage KI übernehmen kann und was sich wirtschaftlich lohnt. Datengrundlage ist der öffentliche Bug-Tracker von Atlassian (Public Jira Dataset, Instanz Jira, 274.535 Tickets).
+KI-Consulting-Projekt im Team. Wir untersuchen, welche Schritte der Ticket-Triage KI übernehmen kann und was sich wirtschaftlich lohnt. Datengrundlage ist der öffentliche Bug-Tracker von Atlassian (Public Jira Dataset, Instanz Jira, 274.535 Tickets; der Rohexport hat 274.545, davon sind 10 doppelt).
 
 **Ergebnis bisher:** Aus dem Ticket-Text allein tragen drei Aufgaben: Schwere eines Fehlers (Severity, D2), grobe Produktzuordnung (R1) und die Suche nach ähnlichen Tickets (E3). Priorität (D1) und Zuordnung zur Komponente (R2) werden erst mit Kontext aus anderen Systemen gut. Ticket-Typ (E1), Rückfrage-Bedarf (E2), Bearbeiter (R3) und Relevanz von Wünschen (D3) tragen nicht. Beim Ticket-Typ liegt das nicht an der Genauigkeit (Macro-F1 0,95): Der Support legt den Typ schon vor dem Ticket fest, die KI hat dort nichts zu entscheiden (Folgeversuch V15). Details: [spike/README.md](spike/README.md).
 
@@ -26,6 +26,8 @@ Die Fragen stammen aus dem Research Canvas des Teams. Die EDA hat sie in sieben 
 | [spike/](spike/) | Methodenvergleich: alle Verfahren einmal auf allen Aufgaben, Folgeversuche V1–V17 | abgeschlossen |
 | [vertiefung/](vertiefung/) | Vertiefung einzelner Aufgaben, ein Ordner je Thema | in Arbeit |
 
+„Spike“ ist ein Begriff aus der agilen Entwicklung: ein zeitlich begrenzter Versuch, um schnell zu sehen, was technisch geht. Hier heißt das: jedes Verfahren einmal grob auf jeder Aufgabe, ohne Feinabstimmung.
+
 Die Reihenfolge entspricht dem Projektverlauf. Die EDA hat geprüft, ob der Datensatz die Fragen beantworten kann. Die Entscheidungsvorlage unter `analysis/entscheidungsvorlage/` hat den Stand vor dem Spike. Der Spike hat ihre Empfehlung in Teilen geändert; maßgeblich ist [spike/README.md](spike/README.md).
 
 ## Einstieg
@@ -43,6 +45,19 @@ Die Reihenfolge entspricht dem Projektverlauf. Die EDA hat geprüft, ob der Date
 2. Datenaufbereitung verstehen: [spike/DATEN.md](spike/DATEN.md).
 3. Einen Lauf nachrechnen: [spike/README.md](spike/README.md), Abschnitt „Ausführen“.
 4. Eigene Vertiefung anlegen: [vertiefung/README.md](vertiefung/README.md).
+
+## Umgebung
+
+Jeder Ordner hat seine eigene Python-Umgebung, weil EDA und Spike unterschiedliche Pakete brauchen.
+
+| Ordner | Umgebung | Einrichten | Ausführen |
+|---|---|---|---|
+| `analysis/` | uv-Projekt (`pyproject.toml`) | `cd analysis && uv sync` | `uv run jupyter lab` |
+| `spike/` ohne Grafikkarte | `requirements.txt` | `cd spike && uv venv && uv pip install -r requirements.txt` | `uv run python -m triage.s03_laeufe …` (Variablen siehe [spike/README.md](spike/README.md)) |
+| `spike/` mit Grafikkarte | Docker (`Dockerfile`, `docker-compose.yml`) | `docker compose build worker` | `docker compose run --rm --no-deps worker triage.s03_laeufe …` |
+| `vertiefung/` | dieselbe wie `spike/` | wie `spike/` ohne Grafikkarte | Umgebung aktivieren (`spike/.venv/Scripts/activate` unter Windows, sonst `spike/.venv/bin/activate`), dann im Hauptordner `python vertiefung/severity/01_baseline_spike.py` |
+
+Die Daten (`analysis/data/`) braucht jede der drei Umgebungen.
 
 ## Kürzel
 
@@ -76,6 +91,8 @@ Die Reihenfolge entspricht dem Projektverlauf. Die EDA hat geprüft, ob der Date
 **Achtung:** Die Verfahren E1 und E2 tragen dieselben Kürzel wie die Aufgaben E1 und E2. Im Code bleiben die Kürzel, weil Ergebnisdateien und Vertiefungen darauf aufbauen. In den Dokumenten steht deshalb der Name vor dem Kürzel, z. B. „ModernBERT (E2)“. Quellenangaben haben das Format `Aufgabe/Verfahren`: `R1/E2` heißt Aufgabe R1, Verfahren ModernBERT.
 
 **Befunde und Folgeversuche:** B1–B12 sind Befunde aus dem Spike, V1–V17 die Folgeversuche dazu. Beide stehen in [spike/BEFUNDE.md](spike/BEFUNDE.md).
+
+**Arbeitspakete AP1–AP4:** Planung aus der Zeit vor dem Spike (Entscheidungsvorlage und Business Case in `analysis/`): AP1 Datenaufbereitung, AP2 Routing, AP3 Eingangsprüfung, AP4 Business Case. Sie sind durch Spike und Vertiefungen abgelöst.
 
 ## Begriffe
 

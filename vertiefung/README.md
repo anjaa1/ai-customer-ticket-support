@@ -13,7 +13,12 @@ Hier vertiefen wir einzelne Aufgaben aus dem Spike. Jede Vertiefung hat einen ei
 
 ## Ausführen
 
-Voraussetzung: Datensätze aus dem Spike unter `spike/work/tasks/` (siehe [spike/README.md](../spike/README.md), `s01_daten`). Vom Repository-Ordner aus:
+Voraussetzungen:
+
+- Umgebung aus `spike/` (siehe README im Hauptordner, Abschnitt „Umgebung“).
+- Datensätze aus dem Spike unter `spike/work/tasks/` (siehe [spike/README.md](../spike/README.md), `s01_daten`).
+
+Mit aktivierter Umgebung vom Repository-Ordner aus:
 
 ```bash
 python vertiefung/severity/01_baseline_spike.py
