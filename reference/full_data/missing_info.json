@@ -1,0 +1,280 @@
+{
+  "n_staff_accounts": 3348,
+  "uses_original_description": true,
+  "share_issues_reported_by_staff": 0.547,
+  "share_reported_by_staff_by_type": {
+    "Bug": 0.584,
+    "Suggestion": 0.514,
+    "Support Request": 0.016
+  },
+  "comment_role_share": {
+    "other": 0.482,
+    "staff": 0.382,
+    "reporter": 0.136
+  },
+  "first_staff_response_mix": {
+    "Bug": {
+      "other": 0.561,
+      "redirect_support": 0.166,
+      "info_request": 0.135,
+      "closure_notice": 0.067,
+      "duplicate": 0.045,
+      "fix_released": 0.025,
+      "empty": 0.0
+    },
+    "Suggestion": {
+      "other": 0.495,
+      "closure_notice": 0.383,
+      "info_request": 0.049,
+      "duplicate": 0.037,
+      "redirect_support": 0.027,
+      "fix_released": 0.009,
+      "empty": 0.0
+    }
+  },
+  "share_customer_tickets_with_staff_comment": 0.714,
+  "median_hours_to_first_staff_comment": {
+    "Bug": 87.9,
+    "Suggestion": 7326.2
+  },
+  "info_request_rate": {
+    "all_customer_tickets": 0.075,
+    "by_type": {
+      "Bug": 0.114,
+      "Suggestion": 0.042,
+      "Support Request": 0.117
+    },
+    "by_year_bug": {
+      "1982": 0.0,
+      "2002": 0.115,
+      "2003": 0.182,
+      "2004": 0.198,
+      "2005": 0.229,
+      "2006": 0.186,
+      "2007": 0.186,
+      "2008": 0.142,
+      "2009": 0.11,
+      "2010": 0.095,
+      "2011": 0.105,
+      "2012": 0.121,
+      "2013": 0.165,
+      "2014": 0.123,
+      "2015": 0.104,
+      "2016": 0.099,
+      "2017": 0.082,
+      "2018": 0.06,
+      "2019": 0.049,
+      "2020": 0.026,
+      "2021": 0.052,
+      "2022": 0.071
+    },
+    "by_project_bug_top": {
+      "JPOSERVER": {
+        "mean": 0.281,
+        "size": 260
+      },
+      "BSERV": {
+        "mean": 0.162,
+        "size": 1088
+      },
+      "CONFSERVER": {
+        "mean": 0.146,
+        "size": 10724
+      },
+      "BAM": {
+        "mean": 0.146,
+        "size": 1580
+      },
+      "CRUC": {
+        "mean": 0.141,
+        "size": 596
+      },
+      "SRCTREEWIN": {
+        "mean": 0.125,
+        "size": 6633
+      },
+      "FE": {
+        "mean": 0.124,
+        "size": 733
+      },
+      "JRASERVER": {
+        "mean": 0.122,
+        "size": 8898
+      },
+      "CWD": {
+        "mean": 0.118,
+        "size": 501
+      },
+      "CONFCLOUD": {
+        "mean": 0.117,
+        "size": 3205
+      },
+      "SRCTREE": {
+        "mean": 0.11,
+        "size": 2712
+      },
+      "BCLOUD": {
+        "mean": 0.092,
+        "size": 8625
+      }
+    }
+  },
+  "ask_topics_share_of_info_requests": {
+    "Bug": {
+      "example_data": 0.317,
+      "version": 0.227,
+      "environment": 0.211,
+      "config_setup": 0.182,
+      "steps_to_reproduce": 0.176,
+      "clarification": 0.147,
+      "screenshot_video": 0.097,
+      "logs_stacktrace": 0.096,
+      "error_message": 0.094,
+      "support_zip_sysinfo": 0.005
+    },
+    "Suggestion": {
+      "clarification": 0.38,
+      "example_data": 0.28,
+      "config_setup": 0.252,
+      "environment": 0.147,
+      "version": 0.121,
+      "screenshot_video": 0.044,
+      "steps_to_reproduce": 0.03,
+      "logs_stacktrace": 0.028,
+      "error_message": 0.02
+    }
+  },
+  "n_first_info_requests": 9311,
+  "predictors_bug": {
+    "n_bugs_with_staff_comment": 39708,
+    "base_ask_rate": 0.156,
+    "feature_lift": {
+      "desc_empty": {
+        "share_with": 0.05,
+        "ask_rate_with": 0.124,
+        "ask_rate_without": 0.158
+      },
+      "env_filled": {
+        "share_with": 0.305,
+        "ask_rate_with": 0.194,
+        "ask_rate_without": 0.14
+      },
+      "versions_filled": {
+        "share_with": 0.541,
+        "ask_rate_with": 0.188,
+        "ask_rate_without": 0.119
+      },
+      "components_filled": {
+        "share_with": 0.627,
+        "ask_rate_with": 0.153,
+        "ask_rate_without": 0.163
+      },
+      "has_steps": {
+        "share_with": 0.134,
+        "ask_rate_with": 0.13,
+        "ask_rate_without": 0.161
+      },
+      "has_expected_actual": {
+        "share_with": 0.056,
+        "ask_rate_with": 0.073,
+        "ask_rate_without": 0.161
+      },
+      "has_stacktrace": {
+        "share_with": 0.051,
+        "ask_rate_with": 0.212,
+        "ask_rate_without": 0.153
+      },
+      "has_code_block": {
+        "share_with": 0.09,
+        "ask_rate_with": 0.146,
+        "ask_rate_without": 0.157
+      },
+      "has_version_mention": {
+        "share_with": 0.221,
+        "ask_rate_with": 0.173,
+        "ask_rate_without": 0.152
+      },
+      "has_url": {
+        "share_with": 0.217,
+        "ask_rate_with": 0.13,
+        "ask_rate_without": 0.164
+      },
+      "has_browser_os": {
+        "share_with": 0.103,
+        "ask_rate_with": 0.184,
+        "ask_rate_without": 0.153
+      },
+      "has_db_mention": {
+        "share_with": 0.02,
+        "ask_rate_with": 0.157,
+        "ask_rate_without": 0.156
+      },
+      "has_image_ref": {
+        "share_with": 0.1,
+        "ask_rate_with": 0.159,
+        "ask_rate_without": 0.156
+      }
+    },
+    "ask_rate_by_description_length": {
+      "0": 0.123,
+      "1-200": 0.164,
+      "201-500": 0.157,
+      "501-1000": 0.138,
+      "1001-2000": 0.156,
+      ">2000": 0.209
+    }
+  },
+  "completeness_model_auc_bug": {
+    "train_before": "2016-01-01",
+    "n_train": 29629,
+    "n_test": 10079,
+    "quality_features_only": 0.651,
+    "text+quality_features": 0.6
+  },
+  "after_question": {
+    "reporter_replied_ever": 0.645,
+    "reporter_replied_within_7d": 0.573,
+    "median_reply_days": 0.4,
+    "reporter_attached_file_within_30d": 0.111
+  },
+  "bug_resolution_by_group": {
+    "asked, no reply": {
+      "Fixed": 0.289,
+      "Timed out": 0.115,
+      "Cannot Reproduce": 0.092,
+      "Duplicate": 0.066,
+      "Won't Fix": 0.05,
+      "Support Request": 0.031,
+      "Handled by Support": 0.008,
+      "Not a bug": 0.033,
+      "(unresolved)": 0.148
+    },
+    "asked, reporter replied": {
+      "Fixed": 0.352,
+      "Timed out": 0.054,
+      "Cannot Reproduce": 0.065,
+      "Duplicate": 0.072,
+      "Won't Fix": 0.057,
+      "Support Request": 0.049,
+      "Handled by Support": 0.013,
+      "Not a bug": 0.031,
+      "(unresolved)": 0.098
+    },
+    "not asked": {
+      "Fixed": 0.314,
+      "Timed out": 0.058,
+      "Cannot Reproduce": 0.024,
+      "Duplicate": 0.144,
+      "Won't Fix": 0.074,
+      "Support Request": 0.091,
+      "Handled by Support": 0.034,
+      "Not a bug": 0.032,
+      "(unresolved)": 0.035
+    }
+  },
+  "bug_group_sizes": {
+    "not asked": 33495,
+    "asked, reporter replied": 4090,
+    "asked, no reply": 2123
+  }
+}

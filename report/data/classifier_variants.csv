@@ -1,0 +1,6 @@
+variant,accuracy,macro_f1,roc_auc
+Project only,0.555,0.55,0.568
+Summary only,0.877,0.877,0.934
+Summary + description,0.91,0.91,0.961
+Summary + description + project,0.909,0.909,0.961
++ custom fields (leaky),1.0,1.0,1.0

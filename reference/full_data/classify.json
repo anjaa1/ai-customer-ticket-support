@@ -1,0 +1,166 @@
+{
+  "split_date": "2018-01-01",
+  "task_a_bug_vs_suggestion": {
+    "n_train": 214248,
+    "n_test": 55160,
+    "test_class_share_suggestion": 0.514,
+    "majority_baseline_acc": 0.514,
+    "variants": {
+      "project_only": {
+        "accuracy": 0.555,
+        "macro_f1": 0.55,
+        "roc_auc": 0.568
+      },
+      "summary_only": {
+        "accuracy": 0.877,
+        "macro_f1": 0.877,
+        "roc_auc": 0.934
+      },
+      "text_only": {
+        "accuracy": 0.91,
+        "macro_f1": 0.91,
+        "roc_auc": 0.961
+      },
+      "text+project": {
+        "accuracy": 0.909,
+        "macro_f1": 0.909,
+        "roc_auc": 0.961
+      },
+      "LEAKY text+project+customfields": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0
+      }
+    },
+    "top_features": {
+      "Bug": [
+        "not",
+        "incorrect",
+        "doesn",
+        "cannot",
+        "broken",
+        "causes",
+        "fails",
+        "error",
+        "incorrectly",
+        "breaks",
+        "bug",
+        "wrong",
+        "is",
+        "crash",
+        "reproduce"
+      ],
+      "Suggestion": [
+        "allow",
+        "improve",
+        "currently",
+        "add",
+        "suggestion",
+        "would",
+        "improvement",
+        "support",
+        "make",
+        "provide",
+        "ability to",
+        "ability",
+        "like to",
+        "implement",
+        "problem definition"
+      ]
+    },
+    "confusion_matrix [Bug,Suggestion]": [
+      [
+        25095,
+        1718
+      ],
+      [
+        3298,
+        25049
+      ]
+    ],
+    "error_examples_keys": [
+      "I18N-2613",
+      "BCLOUD-21322",
+      "BSERV-12244",
+      "I18N-3456",
+      "I18N-3480",
+      "JSWSERVER-16589",
+      "JRASERVER-69632",
+      "JSWCLOUD-21395",
+      "I18N-3028",
+      "MIG-60",
+      "JRASERVER-72366",
+      "BSERV-12004",
+      "JRASERVER-67897",
+      "CONFSERVER-59919",
+      "MIG-258",
+      "JRASERVER-69908",
+      "JSDCLOUD-9459",
+      "JSDCLOUD-9207",
+      "JSDCLOUD-8031",
+      "CONFCLOUD-65461"
+    ]
+  },
+  "task_b_bug_vs_support_case": {
+    "definition": {
+      "positive (support/not-a-bug)": [
+        "Answered",
+        "Handled by Support",
+        "Invalid",
+        "Not a bug",
+        "Resolved Locally",
+        "Support Request",
+        "moved to Support Request"
+      ],
+      "negative (real bug)": [
+        "Done",
+        "Fixed",
+        "Tracked Elsewhere",
+        "Won't Fix"
+      ]
+    },
+    "n_train": 64392,
+    "n_test": 10000,
+    "positive_share_train": 0.226,
+    "positive_share_test": 0.116,
+    "roc_auc": 0.682,
+    "pr_auc": 0.26,
+    "precision_at_top10pct": 0.309,
+    "top_features": {
+      "negative_class": [
+        "bb",
+        "noformat",
+        "we should",
+        "atlassian com",
+        "will",
+        "xss",
+        "should",
+        "when there",
+        "instances",
+        "ie8",
+        "dialog",
+        "causes",
+        "studio",
+        "if",
+        "vulnerability"
+      ],
+      "positive_class": [
+        "our",
+        "hi",
+        "am",
+        "automatically",
+        "atlassian net",
+        "ticket",
+        "my",
+        "but",
+        "please",
+        "thanks",
+        "tickets",
+        "we are",
+        "https",
+        "we have",
+        "cannot"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+metric,value,label
+issues_total,274545.0,Issues in the Jira instance
+issues_sample,274535.0,Issues in the analysed sample
+comments_total,779104.0,Comments in the Jira instance
+share_bug_suggestion,0.981,Share Bug + Suggestion
+share_staff_reported,0.547,Tickets filed by staff accounts
+genuine_type_flips,0.0166,Real reclassifications (not bulk migrations)
+type_banner_share,0.262,Descriptions with a type-naming banner
+acc_text_project,0.909,Bug vs Suggestion accuracy
+auc_support_case,0.682,ROC-AUC misfiled support case
+dup_recall10,0.434,Duplicate Recall@10
+dup_pairs,22609.0,Duplicate pairs in sample
+ask_rate_bug,0.114,Customer bugs with a staff info request
+reply_rate,0.645,Reporters who answer the question
+median_reply_days,0.4,Median days to reporter reply
+completeness_auc,0.651,Completeness model ROC-AUC

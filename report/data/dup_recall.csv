@@ -1,0 +1,9 @@
+method,k,recall
+"TF-IDF, all projects",1,0.155
+"TF-IDF, all projects",5,0.279
+"TF-IDF, all projects",10,0.347
+"TF-IDF, all projects",20,0.423
+"TF-IDF, same project",1,0.188
+"TF-IDF, same project",5,0.354
+"TF-IDF, same project",10,0.434
+"TF-IDF, same project",20,0.518

@@ -1,0 +1,63 @@
+# =============================================================================
+# jira-ticket-ai – .gitignore
+# Rule of thumb: commit code, docs and small aggregated results.
+# Never commit data, models, caches or anything containing ticket/comment text.
+# =============================================================================
+
+# --- 1. Dataset and exports (large; comment text contains real names) --------
+/data/
+*.parquet
+*.archive
+*.bson
+*.bson.gz
+*ThePublicJiraDataset*.zip
+dataset/
+dump/
+schema_sample.json
+!reference/schema_sample.json
+
+# --- 2. Text-containing working files (privacy: keep local) -------------------
+llm_labels.jsonl
+product_llm_cache*.jsonl
+review.csv
+*_cache.jsonl
+
+# --- 3. Models, embeddings and other binary artifacts -------------------------
+/emb_cache/
+/models/
+*.npy
+*.npz
+*.joblib
+*.pkl
+*.pt
+*.safetensors
+*.onnx
+
+# --- 4. Generated outputs (re-creatable; compare with reference/) -------------
+/results/
+/report_data/
+*.log
+
+# --- 5. Python / uv ------------------------------------------------------------
+.venv/
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+
+# --- 6. Secrets and local settings ----------------------------------------------
+.env
+.env.*
+*.pem
+
+# --- 7. OS and editors ------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.swp

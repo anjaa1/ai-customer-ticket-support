@@ -1,0 +1,5 @@
+link_type,p25,median,p75,n
+Duplicate,0.045,0.091,0.178,2000
+Reference,0.094,0.954,1.0,2000
+Cloners,0.553,0.867,0.993,2000
+random pairs,0.0,0.001,0.006,2000
