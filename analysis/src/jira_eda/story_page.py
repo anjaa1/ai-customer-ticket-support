@@ -13,7 +13,7 @@ from datetime import date
 from .config import REPORTS
 from .results import load_all
 
-TEAM = ["Sarah", "Anja", "Marc", "Oliver"]
+TEAM = ["Person A", "Person B", "Person C", "Person D"]
 
 CHOICES = [
     ("kern", "Kern", "Eigenes Modell, Hauptteil der Präsentation (ca. 10–20 min)"),

@@ -1,6 +1,6 @@
 # Analyse: AI-Powered Customer Ticket Support
 
-**Potenziale und Grenzen KI-basierter Ticketoptimierung** · KI-Consulting-Projekt, Team Sarah, Anja, Marc, Oliver
+**Potenziale und Grenzen KI-basierter Ticketoptimierung** · KI-Consulting-Projekt im Team
 
 Dieser Ordner enthält die Datenanalyse. Wir prüfen, ob KI Support-Tickets automatisch einordnen kann (Typ, Priorität, zuständiges Team) und ab welchem Volumen sich das lohnt. Datengrundlage ist die Instanz **Jira** (jira.atlassian.com) aus dem Public Jira Dataset: 274.535 Tickets von 2002 bis Januar 2022.
 

@@ -287,7 +287,7 @@ footer { font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--lin
   // Kopf
   document.getElementById("meta").innerHTML = [
     ["Datenstand", "Download Januar 2022, letztes Issue " + (R["02_quality"].metrics.find(m => m.key === "created_max") || {}).value],
-    ["Lizenz", "CC BY 4.0"], ["Erzeugt", D.generated], ["Team", "Sarah, Anja, Marc, Oliver"]
+    ["Lizenz", "CC BY 4.0"], ["Erzeugt", D.generated], ["Team", "KI-Consulting-Projekt, 4 Personen"]
   ].map(([a, b]) => `<span>${a}: <b>${esc(b)}</b></span>`).join("");
 
   // Kacheln

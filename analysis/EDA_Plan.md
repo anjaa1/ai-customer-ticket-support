@@ -1,6 +1,6 @@
 # EDA-Plan: Eignungsprüfung des Public Jira Dataset (Instanz „Jira")
 
-Projekt: Support Ticket Optimierung · Team: Sarah, Anja, Marc, Oliver · Stand: 2026-10-18
+Projekt: Support Ticket Optimierung · Teamprojekt · Stand: 2026-10-18
 
 ## Kernaussage
 

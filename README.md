@@ -1,6 +1,6 @@
 # Ticket-Triage mit KI
 
-KI-Consulting-Projekt, Team Sarah, Anja, Marc, Oliver. Wir untersuchen, welche Schritte der Ticket-Triage KI übernehmen kann und was sich wirtschaftlich lohnt. Datengrundlage ist der öffentliche Bug-Tracker von Atlassian (Public Jira Dataset, Instanz Jira, 274.535 Tickets).
+KI-Consulting-Projekt im Team. Wir untersuchen, welche Schritte der Ticket-Triage KI übernehmen kann und was sich wirtschaftlich lohnt. Datengrundlage ist der öffentliche Bug-Tracker von Atlassian (Public Jira Dataset, Instanz Jira, 274.535 Tickets).
 
 **Ergebnis bisher:** Aus dem Ticket-Text allein tragen drei Aufgaben: Schwere eines Fehlers (Severity), grobe Produktzuordnung und die Suche nach ähnlichen Tickets. Priorität und Zuordnung zur Komponente werden erst mit Kontext aus anderen Systemen gut. Ticket-Typ, Rückfrage-Bedarf, Bearbeiter und Relevanz von Wünschen tragen nicht. Details: [spike/README.md](spike/README.md).
 
