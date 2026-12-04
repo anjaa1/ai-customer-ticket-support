@@ -1,0 +1,137 @@
+{
+ "R (immer Low)": {
+  "macro_f1": 0.233,
+  "accuracy": 0.87,
+  "fehlerkosten_je_100": 49.8,
+  "ece": 0.13
+ },
+ "K1": {
+  "macro_f1": 0.238,
+  "accuracy": 0.837,
+  "fehlerkosten_je_100": 52.6,
+  "ece": 0.0597
+ },
+ "K4": {
+  "macro_f1": 0.235,
+  "accuracy": 0.846,
+  "fehlerkosten_je_100": 52.8,
+  "ece": 0.0888
+ },
+ "V14 (Spike)": {
+  "hinweis": "Kontextfelder im Endstand: Obergrenze, kein einsatzfähiges Modell",
+  "fuellgrad_test_%": {
+   "support_refs": 74.1,
+   "uis": 19.6,
+   "severity": 100.0,
+   "votes": 100.0,
+   "watches": 100.0
+  },
+  "nur_text": {
+   "macro_f1": 0.233,
+   "accuracy": 0.85,
+   "kosten": {
+    "kosten_je_100_wahrscheinlichste_klasse": 51.9,
+    "kosten_je_100_kostenoptimal": 52.5,
+    "kosten_je_100_mit_mensch": 52.3,
+    "an_mensch_%": 2.1
+   },
+   "dringend_auroc": 0.659
+  },
+  "nur_kontext": {
+   "macro_f1": 0.321,
+   "accuracy": 0.813,
+   "kosten": {
+    "kosten_je_100_wahrscheinlichste_klasse": 41.6,
+    "kosten_je_100_kostenoptimal": 34.0,
+    "kosten_je_100_mit_mensch": 33.8,
+    "an_mensch_%": 1.9
+   },
+   "dringend_auroc": 0.859,
+   "wichtigkeit_kontext": {
+    "support_refs": 10929,
+    "uis": 10498,
+    "severity": 3279,
+    "votes": 10760,
+    "watches": 12534
+   }
+  },
+  "text_und_kontext": {
+   "macro_f1": 0.339,
+   "accuracy": 0.835,
+   "kosten": {
+    "kosten_je_100_wahrscheinlichste_klasse": 41.4,
+    "kosten_je_100_kostenoptimal": 29.7,
+    "kosten_je_100_mit_mensch": 29.8,
+    "an_mensch_%": 0.5
+   },
+   "dringend_auroc": 0.882,
+   "wichtigkeit_kontext": {
+    "support_refs": 614,
+    "uis": 463,
+    "severity": 696,
+    "votes": 351,
+    "watches": 895
+   }
+  },
+  "mehrheit_kosten_je_100": 50.9
+ },
+ "V17 (Spike)": {
+  "kontext_0_tage": {
+   "macro_f1": 0.285,
+   "kosten_optimal": 42.3,
+   "dringend_auroc": 0.755,
+   "wichtigkeit": {
+    "support_refs": 17468,
+    "uis": 25295,
+    "severity": 3923,
+    "remote_links": 0,
+    "links": 0,
+    "attachments": 0,
+    "kommentare": 1314
+   }
+  },
+  "text_und_kontext_0_tage": {
+   "macro_f1": 0.268,
+   "kosten_optimal": 41.0,
+   "dringend_auroc": 0.778
+  },
+  "kontext_1_tage": {
+   "macro_f1": 0.299,
+   "kosten_optimal": 40.3,
+   "dringend_auroc": 0.801,
+   "wichtigkeit": {
+    "support_refs": 10077,
+    "uis": 13718,
+    "severity": 4297,
+    "remote_links": 5389,
+    "links": 4215,
+    "attachments": 4732,
+    "kommentare": 5572
+   }
+  },
+  "text_und_kontext_1_tage": {
+   "macro_f1": 0.285,
+   "kosten_optimal": 39.8,
+   "dringend_auroc": 0.802
+  },
+  "kontext_7_tage": {
+   "macro_f1": 0.358,
+   "kosten_optimal": 35.1,
+   "dringend_auroc": 0.838,
+   "wichtigkeit": {
+    "support_refs": 9013,
+    "uis": 10899,
+    "severity": 4031,
+    "remote_links": 6600,
+    "links": 4620,
+    "attachments": 4845,
+    "kommentare": 7992
+   }
+  },
+  "text_und_kontext_7_tage": {
+   "macro_f1": 0.377,
+   "kosten_optimal": 33.8,
+   "dringend_auroc": 0.849
+  }
+ }
+}
