@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -28,6 +29,8 @@ FAMILY = {
 }
 TYPEMAP = {"Bug": "Bug", "Suggestion": "Suggestion", "Improvement": "Suggestion", "New Feature": "Suggestion", "Story": "Suggestion"}
 PRIO = ["Highest", "High", "Medium", "Low"]
+# Stichprobe des Spikes je Aufgabe (Keys für cal und test), damit Ergebnisse nach einem Neuaufbau vergleichbar bleiben
+PINNED = json.loads((Path(__file__).with_name("stichprobe.json")).read_text(encoding="utf-8"))
 SEV = ["Severity 1 - Critical", "Severity 2 - Major", "Severity 3 - Minor"]
 TEMPLATE = re.compile(r"steps to reproduce|expected result|actual result", re.I)
 QUESTION = re.compile(r"\?\s*$|\?\s*\n|could you|can you|please (?:provide|attach|share)", re.I)
@@ -45,8 +48,17 @@ def ts(s: pd.Series) -> pd.Series:
     return pd.to_datetime(s, utc=True, errors="coerce", format="ISO8601")
 
 
+def py_str(s: pd.Series) -> pd.Series:
+    """Text als Python-Strings (object), damit Regex mit Pythons re läuft wie im Spike.
+
+    Ab pandas 3 sind Texte pyarrow-Strings; deren Regex-Engine (RE2) behandelt z. B. `\\s*$` anders
+    (E2: 2.377 Kommentare weniger als Frage erkannt) und verschiebt Labels und Merkmale.
+    """
+    return s.fillna("").astype(str).astype(object)
+
+
 def clean(s: pd.Series, n: int) -> pd.Series:
-    s = s.fillna("").astype(str)
+    s = py_str(s)
     s = s.str.replace(r"\{(code|noformat)[^}]*\}.*?\{\1\}", " [code] ", regex=True, flags=re.S)
     s = s.str.replace(r"\{panel[^}]*\}|\{panel\}", " ", regex=True)
     s = s.str.replace(r"https?://\S+", " [url] ", regex=True)
@@ -90,9 +102,9 @@ def base() -> tuple[pd.DataFrame, pd.DataFrame]:
     df["desc"] = clean(df["description"], 2000)
     df["env"] = clean(df["environment"], 300)
     df["text"] = df["title"] + "\n\n" + df["desc"]
-    raw = df["description"].fillna("")
+    raw = py_str(df["description"])
     df["f_desc_len"] = raw.str.len()
-    df["f_title_len"] = df["summary"].fillna("").str.len()
+    df["f_title_len"] = py_str(df["summary"]).str.len()
     df["f_template"] = raw.str.contains(TEMPLATE).astype(int)
     df["f_code"] = raw.str.contains(r"\{code|\{noformat").astype(int)
     df["f_url"] = raw.str.contains(r"https?://").astype(int)
@@ -123,11 +135,12 @@ def finish(d: pd.DataFrame, y: str, splits=C.SPLITS, late=False) -> pd.DataFrame
         d = d[d["created"] < pd.Timestamp(C.LATE_END, tz="UTC")]
     d = twin_safe(d)
     d = d.rename(columns={y: "y"}) if y != "y" else d
+    # Nach Key sortiert ziehen, damit die Stichprobe nicht von der Zeilenfolge des Exports abhängt
     rng = np.random.default_rng(C.SEED)
     d["sample"] = False
     for s in ["cal", "test"]:
-        idx = d.index[d.split == s]
-        d.loc[rng.choice(idx, min(C.SAMPLE_N, len(idx)), replace=False), "sample"] = True
+        keys = np.sort(d.loc[d.split == s, "key"].to_numpy())
+        d.loc[d["key"].isin(rng.choice(keys, min(C.SAMPLE_N, len(keys)), replace=False)), "sample"] = True
     keep = ["key", "gid", "created", "split", "sample", "project", "family", "title", "desc", "env", "text", "y"]
     keep += [c for c in d.columns if c.startswith("f_") or c in ("votes", "watches", "age_days")]
     return d[keep]
@@ -149,7 +162,7 @@ def build(task: str, allx: pd.DataFrame, df: pd.DataFrame) -> tuple[pd.DataFrame
         cm = pd.read_parquet(C.PARQUET / "comments.parquet", columns=["issue_key", "author", "created", "body"])
         cm = cm.merge(df[["key", "reporter", "created"]].rename(columns={"created": "c0"}), left_on="issue_key", right_on="key")
         cm["created"] = ts(cm["created"])
-        q = (cm["author"] != cm["reporter"]) & cm["body"].fillna("").str.contains(QUESTION) & ((cm["created"] - cm["c0"]) <= pd.Timedelta(days=14))
+        q = (cm["author"] != cm["reporter"]) & py_str(cm["body"]).str.contains(QUESTION) & ((cm["created"] - cm["c0"]) <= pd.Timedelta(days=14))
         sub = df[df["issuetype_initial"].isin(["Bug", "Suggestion"])]
         d = finish(sub.assign(y=sub["key"].isin(set(cm.loc[q, "issue_key"])).map({True: "Rückfrage", False: "keine"})), "y", late=True)
         info = {"frage": "Braucht das Ticket eine Rückfrage, weil Angaben fehlen?",
@@ -198,6 +211,18 @@ def build(task: str, allx: pd.DataFrame, df: pd.DataFrame) -> tuple[pd.DataFrame
     return d, info
 
 
+def pin_sample(task: str, d: pd.DataFrame) -> pd.DataFrame:
+    """Setzt die Stichprobe auf die Keys aus dem Spike (stichprobe.json), falls für die Aufgabe hinterlegt.
+
+    Die ursprüngliche Ziehung hing von der Zeilenfolge des Exports ab; die ist nach jedem Neuaufbau
+    der MongoDB anders. Ohne Eintrag (R3, D3) gilt die nach Key sortierte Ziehung aus finish().
+    """
+    p = PINNED.get(task)
+    if p is not None:
+        d["sample"] = d["split"].isin(["cal", "test"]) & d["key"].isin(set(p["cal"]) | set(p["test"]))
+    return d
+
+
 def build_e3(allx: pd.DataFrame, df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     """Duplikate: Abfragen (2020 – 09/2021) und Kandidatenkorpus (alle älteren Tickets)."""
     links = pd.read_parquet(C.PARQUET / "issuelinks.parquet", columns=["issue_key", "type_name", "linked_key"])
@@ -237,6 +262,7 @@ def main():
     sheet = json.loads(sheet_path.read_text(encoding="utf-8")) if sheet_path.exists() else {}
     for t in [args.task] if args.task else TASKS:
         d, info = build(t, allx, df)
+        d = pin_sample(t, d)
         d.to_parquet(C.TASKS_DIR / f"{t}.parquet")
         counts = d.groupby("split").size().to_dict()
         classes = d.loc[d.split == "train", "y"].value_counts() if "y" in d else pd.Series(dtype=int)

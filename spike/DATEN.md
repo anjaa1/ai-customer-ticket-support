@@ -30,6 +30,8 @@ Aus dem Rohdatensatz entsteht in drei Schritten je Aufgabe ein Datensatz mit fes
 | Strukturmerkmale `f_*`: Länge, Bug-Vorlage, Code, Link, Stacktrace, Umgebung, Zeilen | Für K3 und die Regeln; prüft, ob Merkmale außer dem Wortlaut helfen. |
 | Seltene Klassen zusammenfassen oder weglassen: R1 Produkte unter 500 Trainingstickets → „Sonstige“; R2 Komponenten ab 150, R3 Personen ab 40 Trainingstickets | Mit weniger Beispielen kann kein Verfahren die Klasse lernen. |
 | Stichprobe: je 1.000 Tickets aus Kalibrierung und Test, Seed 42 | LLM und Laya brauchen 0,2–1 s je Ticket. Alle Verfahren werden auf derselben Stichprobe verglichen. |
+| Stichprobe fest über Keys (`src/triage/stichprobe.json`) | Die ursprüngliche Ziehung hing von der Zeilenfolge des Exports ab, und die ist nach jedem Neuaufbau der MongoDB anders. Die Keys stammen aus den Spike-Läufen (S1, L1, L2). Für D3 gibt es keine; dort wird nach Key sortiert gezogen, die Stichprobe weicht also vom Spike ab. R3 braucht keine (Kalibrierung und Test unter 1.000). |
+| Regex auf Python-Strings (`py_str`) | Ab pandas 3 sind Texte pyarrow-Strings mit anderer Regex-Engine. Ohne Umwandlung erkennt E2 2.377 Kommentare weniger als Frage, und die Merkmale weichen ab. |
 | D3 eigener Split: Training 2015–2017, Kalibrierung 2018, Test 2019 | Votes brauchen Zeit. Jedes Ticket ist beim Datenstand mindestens zwei Jahre alt. |
 
 ## Labels je Aufgabe
