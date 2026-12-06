@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+# work/: nur die Ergebnisse gehören ins Repository, nicht Datensätze, Embeddings und Modelle
+work/*
+!work/results/

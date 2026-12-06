@@ -1,0 +1,905 @@
+{
+ "id": "03_categorical",
+ "title": "Kategoriale Felder",
+ "crisp": "Describe Data",
+ "bezug": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "frage": "Wie sind die Kandidaten für Zielvariablen verteilt? Gibt es genug Beispiele pro Klasse?",
+ "metrics": [
+  {
+   "key": "classes_issuetype",
+   "label": "issuetype: Klassen gesamt / ≥ 500",
+   "value": "10 / 4",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_priority",
+   "label": "priority: Klassen gesamt / ≥ 500",
+   "value": "4 / 4",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_status",
+   "label": "status: Klassen gesamt / ≥ 500",
+   "value": "25 / 8",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_resolution",
+   "label": "resolution: Klassen gesamt / ≥ 500",
+   "value": "21 / 16",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_project",
+   "label": "project: Klassen gesamt / ≥ 500",
+   "value": "30 / 23",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_family",
+   "label": "family (Produktfamilie): Klassen gesamt / ≥ 500",
+   "value": "24 / 17",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_components",
+   "label": "components: Klassen gesamt / ≥ 500",
+   "value": "1393 / 83",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_labels",
+   "label": "labels: Klassen gesamt / ≥ 500",
+   "value": "8643 / 73",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_versions",
+   "label": "versions: Klassen gesamt / ≥ 500",
+   "value": "2558 / 11",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "classes_fix_versions",
+   "label": "fix_versions: Klassen gesamt / ≥ 500",
+   "value": "2577 / 12",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "bug_prio_filled",
+   "label": "Bugs mit Priorität",
+   "value": 99.7,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "bug_prio_top",
+   "label": "Bugs: häufigste Priorität (Low)",
+   "value": 56.9,
+   "unit": "%",
+   "note": ""
+  }
+ ],
+ "charts": [
+  {
+   "id": "03_categorical_issuetype",
+   "title": "Issue-Typ",
+   "kind": "barh",
+   "x": [
+    "Suggestion",
+    "Bug",
+    "Sub-task",
+    "Support Request",
+    "Public Security Vulnerability",
+    "Improvement",
+    "New Feature",
+    "Task",
+    "Fug",
+    "Feedback"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      138375,
+      131033,
+      2501,
+      2438,
+      98,
+      52,
+      23,
+      12,
+      2,
+      1
+     ]
+    }
+   ],
+   "caption": "Kandidat Zielvariable P1 (Klassifikation).",
+   "xlabel": "Issues",
+   "ylabel": "",
+   "height": 320
+  },
+  {
+   "id": "03_categorical_prio_by_type",
+   "title": "Priorität je Issue-Typ",
+   "kind": "stackedh",
+   "x": [
+    "Suggestion",
+    "Bug",
+    "Sub-task",
+    "Support Request",
+    "Public Security Vulnerability",
+    "Improvement"
+   ],
+   "series": [
+    {
+     "name": "Highest",
+     "y": [
+      0,
+      4790,
+      67,
+      161,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "High",
+     "y": [
+      0,
+      9953,
+      120,
+      207,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "Medium",
+     "y": [
+      3,
+      41597,
+      1186,
+      820,
+      0,
+      32
+     ]
+    },
+    {
+     "name": "Low",
+     "y": [
+      62,
+      74359,
+      777,
+      1227,
+      98,
+      18
+     ]
+    },
+    {
+     "name": "(keine)",
+     "y": [
+      138310,
+      334,
+      351,
+      23,
+      0,
+      0
+     ]
+    }
+   ],
+   "caption": "Kandidat Zielvariable P2. Suggestions haben keine Priorität.",
+   "xlabel": "Issues",
+   "ylabel": ""
+  },
+  {
+   "id": "03_categorical_family",
+   "title": "Produktfamilie (Server-, Cloud- und Plattformprojekte zusammengefasst)",
+   "kind": "barh",
+   "x": [
+    "Jira",
+    "Confluence",
+    "Bitbucket",
+    "Jira Software",
+    "Sourcetree",
+    "Bamboo",
+    "Jira Service Management",
+    "Atlassian Cloud",
+    "Crucible",
+    "FishEye",
+    "Crowd",
+    "Advanced Roadmaps",
+    "Clover",
+    "ID",
+    "I18N",
+    "Übrige (9)"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      75139,
+      69020,
+      28236,
+      26006,
+      14938,
+      14624,
+      13787,
+      7755,
+      6765,
+      5561,
+      4406,
+      2180,
+      1501,
+      1310,
+      837,
+      2470
+     ]
+    }
+   ],
+   "caption": "Kandidat Zielvariable P3 (Grob-Routing).",
+   "xlabel": "Issues",
+   "ylabel": "",
+   "height": 432
+  },
+  {
+   "id": "03_categorical_project",
+   "title": "Projekt",
+   "kind": "barh",
+   "x": [
+    "JRASERVER",
+    "CONFSERVER",
+    "JRACLOUD",
+    "CONFCLOUD",
+    "BCLOUD",
+    "BAM",
+    "JSWSERVER",
+    "JSWCLOUD",
+    "SRCTREEWIN",
+    "BSERV",
+    "CLOUD",
+    "JSDSERVER",
+    "JSDCLOUD",
+    "CRUC",
+    "FE",
+    "SRCTREE",
+    "CWD",
+    "JPOSERVER",
+    "CLOV",
+    "ID",
+    "I18N",
+    "MIG",
+    "ACCESS",
+    "API",
+    "JIRAAUTOSERVER",
+    "Übrige (5)"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      47223,
+      43906,
+      27916,
+      25114,
+      20351,
+      14624,
+      13273,
+      12733,
+      9646,
+      7885,
+      7755,
+      6895,
+      6892,
+      6765,
+      5561,
+      5292,
+      4406,
+      2180,
+      1501,
+      1310,
+      837,
+      786,
+      527,
+      438,
+      342,
+      377
+     ]
+    }
+   ],
+   "caption": "Server- und Cloud-Projekte getrennt.",
+   "xlabel": "Issues",
+   "ylabel": "",
+   "height": 652
+  },
+  {
+   "id": "03_categorical_resolution",
+   "title": "Lösung (resolution)",
+   "kind": "barh",
+   "x": [
+    "Fixed",
+    "Won't Fix",
+    "Duplicate",
+    "Timed out",
+    "Won't Do",
+    "Answered",
+    "Obsolete",
+    "Invalid",
+    "Support Request",
+    "Cannot Reproduce",
+    "Not a bug",
+    "Tracked Elsewhere",
+    "Handled by Support",
+    "Low Engagement",
+    "Done",
+    "Übrige (6)"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      76250,
+      38317,
+      24714,
+      15400,
+      12612,
+      11244,
+      10561,
+      5293,
+      4553,
+      3641,
+      3439,
+      2795,
+      2453,
+      1733,
+      1414,
+      2300
+     ]
+    }
+   ],
+   "caption": "Entsteht erst bei Abschluss → keine Eingabe, aber Hinweis auf Aufwand (Duplicate, Won't Fix …).",
+   "xlabel": "Issues",
+   "ylabel": "",
+   "height": 432
+  },
+  {
+   "id": "03_categorical_status",
+   "title": "Status",
+   "kind": "barh",
+   "x": [
+    "Closed",
+    "Gathering Interest",
+    "Gathering Impact",
+    "Needs Triage",
+    "Long Term Backlog",
+    "Not Being Considered",
+    "Short Term Backlog",
+    "In Progress",
+    "Future Consideration",
+    "Under Consideration",
+    "Reviewing",
+    "Open",
+    "Waiting for Release",
+    "Product Backlog",
+    "Published",
+    "Übrige (10)"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      217588,
+      33647,
+      10319,
+      5377,
+      2374,
+      1715,
+      896,
+      551,
+      422,
+      383,
+      379,
+      235,
+      205,
+      202,
+      96,
+      146
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Issues",
+   "ylabel": "",
+   "height": 432
+  },
+  {
+   "id": "03_categorical_components",
+   "title": "Komponenten (alle Projekte, Top 30)",
+   "kind": "barh",
+   "x": [
+    "User - Legacy",
+    "Issue - View",
+    "General",
+    "Documentation - All",
+    "Git",
+    "Editor - Page / Comment Editor",
+    "Documentation",
+    "AgileBoard",
+    "Issue - Fields",
+    "Apps - Team Calendar",
+    "Ecosystem",
+    "Dashboard & Gadgets",
+    "Classic - Boards",
+    "Integrations - Team Calendar",
+    "Apps - Confluence Questions",
+    "Email notifications",
+    "Plan (Advanced Roadmaps) - Roadmap",
+    "Repository - Pull requests",
+    "Comments - Comments Editor",
+    "Integrations - Confluence Questions",
+    "Search - Core",
+    "User Interface",
+    "Pipelines - Run Failures",
+    "REST API",
+    "Administration - Workflows",
+    "Installation",
+    "Dashboards & Gadgets",
+    "Page - Export / Import",
+    "Project Administration - Issue type, fields and Other",
+    "User interface",
+    "Übrige (1363)"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      8440,
+      3833,
+      3379,
+      3313,
+      3299,
+      2882,
+      2690,
+      2417,
+      2414,
+      2318,
+      2190,
+      2167,
+      1907,
+      1867,
+      1627,
+      1624,
+      1609,
+      1552,
+      1434,
+      1429,
+      1413,
+      1412,
+      1366,
+      1352,
+      1264,
+      1223,
+      1215,
+      1207,
+      1196,
+      1192,
+      120745
+     ]
+    }
+   ],
+   "caption": "Kandidat Zielvariable P3 (Fein-Routing). Komponentennamen sind je Projekt verschieden.",
+   "xlabel": "Issues",
+   "ylabel": "",
+   "height": 762
+  },
+  {
+   "id": "03_categorical_labels",
+   "title": "Labels (Top 25)",
+   "kind": "barh",
+   "x": [
+    "affects-server",
+    "migrated",
+    "affects-cloud",
+    "editor",
+    "timeout-suggestion-bulk-close202104",
+    "timeout-suggestion-bulk-close",
+    "pse-request",
+    "warranty",
+    "triaged",
+    "low-interest",
+    "ui-specialist",
+    "recent-comment",
+    "obsolete",
+    "admin-console",
+    "editor-macros",
+    "jw-platform",
+    "security",
+    "move-to-suggestion",
+    "bamboo-bugs-grooming",
+    "timeout-suggestion-bulk-close202106",
+    "fixme",
+    "web-interface",
+    "documentation",
+    "tcr",
+    "performance",
+    "Übrige (8618)"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      75609,
+      18251,
+      16932,
+      13248,
+      7858,
+      6157,
+      3614,
+      3311,
+      3151,
+      2973,
+      2607,
+      2332,
+      2325,
+      2257,
+      2173,
+      2099,
+      2095,
+      2021,
+      2006,
+      1823,
+      1598,
+      1566,
+      1448,
+      1394,
+      1376,
+      154345
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Issues",
+   "ylabel": "",
+   "height": 652
+  }
+ ],
+ "tables": [
+  {
+   "id": "03_categorical_profile",
+   "title": "Profil der kategorialen Felder",
+   "caption": "Normierte Entropie: 0 = alles in einer Klasse, 1 = gleichverteilt. Schwellwert Klassengröße: 500.",
+   "columns": [
+    "feld",
+    "gefüllt_%",
+    "klassen",
+    "größte_klasse",
+    "anteil_größte_%",
+    "norm_entropie",
+    "klassen_≥500",
+    "abdeckung_klassen_≥500_%",
+    "mehrfachwerte_%"
+   ],
+   "rows": [
+    [
+     "issuetype",
+     100.0,
+     10.0,
+     "Suggestion",
+     50.4,
+     0.34,
+     4.0,
+     99.93,
+     0.0
+    ],
+    [
+     "priority",
+     49.36,
+     4.0,
+     "Low",
+     56.48,
+     0.73,
+     4.0,
+     100.0,
+     0.0
+    ],
+    [
+     "status",
+     100.0,
+     25.0,
+     "Closed",
+     79.26,
+     0.25,
+     8.0,
+     99.25,
+     0.0
+    ],
+    [
+     "resolution",
+     78.94,
+     21.0,
+     "Fixed",
+     35.18,
+     0.7,
+     16.0,
+     99.4,
+     0.0
+    ],
+    [
+     "project",
+     100.0,
+     30.0,
+     "JRASERVER",
+     17.2,
+     0.79,
+     23.0,
+     99.58,
+     0.0
+    ],
+    [
+     "family (Produktfamilie)",
+     100.0,
+     24.0,
+     "Jira",
+     27.37,
+     0.67,
+     17.0,
+     99.58,
+     0.0
+    ],
+    [
+     "components",
+     61.48,
+     1393.0,
+     "User - Legacy",
+     4.54,
+     0.8,
+     83.0,
+     56.33,
+     8.68
+    ],
+    [
+     "labels",
+     60.66,
+     8643.0,
+     "affects-server",
+     22.6,
+     0.58,
+     73.0,
+     65.44,
+     51.41
+    ],
+    [
+     "versions",
+     26.69,
+     2558.0,
+     "No-Version",
+     1.24,
+     0.86,
+     11.0,
+     8.15,
+     23.91
+    ],
+    [
+     "fix_versions",
+     20.07,
+     2577.0,
+     "N/A",
+     4.08,
+     0.83,
+     12.0,
+     16.53,
+     19.78
+    ]
+   ],
+   "n_total": 10
+  },
+  {
+   "id": "03_categorical_comp_family",
+   "title": "Komponenten je Produktfamilie",
+   "caption": "Fein-Routing ist pro Produktfamilie ein eigenes Problem. Spalte 500: Klassen mit genügend Beispielen.",
+   "columns": [
+    "family",
+    "komponenten",
+    "komponenten_≥500",
+    "issues_mit_komponente",
+    "anteil_issues_mit_komponente_%"
+   ],
+   "rows": [
+    [
+     "Jira",
+     197,
+     36,
+     47283,
+     62.9
+    ],
+    [
+     "Confluence",
+     280,
+     17,
+     36480,
+     52.9
+    ],
+    [
+     "Bitbucket",
+     288,
+     9,
+     25663,
+     90.9
+    ],
+    [
+     "Jira Software",
+     175,
+     5,
+     12462,
+     47.9
+    ],
+    [
+     "Jira Service Management",
+     90,
+     6,
+     11567,
+     83.9
+    ],
+    [
+     "Bamboo",
+     115,
+     5,
+     11147,
+     76.2
+    ],
+    [
+     "Sourcetree",
+     26,
+     3,
+     8311,
+     55.6
+    ],
+    [
+     "Atlassian Cloud",
+     67,
+     1,
+     3043,
+     39.2
+    ],
+    [
+     "Crowd",
+     50,
+     0,
+     2711,
+     61.5
+    ],
+    [
+     "FishEye",
+     9,
+     1,
+     2117,
+     38.1
+    ],
+    [
+     "Crucible",
+     10,
+     1,
+     1829,
+     27.0
+    ],
+    [
+     "Advanced Roadmaps",
+     22,
+     0,
+     1246,
+     57.2
+    ],
+    [
+     "Clover",
+     15,
+     0,
+     1173,
+     78.1
+    ],
+    [
+     "ID",
+     34,
+     0,
+     899,
+     68.6
+    ],
+    [
+     "MIG",
+     23,
+     0,
+     777,
+     98.9
+    ],
+    [
+     "I18N",
+     20,
+     0,
+     631,
+     75.4
+    ],
+    [
+     "ACCESS",
+     30,
+     0,
+     466,
+     88.4
+    ],
+    [
+     "API",
+     19,
+     0,
+     436,
+     99.5
+    ],
+    [
+     "Automation for Jira",
+     8,
+     0,
+     342,
+     100.0
+    ],
+    [
+     "Jira Work Management",
+     22,
+     0,
+     135,
+     99.3
+    ]
+   ],
+   "n_total": 20
+  }
+ ],
+ "befunde": [
+  {
+   "text": "Issue-Typ: 10 Klassen, aber nur 4 mit ≥ 500 Issues; die größte Klasse (Suggestion) hat 50 %.",
+   "klassen": [
+    "P1"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Priorität ist bei 49 % der Issues gesetzt. Bei Bugs sind es 100 %, davon 57 % „Low“. Suggestions haben strukturell keine Priorität.",
+   "klassen": [
+    "P2"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Produktfamilie: 24 Familien, 17 mit ≥ 500 Issues (decken 99,6 % ab).",
+   "klassen": [
+    "P3"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Komponenten sind bei 61 % der Issues gesetzt, 9 % davon mit mehreren Komponenten (Multi-Label). 1.393 verschiedene Komponenten, 83 mit ≥ 500 Issues.",
+   "klassen": [
+    "P3"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Labels sind bei 61 % der Issues gesetzt, aber sehr zersplittert (8.643 Werte). Die häufigsten Labels sind Prozess-Markierungen: affects-server (75.609), migrated (18.251), affects-cloud (16.932), editor (13.248), timeout-suggestion-bulk-close202104 (7.858). Sie entstehen nachträglich (Leakage) und taugen nicht als Zielvariable.",
+   "klassen": [
+    "P1",
+    "P5"
+   ],
+   "art": "Bewertung"
+  }
+ ],
+ "extra": {}
+}

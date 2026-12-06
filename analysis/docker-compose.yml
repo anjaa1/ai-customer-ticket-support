@@ -1,0 +1,15 @@
+# MongoDB für den einmaligen Import des Public Jira Dataset (nur Collection "Jira").
+# Start und Import übernimmt:  uv run python -m jira_eda.setup_data --zip "<Pfad zur Zip>"
+# Containername und Port lassen sich über JIRA_MONGO_CONTAINER und JIRA_MONGO_PORT ändern.
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: ${JIRA_MONGO_CONTAINER:-jira-mongo}
+    ports:
+      - "${JIRA_MONGO_PORT:-27017}:27017"
+    volumes:
+      - ./data/dump:/dump:ro          # mongodump-JiraReposAnon.archive (aus der Zip entpackt)
+      - jira-mongo-data:/data/db      # Datenbank, bleibt zwischen Neustarts erhalten
+
+volumes:
+  jira-mongo-data:

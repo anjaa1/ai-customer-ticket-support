@@ -1,0 +1,20 @@
+{
+  "n_docs_mongo": 274545,
+  "rows": {
+    "core": 274545,
+    "fields": 274545,
+    "changes": 5693081,
+    "comments": 779104,
+    "links": 202381,
+    "raw": 274545
+  },
+  "seconds": 315,
+  "files_mb": {
+    "changelog_items.parquet": 225.8,
+    "comments.parquet": 119.4,
+    "issuelinks.parquet": 2.6,
+    "issues_core.parquet": 95.0,
+    "issues_fields.parquet": 128.8,
+    "issues_raw.parquet": 570.1
+  }
+}

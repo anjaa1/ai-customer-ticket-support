@@ -1,0 +1,531 @@
+{
+ "id": "02_quality",
+ "title": "Datenqualität",
+ "crisp": "Verify Data Quality",
+ "bezug": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7"
+ ],
+ "frage": "Sind die Daten vollständig, konsistent und plausibel? Was muss vor der Modellierung bereinigt werden?",
+ "metrics": [
+  {
+   "key": "n",
+   "label": "Issues",
+   "value": 274545,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "dup_key",
+   "label": "Doppelte Schlüssel (key)",
+   "value": 10,
+   "unit": "Issues",
+   "note": "identische Kopien; nur _id von MongoDB verschieden"
+  },
+  {
+   "key": "dup_id",
+   "label": "Doppelte IDs",
+   "value": 10,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "ts_unparsed",
+   "label": "Nicht lesbare Erstellzeitpunkte",
+   "value": 0.0,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "res_before_created",
+   "label": "resolutiondate vor created",
+   "value": 0,
+   "unit": "Issues",
+   "note": ""
+  },
+  {
+   "key": "upd_before_created",
+   "label": "updated vor created",
+   "value": 0,
+   "unit": "Issues",
+   "note": ""
+  },
+  {
+   "key": "created_min",
+   "label": "Erstes Issue",
+   "value": "1982-11-26",
+   "unit": "",
+   "note": "CLOUD-777 von 1982 ist ein Scherz-Issue"
+  },
+  {
+   "key": "created_before_2002",
+   "label": "Issues vor 2002 (vor Start des Trackers)",
+   "value": 1,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "created_max",
+   "label": "Letztes Issue",
+   "value": "2022-01-05",
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "created_after_snapshot",
+   "label": "Issues nach dem Download-Zeitraum (+60 Tage)",
+   "value": 0,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "done_no_res",
+   "label": "Status „Done“, aber keine Lösung",
+   "value": 0.4,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "res_not_done",
+   "label": "Lösung gesetzt, Status nicht „Done“",
+   "value": 0.03,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "res_no_date",
+   "label": "Lösung ohne resolutiondate",
+   "value": 0,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "changelog_trunc",
+   "label": "Issues mit gekürzter Änderungshistorie (total > geliefert)",
+   "value": 0,
+   "unit": "Issues",
+   "note": "0.00% der Issues"
+  },
+  {
+   "key": "changelog_trunc_lost",
+   "label": "Fehlende Historien-Einträge durch Kürzung",
+   "value": 0,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "test_issues",
+   "label": "Vermutliche Test-Issues (Titel nur „test“, „asdf“ …)",
+   "value": 195,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "twin_share",
+   "label": "Issues in Server/Cloud-Zwillingsgruppen",
+   "value": 39.0,
+   "unit": "%",
+   "note": "JRA/CONF/JSW/JSD: Server- und Cloud-Projekt mit gleicher Ticketnummer"
+  },
+  {
+   "key": "twin_groups",
+   "label": "Zwillingsgruppen",
+   "value": 53565,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "twin_same_summary",
+   "label": "Zwillingsgruppen mit identischem Titel",
+   "value": 77.2,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "panel_share",
+   "label": "Beschreibungen mit Cloud/Server-Hinweis-Panel",
+   "value": 19.5,
+   "unit": "%",
+   "note": "nennt die Plattform wörtlich → Leakage für Routing"
+  },
+  {
+   "key": "dup_text_non_twin",
+   "label": "Issues mit identischem Text in verschiedenen Gruppen (keine Zwillinge)",
+   "value": 2650,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "reporters",
+   "label": "Verschiedene Reporter (UUID)",
+   "value": 51718,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "assignees",
+   "label": "Verschiedene Assignees (UUID)",
+   "value": 2440,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "reporter_missing",
+   "label": "Issues ohne Reporter",
+   "value": 1.09,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "reporter_top1pct",
+   "label": "Anteil Issues der aktivsten 1 % der Reporter",
+   "value": 46.8,
+   "unit": "%",
+   "note": ""
+  }
+ ],
+ "charts": [
+  {
+   "id": "02_quality_missing",
+   "title": "Fehlende Werte je Feld",
+   "kind": "stackedh",
+   "x": [
+    "summary",
+    "description",
+    "environment",
+    "issuetype",
+    "priority",
+    "status",
+    "resolution",
+    "reporter",
+    "assignee",
+    "created",
+    "resolutiondate",
+    "components",
+    "labels",
+    "versions",
+    "fix_versions"
+   ],
+   "series": [
+    {
+     "name": "fehlend (%)",
+     "y": [
+      0.0,
+      3.77,
+      88.57,
+      0.0,
+      50.64,
+      0.0,
+      21.06,
+      1.09,
+      75.34,
+      0.0,
+      21.06,
+      38.52,
+      39.33,
+      73.31,
+      79.93
+     ]
+    },
+    {
+     "name": "versteckt leer (%)",
+     "y": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Anteil Issues in %",
+   "ylabel": ""
+  },
+  {
+   "id": "02_quality_years",
+   "title": "Issues je Erstelljahr",
+   "kind": "bar",
+   "x": [
+    "1982",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      1,
+      895,
+      2114,
+      4642,
+      5762,
+      5724,
+      7284,
+      9989,
+      13795,
+      12800,
+      15398,
+      21476,
+      27862,
+      25701,
+      23763,
+      24038,
+      17644,
+      15757,
+      14654,
+      12161,
+      12998,
+      87
+     ]
+    }
+   ],
+   "caption": "Frühe Jahre mit sehr wenigen Issues deuten auf Test- oder migrierte Issues hin.",
+   "xlabel": "",
+   "ylabel": "Issues"
+  },
+  {
+   "id": "02_quality_twin_div",
+   "title": "Zwillinge: Anteil Gruppen mit abweichendem Label",
+   "kind": "bar",
+   "x": [
+    "issuetype",
+    "priority",
+    "components",
+    "resolution",
+    "status"
+   ],
+   "series": [
+    {
+     "name": "abweichend (%)",
+     "y": [
+      11.4,
+      13.6,
+      54.8,
+      37.6,
+      21.9
+     ]
+    }
+   ],
+   "caption": "Gleicher Text, anderes Label = gemessenes Label-Rauschen bzw. getrennte Weiterentwicklung.",
+   "xlabel": "",
+   "ylabel": "Anteil Zwillingsgruppen in %"
+  }
+ ],
+ "tables": [
+  {
+   "id": "02_quality_missing",
+   "title": "Fehlende und versteckt leere Werte",
+   "caption": "„Versteckt leer“ = Werte wie „N/A“, „-“, „TBD“ oder nur Leerzeichen.",
+   "columns": [
+    "feld",
+    "fehlend_%",
+    "versteckt_leer_%"
+   ],
+   "rows": [
+    [
+     "summary",
+     0.0,
+     0.0
+    ],
+    [
+     "description",
+     3.77,
+     0.0
+    ],
+    [
+     "environment",
+     88.57,
+     0.0
+    ],
+    [
+     "issuetype",
+     0.0,
+     0.0
+    ],
+    [
+     "priority",
+     50.64,
+     0.0
+    ],
+    [
+     "status",
+     0.0,
+     0.0
+    ],
+    [
+     "resolution",
+     21.06,
+     0.0
+    ],
+    [
+     "reporter",
+     1.09,
+     0.0
+    ],
+    [
+     "assignee",
+     75.34,
+     0.0
+    ],
+    [
+     "created",
+     0.0,
+     0.0
+    ],
+    [
+     "resolutiondate",
+     21.06,
+     0.0
+    ],
+    [
+     "components",
+     38.52,
+     0.0
+    ],
+    [
+     "labels",
+     39.33,
+     0.0
+    ],
+    [
+     "versions",
+     73.31,
+     0.0
+    ],
+    [
+     "fix_versions",
+     79.93,
+     0.0
+    ]
+   ],
+   "n_total": 15
+  },
+  {
+   "id": "02_quality_status_res",
+   "title": "Statuskategorie × Lösung",
+   "caption": "",
+   "columns": [
+    "status_category",
+    "Lösung gesetzt",
+    "keine Lösung"
+   ],
+   "rows": [
+    [
+     "Done",
+     216654,
+     1098
+    ],
+    [
+     "In Progress",
+     60,
+     727
+    ],
+    [
+     "To Do",
+     14,
+     55992
+    ]
+   ],
+   "n_total": 3
+  }
+ ],
+ "befunde": [
+  {
+   "text": "10 Issues liegen doppelt vor (identischer Inhalt, nur die MongoDB-_id unterscheidet sich). Sie müssen vor der Modellierung entfernt werden.",
+   "klassen": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Alle Zeitstempel sind lesbar; 0 Issues haben ein resolutiondate vor created, 1 Issue liegt vor 2002 (Scherz-Issue). Der Datensatz reicht von 2002 bis 2022-01-05.",
+   "klassen": [
+    "P4",
+    "P6"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "39 % der Issues gehören zu Server/Cloud-Zwillingsgruppen (53.565 Gruppen); 77 % davon haben denselben Titel. Die Komponente weicht in 55 % der Gruppen ab, die Priorität in 14 %. Zwillinge müssen im selben Split landen.",
+   "klassen": [
+    "P1",
+    "P2",
+    "P3",
+    "P7"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "20 % der Beschreibungen enthalten ein Hinweis-Panel, das Cloud oder Server wörtlich nennt. Das Panel muss vor einer Routing-Analyse entfernt werden.",
+   "klassen": [
+    "P3",
+    "P5"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "0,00 % der Issues haben eine gekürzte Änderungshistorie (changelog.total > Anzahl gelieferter Einträge).",
+   "klassen": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Status und Lösung sind weitgehend konsistent: 0,4 % „Done“ ohne Lösung, 0,0 % Lösung ohne „Done“.",
+   "klassen": [
+    "P1",
+    "P4"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Reporter sind konzentriert: Die aktivsten 1 % der Reporter erstellen 47 % der Issues.",
+   "klassen": [
+    "P5",
+    "P7"
+   ],
+   "art": "Fakt"
+  }
+ ],
+ "extra": {}
+}

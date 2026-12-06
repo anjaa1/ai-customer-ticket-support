@@ -1,0 +1,28 @@
+{
+ "task": "E3",
+ "method": "tfidf",
+ "laufzeit_s": 192.1,
+ "info": {},
+ "alle": {
+  "n": 426,
+  "recall@1": 0.211,
+  "recall@3": 0.293,
+  "recall@5": 0.333,
+  "recall@10": 0.418,
+  "recall@20": 0.493,
+  "recall@50": 0.601,
+  "mrr": 0.276,
+  "top1_score_trennt_auroc": 0.763
+ },
+ "test": {
+  "n": 140,
+  "recall@1": 0.307,
+  "recall@3": 0.45,
+  "recall@5": 0.507,
+  "recall@10": 0.586,
+  "recall@20": 0.664,
+  "recall@50": 0.743,
+  "mrr": 0.401,
+  "top1_score_trennt_auroc": 0.699
+ }
+}

@@ -1,0 +1,1171 @@
+{
+ "id": "06_changelog",
+ "title": "Änderungshistorie",
+ "crisp": "Explore Data",
+ "bezug": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P7"
+ ],
+ "frage": "Wie stabil sind die Labels, lässt sich der Anfangszustand rekonstruieren, und wie viel wird manuell umsortiert?",
+ "metrics": [
+  {
+   "key": "bulk_share",
+   "label": "Massenänderungen (≥ 100 je Feld, Konto und Tag)",
+   "value": 66.9,
+   "unit": "%",
+   "note": "Migrationen, Bots, Aufräumaktionen – kein manueller Triage-Aufwand"
+  },
+  {
+   "key": "n_items",
+   "label": "Änderungseinträge gesamt",
+   "value": 5692834,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "issues_with_hist",
+   "label": "Issues mit mindestens einer Änderung",
+   "value": 97.6,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "consistent_issuetype",
+   "label": "issuetype: letzte Änderung = Endwert",
+   "value": 100.0,
+   "unit": "%",
+   "note": "Konsistenz der Historie"
+  },
+  {
+   "key": "consistent_priority",
+   "label": "priority: letzte Änderung = Endwert",
+   "value": 73.2,
+   "unit": "%",
+   "note": "Konsistenz der Historie"
+  },
+  {
+   "key": "consistent_resolution",
+   "label": "resolution: letzte Änderung = Endwert",
+   "value": 98.6,
+   "unit": "%",
+   "note": "Konsistenz der Historie"
+  },
+  {
+   "key": "consistent_status",
+   "label": "status: letzte Änderung = Endwert",
+   "value": 95.9,
+   "unit": "%",
+   "note": "Konsistenz der Historie"
+  },
+  {
+   "key": "type_stable",
+   "label": "Issue-Typ: Anfangswert = Endwert",
+   "value": 74.7,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "consistent_priority_mapped",
+   "label": "priority: letzte Änderung = Endwert (altes Schema umgerechnet)",
+   "value": 93.0,
+   "unit": "%",
+   "note": "Blocker→Highest, Critical→High, Major→Medium, Minor/Trivial→Low"
+  },
+  {
+   "key": "type_manual",
+   "label": "Issue-Typ manuell umklassifiziert (ohne Massenänderungen)",
+   "value": 4.7,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "prio_stable_bug",
+   "label": "Bug-Priorität: Anfangswert = Endwert",
+   "value": 86.9,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "prio_initial_empty_bug",
+   "label": "Bugs ohne Priorität bei Erstellung",
+   "value": 1.1,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "comp_initial_empty",
+   "label": "Issues ohne Komponente bei Erstellung",
+   "value": 37.1,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "comp_final_empty",
+   "label": "Issues ohne Komponente im Endzustand",
+   "value": 38.5,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "comp_stable",
+   "label": "Komponenten: Anfangsmenge = Endmenge",
+   "value": 71.0,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "moved",
+   "label": "Issues mit Projektwechsel (Key geändert)",
+   "value": 7.5,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "moved_family",
+   "label": "Issues mit Wechsel der Produktfamilie",
+   "value": 5.6,
+   "unit": "%",
+   "note": "inkl. Massenumzügen (z. B. Plugin-Projekte in Confluence)"
+  },
+  {
+   "key": "moved_family_manual",
+   "label": "Issues mit manuellem Wechsel der Produktfamilie",
+   "value": 2.92,
+   "unit": "%",
+   "note": "ohne Massenänderungen → Näherung für Fehl-Routing auf Produktebene"
+  },
+  {
+   "key": "reopened",
+   "label": "Wiedereröffnete Issues (Lösung entfernt)",
+   "value": 3.5,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "type_stable_manual",
+   "label": "Issue-Typ ohne manuelle Umklassifizierung",
+   "value": 95.3,
+   "unit": "%",
+   "note": "Label-Stabilität; Schema-Migrationen zählen nicht als Instabilität"
+  },
+  {
+   "key": "comp_stable_manual",
+   "label": "Komponente ohne manuelle Änderung eines gesetzten Werts",
+   "value": 94.7,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "prio_stable_manual_bug",
+   "label": "Bugs ohne manuelle Prioritätsänderung",
+   "value": 86.8,
+   "unit": "%",
+   "note": ""
+  }
+ ],
+ "charts": [
+  {
+   "id": "06_changelog_fields",
+   "title": "Häufigste geänderte Felder",
+   "kind": "barh",
+   "x": [
+    "Workflow",
+    "status",
+    "UIS",
+    "labels",
+    "RemoteIssueLink",
+    "Component",
+    "Link",
+    "description",
+    "resolution",
+    "Support reference count",
+    "Fix Version",
+    "assignee",
+    "Attachment",
+    "issuetype",
+    "Version",
+    "priority",
+    "ProjectImport",
+    "Symptom Severity",
+    "summary",
+    "Rank",
+    "Key",
+    "Minimum Version",
+    "project",
+    "Comment",
+    "Backlog Order (Obsolete)"
+   ],
+   "series": [
+    {
+     "name": "Einträge",
+     "y": [
+      1639277,
+      705709,
+      637812,
+      299176,
+      272818,
+      243703,
+      225372,
+      209094,
+      203053,
+      188521,
+      158467,
+      109190,
+      88928,
+      83661,
+      76737,
+      63127,
+      53586,
+      41121,
+      36912,
+      24991,
+      23281,
+      20348,
+      17607,
+      16012,
+      15733
+     ]
+    }
+   ],
+   "caption": "Logarithmische Achse. „Workflow“ und „UIS“ sind überwiegend automatische Massenänderungen.",
+   "xlabel": "Änderungseinträge",
+   "ylabel": "",
+   "logy": true
+  },
+  {
+   "id": "06_changelog_reclass",
+   "title": "Manuelle Labelarbeit nach Erstellung (ohne Massenänderungen)",
+   "kind": "bar",
+   "x": [
+    "issuetype",
+    "priority",
+    "Component",
+    "Symptom Severity",
+    "project",
+    "Key",
+    "assignee",
+    "resolution",
+    "labels",
+    "Fix Version",
+    "Version"
+   ],
+   "series": [
+    {
+     "name": "manuell gesetzt (vorher leer)",
+     "y": [
+      0.0,
+      0.56,
+      16.8,
+      0.67,
+      0.0,
+      0.0,
+      19.31,
+      49.33,
+      17.21,
+      19.48,
+      9.28
+     ]
+    },
+    {
+     "name": "manuell geändert (Korrektur)",
+     "y": [
+      4.68,
+      8.63,
+      5.26,
+      0.65,
+      2.24,
+      3.69,
+      7.78,
+      2.97,
+      8.51,
+      7.64,
+      2.92
+     ]
+    }
+   ],
+   "caption": "Ein Issue kann in beiden Gruppen vorkommen. Massenänderungen (Schema-Migrationen, Bots) sind herausgerechnet.",
+   "xlabel": "",
+   "ylabel": "Anteil Issues in %"
+  },
+  {
+   "id": "06_changelog_trans_issuetype",
+   "title": "Übergänge issuetype (von → nach)",
+   "kind": "heatmap",
+   "x": [
+    "Bug",
+    "Improvement",
+    "New Feature",
+    "Story",
+    "Sub-task",
+    "Suggestion",
+    "Support Request",
+    "Task"
+   ],
+   "series": [
+    {
+     "name": "Änderungen",
+     "y": [
+      "Bug",
+      "Improvement",
+      "New Feature",
+      "Story",
+      "Sub-task",
+      "Suggestion",
+      "Support Request",
+      "Task"
+     ],
+     "z": [
+      [
+       0,
+       1755,
+       245,
+       309,
+       129,
+       1575,
+       2268,
+       203
+      ],
+      [
+       953,
+       0,
+       169,
+       505,
+       33,
+       32019,
+       85,
+       59
+      ],
+      [
+       135,
+       374,
+       0,
+       430,
+       18,
+       13791,
+       48,
+       10
+      ],
+      [
+       389,
+       1193,
+       61,
+       0,
+       11,
+       7513,
+       29,
+       63
+      ],
+      [
+       95,
+       50,
+       25,
+       47,
+       0,
+       1865,
+       2,
+       55
+      ],
+      [
+       1229,
+       47,
+       10,
+       13,
+       259,
+       0,
+       44,
+       4
+      ],
+      [
+       1502,
+       65,
+       23,
+       8,
+       0,
+       79,
+       0,
+       459
+      ],
+      [
+       165,
+       100,
+       28,
+       655,
+       24,
+       5912,
+       132,
+       0
+      ]
+     ]
+    }
+   ],
+   "caption": "Anzahl Änderungen von einem Wert zu einem anderen.",
+   "xlabel": "nach",
+   "ylabel": "von"
+  },
+  {
+   "id": "06_changelog_trans_priority",
+   "title": "Übergänge priority (von → nach)",
+   "kind": "heatmap",
+   "x": [
+    "Blocker",
+    "Critical",
+    "High",
+    "Low",
+    "Major",
+    "Medium",
+    "Minor"
+   ],
+   "series": [
+    {
+     "name": "Änderungen",
+     "y": [
+      "Blocker",
+      "Critical",
+      "High",
+      "Low",
+      "Major",
+      "Medium",
+      "Minor"
+     ],
+     "z": [
+      [
+       0,
+       285,
+       0,
+       0,
+       545,
+       0,
+       278
+      ],
+      [
+       259,
+       0,
+       0,
+       0,
+       1168,
+       0,
+       492
+      ],
+      [
+       0,
+       0,
+       0,
+       308,
+       0,
+       737,
+       0
+      ],
+      [
+       1,
+       0,
+       1877,
+       0,
+       5,
+       4155,
+       1
+      ],
+      [
+       393,
+       1278,
+       0,
+       0,
+       0,
+       0,
+       2190
+      ],
+      [
+       0,
+       0,
+       1418,
+       704,
+       1,
+       0,
+       0
+      ],
+      [
+       598,
+       1497,
+       0,
+       0,
+       5523,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "caption": "Anzahl Änderungen von einem Wert zu einem anderen.",
+   "xlabel": "nach",
+   "ylabel": "von"
+  },
+  {
+   "id": "06_changelog_reassign",
+   "title": "Bearbeitungszeit nach Anzahl Assignee-Wechsel (Bugs + Support Requests)",
+   "kind": "bar",
+   "x": [
+    "0",
+    "1",
+    "2",
+    "3–4",
+    "5+"
+   ],
+   "series": [
+    {
+     "name": "Median Tage",
+     "y": [
+      63.2,
+      30.9,
+      84.0,
+      77.4,
+      48.9
+     ]
+    }
+   ],
+   "caption": "Der erste Wechsel ist oft die erstmalige Zuweisung. Korrelation, keine Kausalität.",
+   "xlabel": "Assignee-Wechsel",
+   "ylabel": "Median Tage bis zur Lösung"
+  }
+ ],
+ "tables": [
+  {
+   "id": "06_changelog_fields",
+   "title": "Geänderte Felder: Umfang, Autoren, Zeitpunkt",
+   "caption": "Ein hoher Anteil des häufigsten Autors deutet auf Automatisierung (Bot, Migration) statt Handarbeit.",
+   "columns": [
+    "field",
+    "einträge",
+    "issues",
+    "autoren",
+    "anteil_häufigster_autor",
+    "median_stunden_nach_erstellung",
+    "anteil_massenänderung",
+    "issues_%"
+   ],
+   "rows": [
+    [
+     "Workflow",
+     1639277,
+     233316,
+     1151,
+     0.381,
+     39850.03,
+     0.992,
+     84.986
+    ],
+    [
+     "status",
+     705709,
+     255738,
+     4724,
+     0.136,
+     15382.483,
+     0.519,
+     93.153
+    ],
+    [
+     "UIS",
+     637812,
+     29414,
+     41,
+     0.964,
+     36707.342,
+     0.986,
+     10.714
+    ],
+    [
+     "labels",
+     299176,
+     124236,
+     2364,
+     0.198,
+     19483.904,
+     0.706,
+     45.253
+    ],
+    [
+     "RemoteIssueLink",
+     272818,
+     42267,
+     3378,
+     0.11,
+     11735.218,
+     0.257,
+     15.396
+    ],
+    [
+     "Component",
+     243703,
+     96951,
+     3136,
+     0.147,
+     20084.218,
+     0.68,
+     35.315
+    ],
+    [
+     "Link",
+     225372,
+     132962,
+     6514,
+     0.327,
+     8530.079,
+     0.365,
+     48.432
+    ],
+    [
+     "description",
+     209094,
+     124049,
+     8623,
+     0.344,
+     332.048,
+     0.344,
+     45.185
+    ],
+    [
+     "resolution",
+     203053,
+     182426,
+     2921,
+     0.065,
+     3814.784,
+     0.257,
+     66.449
+    ],
+    [
+     "Support reference count",
+     188521,
+     47640,
+     217,
+     0.514,
+     12733.467,
+     0.646,
+     17.353
+    ],
+    [
+     "Fix Version",
+     158467,
+     59529,
+     1393,
+     0.065,
+     1087.353,
+     0.19,
+     21.684
+    ],
+    [
+     "assignee",
+     109190,
+     63611,
+     2736,
+     0.03,
+     649.636,
+     0.093,
+     23.17
+    ],
+    [
+     "Attachment",
+     88928,
+     32858,
+     10373,
+     0.012,
+     70.653,
+     0.156,
+     11.969
+    ],
+    [
+     "issuetype",
+     83661,
+     71451,
+     1356,
+     0.16,
+     28412.49,
+     0.832,
+     26.026
+    ],
+    [
+     "Version",
+     76737,
+     33803,
+     2962,
+     0.067,
+     1583.156,
+     0.24,
+     12.313
+    ],
+    [
+     "priority",
+     63127,
+     55172,
+     4171,
+     0.174,
+     8015.73,
+     0.515,
+     20.097
+    ],
+    [
+     "ProjectImport",
+     53586,
+     52048,
+     10,
+     0.818,
+     25896.179,
+     0.997,
+     18.959
+    ],
+    [
+     "Symptom Severity",
+     41121,
+     26825,
+     774,
+     0.517,
+     20866.02,
+     0.908,
+     9.771
+    ],
+    [
+     "summary",
+     36912,
+     28767,
+     4086,
+     0.016,
+     15.736,
+     0.004,
+     10.478
+    ],
+    [
+     "Rank",
+     24991,
+     9772,
+     384,
+     0.215,
+     1147.964,
+     0.175,
+     3.559
+    ],
+    [
+     "Key",
+     23281,
+     20508,
+     1237,
+     0.27,
+     5078.209,
+     0.533,
+     7.47
+    ],
+    [
+     "Minimum Version",
+     20348,
+     20346,
+     2,
+     1.0,
+     60839.195,
+     1.0,
+     7.411
+    ],
+    [
+     "project",
+     17607,
+     16016,
+     988,
+     0.357,
+     12448.432,
+     0.624,
+     5.834
+    ],
+    [
+     "Comment",
+     16012,
+     7274,
+     3305,
+     0.351,
+     22193.828,
+     0.35,
+     2.65
+    ],
+    [
+     "Backlog Order (Obsolete)",
+     15733,
+     15733,
+     39,
+     0.426,
+     74154.99,
+     0.985,
+     5.731
+    ],
+    [
+     "Sprint",
+     15168,
+     7072,
+     342,
+     0.078,
+     1310.814,
+     0.031,
+     2.576
+    ],
+    [
+     "UIS - Server",
+     14817,
+     2681,
+     6,
+     0.999,
+     11224.735,
+     0.415,
+     0.977
+    ],
+    [
+     "User Impact Score",
+     13883,
+     3525,
+     3,
+     0.577,
+     14296.175,
+     0.811,
+     1.284
+    ],
+    [
+     "timeestimate",
+     11620,
+     6253,
+     291,
+     0.073,
+     213.151,
+     0.0,
+     2.278
+    ],
+    [
+     "Labels",
+     9879,
+     6266,
+     257,
+     0.123,
+     667.087,
+     0.083,
+     2.282
+    ]
+   ],
+   "n_total": 30
+  },
+  {
+   "id": "06_changelog_reclass",
+   "title": "Nachträgliche Labelarbeit je Feld",
+   "caption": "„gesetzt“ = vorher leer (Erst-Triage); „geändert“ = vorher anderer Wert (Korrektur); „manuell“ = ohne Massenänderungen (≥ 100 je Feld, Konto und Tag). Bezug: alle Issues.",
+   "columns": [
+    "feld",
+    "issues_nachträglich_gesetzt_%",
+    "issues_wert_geändert_%",
+    "manuell_gesetzt_%",
+    "manuell_geändert_%",
+    "issues_irgendeine_änderung_%",
+    "anteil_massenänderung_%",
+    "median_stunden_bis_änderung",
+    "anteil_innerhalb_24h_%"
+   ],
+   "rows": [
+    [
+     "issuetype",
+     0.0,
+     26.03,
+     0.0,
+     4.68,
+     26.03,
+     83.2,
+     28412.49,
+     5.42
+    ],
+    [
+     "priority",
+     0.73,
+     19.65,
+     0.56,
+     8.63,
+     20.1,
+     51.47,
+     8015.73,
+     20.2
+    ],
+    [
+     "Component",
+     30.19,
+     27.1,
+     16.8,
+     5.26,
+     35.31,
+     68.03,
+     20084.22,
+     10.49
+    ],
+    [
+     "Symptom Severity",
+     7.41,
+     7.29,
+     0.67,
+     0.65,
+     9.77,
+     90.79,
+     20866.02,
+     3.21
+    ],
+    [
+     "project",
+     0.0,
+     5.83,
+     0.0,
+     2.24,
+     5.83,
+     62.44,
+     12448.43,
+     14.58
+    ],
+    [
+     "Key",
+     0.0,
+     7.47,
+     0.0,
+     3.69,
+     7.47,
+     53.32,
+     5078.21,
+     17.12
+    ],
+    [
+     "assignee",
+     19.77,
+     10.3,
+     19.31,
+     7.78,
+     23.17,
+     9.34,
+     649.64,
+     17.97
+    ],
+    [
+     "resolution",
+     66.33,
+     4.29,
+     49.33,
+     2.97,
+     66.45,
+     25.66,
+     3814.78,
+     11.09
+    ],
+    [
+     "labels",
+     38.45,
+     25.11,
+     17.21,
+     8.51,
+     45.25,
+     70.56,
+     19483.9,
+     7.13
+    ],
+    [
+     "Fix Version",
+     21.13,
+     9.32,
+     19.48,
+     7.64,
+     21.68,
+     19.03,
+     1087.35,
+     13.37
+    ],
+    [
+     "Version",
+     11.17,
+     5.46,
+     9.28,
+     2.92,
+     12.31,
+     24.04,
+     1583.16,
+     27.36
+    ]
+   ],
+   "n_total": 11
+  },
+  {
+   "id": "06_changelog_reassign",
+   "title": "Assignee-Wechsel und Bearbeitungszeit",
+   "caption": "",
+   "columns": [
+    "klasse",
+    "issues",
+    "median_tage"
+   ],
+   "rows": [
+    [
+     "0",
+     77423,
+     63.2
+    ],
+    [
+     "1",
+     25984,
+     30.9
+    ],
+    [
+     "2",
+     4592,
+     84.0
+    ],
+    [
+     "3–4",
+     3340,
+     77.4
+    ],
+    [
+     "5+",
+     2418,
+     48.9
+    ]
+   ],
+   "n_total": 5
+  },
+  {
+   "id": "06_changelog_comp_ttr",
+   "title": "Komponente geändert vs. Bearbeitungszeit (Bugs + Support Requests)",
+   "caption": "",
+   "columns": [
+    "komponente_geändert",
+    "size",
+    "median"
+   ],
+   "rows": [
+    [
+     false,
+     75170,
+     33.4
+    ],
+    [
+     true,
+     38587,
+     111.4
+    ]
+   ],
+   "n_total": 2
+  },
+  {
+   "id": "06_changelog_paths",
+   "title": "Häufigste Statusabfolgen (erste 6 Wechsel)",
+   "caption": "",
+   "columns": [
+    "abfolge",
+    "issues"
+   ],
+   "rows": [
+    [
+     "Resolved → Closed",
+     44134
+    ],
+    [
+     "Closed",
+     30566
+    ],
+    [
+     "Closed → Resolved → Closed",
+     15692
+    ],
+    [
+     "Gathering Interest → Closed",
+     12383
+    ],
+    [
+     "Gathering Interest",
+     11903
+    ],
+    [
+     "Resolved → Closed → Resolved → Closed",
+     11413
+    ],
+    [
+     "CLOSED",
+     7206
+    ],
+    [
+     "Open → Resolved → Closed",
+     5123
+    ],
+    [
+     "Gathering Impact",
+     4319
+    ],
+    [
+     "Verified → Resolved → Closed",
+     3959
+    ],
+    [
+     "RESOLVED → Closed",
+     3879
+    ],
+    [
+     "Gathering Interest → Resolved → Closed",
+     3497
+    ]
+   ],
+   "n_total": 12
+  }
+ ],
+ "befunde": [
+  {
+   "text": "67 % aller Änderungseinträge sind Massenänderungen (≥ 100 Änderungen desselben Felds durch ein Konto an einem Tag): Schema-Migrationen, Bots und Aufräumaktionen. Ohne diese Trennung würde der manuelle Aufwand stark überschätzt.",
+   "klassen": [
+    "P4",
+    "P7"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Issue-Typ: 26 % der Issues haben einen geänderten Typ, aber 83 % dieser Änderungen sind Massenmigrationen (z. B. Improvement/New Feature/Story → Suggestion). Manuell umklassifiziert wurden 4,7 % der Issues. Für Modelle müssen alte Typen auf das heutige Schema abgebildet werden.",
+   "klassen": [
+    "P1"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Atlassian hat das Prioritätsschema ohne Historieneintrag umgestellt (Blocker→Highest, Critical→High, Major→Medium, Minor/Trivial→Low). Mit dieser Umrechnung passt die letzte Änderung bei 93 % der Issues zum Endwert (ohne Umrechnung 73 %). Bug-Priorität: Anfangswert = Endwert bei 87 %.",
+   "klassen": [
+    "P2"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Komponenten: 37 % der Issues hatten bei Erstellung keine Komponente; bei 17 % wurde manuell eine Komponente hinzugefügt, bei 5 % eine gesetzte Komponente manuell geändert. Anfangsmenge = Endmenge bei 71 %. Ein Routing-Modell muss mit Informationen zum Erstellungszeitpunkt arbeiten und gegen die korrigierte Endkomponente lernen.",
+   "klassen": [
+    "P3",
+    "P4"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Messbare manuelle Triage-Arbeit (ohne Massenänderungen): Komponente hinzugefügt bei 17 %, Priorität geändert bei 8,6 %, Wechsel der Produktfamilie bei 2,9 %, Assignee gesetzt oder geändert bei 23 % der Issues. Das ist die Näherung für vermeidbaren Triage-Aufwand; die Arbeitszeit je Änderung ist nicht enthalten.",
+   "klassen": [
+    "P4"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Die Änderungshistorie ist vollständig (keine gekürzten Historien) und für issuetype (100 %), resolution (99 %) und status (96 %) konsistent. Der Anfangszustand ist rekonstruierbar; Ergebnis: data/parquet/issues_initial_state.parquet.",
+   "klassen": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Assignee-Wechsel und Bearbeitungszeit hängen nicht monoton zusammen (siehe Diagramm). Der frühere Befund über alle 16 Instanzen (mehr Wechsel = längere Bearbeitung) bestätigt sich für die Instanz Jira nicht eindeutig; Assignees sind hier nur bei 25 % der Issues gesetzt.",
+   "klassen": [
+    "P4",
+    "P6"
+   ],
+   "art": "Bewertung"
+  }
+ ],
+ "extra": {}
+}
