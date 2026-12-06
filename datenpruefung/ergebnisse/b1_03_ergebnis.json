@@ -1,0 +1,293 @@
+{
+ "D1": {
+  "n": {
+   "train": 45364,
+   "cal": 5178,
+   "test": 5103
+  },
+  "zeitraum_train": [
+   "2015-01-01",
+   "2019-12-31"
+  ],
+  "zeitraum_cal": [
+   "2020-01-01",
+   "2020-12-31"
+  ],
+  "zeitraum_test": [
+   "2021-01-04",
+   "2021-12-31"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "test": 1000,
+   "cal": 1000
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "D2": {
+  "n": {
+   "train": 30633,
+   "test": 4020,
+   "cal": 3900
+  },
+  "zeitraum_train": [
+   "2015-01-02",
+   "2019-12-31"
+  ],
+  "zeitraum_cal": [
+   "2020-01-01",
+   "2020-12-31"
+  ],
+  "zeitraum_test": [
+   "2021-01-04",
+   "2021-12-31"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "test": 1000,
+   "cal": 1000
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "D3": {
+  "n": {
+   "train": 26502,
+   "cal": 6035,
+   "test": 5959
+  },
+  "zeitraum_train": [
+   "2015-01-01",
+   "2017-12-29"
+  ],
+  "zeitraum_cal": [
+   "2018-01-01",
+   "2018-12-31"
+  ],
+  "zeitraum_test": [
+   "2019-01-01",
+   "2019-12-31"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "test": 1000,
+   "cal": 1000
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "E1": {
+  "n": {
+   "train": 94161,
+   "test": 10971,
+   "cal": 10286
+  },
+  "zeitraum_train": [
+   "2015-01-01",
+   "2019-12-31"
+  ],
+  "zeitraum_cal": [
+   "2020-01-01",
+   "2020-12-31"
+  ],
+  "zeitraum_test": [
+   "2021-01-01",
+   "2021-12-31"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "test": 1000,
+   "cal": 1000
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "E1b": {
+  "n": {
+   "train": 20780,
+   "cal": 1846,
+   "test": 1143
+  },
+  "zeitraum_train": [
+   "2015-01-01",
+   "2019-12-31"
+  ],
+  "zeitraum_cal": [
+   "2020-01-03",
+   "2020-12-31"
+  ],
+  "zeitraum_test": [
+   "2021-01-04",
+   "2021-09-30"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "ab_2021-10-01": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "test": 1000,
+   "cal": 1000
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "E2": {
+  "n": {
+   "train": 86781,
+   "cal": 10316,
+   "test": 8437
+  },
+  "zeitraum_train": [
+   "2015-01-01",
+   "2019-12-31"
+  ],
+  "zeitraum_cal": [
+   "2020-01-01",
+   "2020-12-31"
+  ],
+  "zeitraum_test": [
+   "2021-01-01",
+   "2021-09-30"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "ab_2021-10-01": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "test": 1000,
+   "cal": 1000
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "E3": {
+  "n": {
+   "cal": 286,
+   "test": 140
+  },
+  "zeitraum_cal": [
+   "2020-01-02",
+   "2020-12-21"
+  ],
+  "zeitraum_test": [
+   "2021-01-05",
+   "2021-09-29"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "ab_2021-10-01": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "cal": 286,
+   "test": 140
+  },
+  "stichprobe_im_training": 0
+ },
+ "R1": {
+  "n": {
+   "train": 95854,
+   "test": 10989,
+   "cal": 10327
+  },
+  "zeitraum_train": [
+   "2015-01-01",
+   "2019-12-31"
+  ],
+  "zeitraum_cal": [
+   "2020-01-01",
+   "2020-12-31"
+  ],
+  "zeitraum_test": [
+   "2021-01-01",
+   "2021-12-31"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "test": 1000,
+   "cal": 1000
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "R2": {
+  "n": {
+   "train": 11177,
+   "cal": 1287,
+   "test": 1274
+  },
+  "zeitraum_train": [
+   "2015-01-01",
+   "2019-12-31"
+  ],
+  "zeitraum_cal": [
+   "2020-01-01",
+   "2020-12-30"
+  ],
+  "zeitraum_test": [
+   "2021-01-04",
+   "2021-12-30"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "test": 1000,
+   "cal": 1000
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "R3": {
+  "n": {
+   "train": 7294,
+   "cal": 652,
+   "test": 258
+  },
+  "zeitraum_train": [
+   "2015-01-01",
+   "2019-12-31"
+  ],
+  "zeitraum_cal": [
+   "2020-01-01",
+   "2020-12-29"
+  ],
+  "zeitraum_test": [
+   "2021-01-02",
+   "2021-12-23"
+  ],
+  "ausserhalb_split_zeitraum": 0,
+  "gid_in_mehreren_splits": 0,
+  "gid_mehrfach_in_cal_test": 0,
+  "doppelte_keys": 0,
+  "stichprobe": {
+   "cal": 652,
+   "test": 258
+  },
+  "stichprobe_im_training": 0,
+  "test_klassen_ohne_training": []
+ },
+ "E3_eigener_zwilling_aelter_im_korpus": {
+  "anfragen": 38,
+  "von": 426
+ }
+}

@@ -1,0 +1,28 @@
+﻿feld,key,unabhaengig,pipeline
+description,SRCTREEWIN-10797,,I
+description,SRCTREEWIN-9315,,We've tried using oauth and basic authentication and can't clone a repo. We've tried numerous methods found here and stackoverflow and can't find resolution. We've tried deleting the pw file in appdat
+description,SRCTREEWIN-9294,,"How to disable option ""Help improve sourcetree by sending data about your usage"" after installing SourcetreeEnterpriseSetup_2.6.10.msi by default.
+
++What I tried?+
+
+Tried to disable option in C:\U"
+description,SRCTREEWIN-9100,,"I have Windows 10 Pro version 1809 build 17754.1 and both the application runtime or the installer no longer recognizes that I have a valid .NET version installed - the error I get is ""The application"
+description,SRCTREEWIN-9089,,Currently whenever you di
+environment,SRCTREEWIN-6004,,"Steps to reproduce:
+
+1. Create a folder without any name (whitespace or nothing)
+2. (optional) Move repository entries into the folder or don't
+3. Try to move the folder to the any of the levels a"
+environment,SRCTREEWIN-4334,,Standalone version of SourceTree
+environment,SRCTREEWIN-3876,,then after clicking on terminal it is crashed but after reopen source tree its working fine
+environment,SRCTREE-6217,,"macOS 10.14 in dark theme
+
+Sourcetree version 3.0"
+environment,JSWSERVER-15493,,"JIRA Server 6.4.7, 7.2.4
+JIRA Software 7.2.6
+Bitbucket Server 4.10.0"
+priority,MIG-935,,Low
+priority,MIG-391,,Highest
+priority,MIG-378,,Highest
+priority,MIG-377,,Highest
+priority,MIG-254,,High

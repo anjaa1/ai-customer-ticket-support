@@ -1,0 +1,30 @@
+{
+ "betroffene_testtickets_h0_nachbau": {
+  "support_refs": 1429,
+  "uis": 704,
+  "severity": 0
+ },
+ "tickets": [
+  "JSDCLOUD-9888",
+  "ID-7737",
+  "JRASERVER-72189",
+  "BCLOUD-21124",
+  "ID-7677",
+  "MIG-617",
+  "BSERV-12957",
+  "JRACLOUD-76707",
+  "JSDCLOUD-10624",
+  "JSDCLOUD-10343"
+ ],
+ "werte_geprueft": 90,
+ "hand_gleich_korrigiert": 90,
+ "original_falsch": {
+  "betroffen": 11,
+  "nicht betroffen": 0
+ },
+ "original_falsch_je_tag": {
+  "0": 6,
+  "1": 3,
+  "7": 2
+ }
+}

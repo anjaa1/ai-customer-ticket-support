@@ -1,0 +1,54 @@
+{
+ "tickets_mit_anderem_wert_h0": {
+  "support_refs": {
+   "alle": 12240,
+   "test": 1429
+  },
+  "uis": {
+   "alle": 7011,
+   "test": 704
+  },
+  "severity": {
+   "alle": 4734,
+   "test": 0
+  }
+ },
+ "vergleich": {
+  "kontext_0_tage": {
+   "original_kosten": 42.3,
+   "korrigiert_kosten": 48.8,
+   "original_auroc": 0.755,
+   "korrigiert_auroc": 0.609
+  },
+  "text_und_kontext_0_tage": {
+   "original_kosten": 41.0,
+   "korrigiert_kosten": 47.8,
+   "original_auroc": 0.783,
+   "korrigiert_auroc": 0.693
+  },
+  "kontext_1_tage": {
+   "original_kosten": 40.3,
+   "korrigiert_kosten": 44.0,
+   "original_auroc": 0.801,
+   "korrigiert_auroc": 0.767
+  },
+  "text_und_kontext_1_tage": {
+   "original_kosten": 39.2,
+   "korrigiert_kosten": 42.5,
+   "original_auroc": 0.803,
+   "korrigiert_auroc": 0.783
+  },
+  "kontext_7_tage": {
+   "original_kosten": 35.1,
+   "korrigiert_kosten": 36.0,
+   "original_auroc": 0.838,
+   "korrigiert_auroc": 0.84
+  },
+  "text_und_kontext_7_tage": {
+   "original_kosten": 34.3,
+   "korrigiert_kosten": 34.1,
+   "original_auroc": 0.845,
+   "korrigiert_auroc": 0.852
+  }
+ }
+}

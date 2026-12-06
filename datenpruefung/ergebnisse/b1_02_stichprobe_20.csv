@@ -1,0 +1,288 @@
+﻿key,titel_anfang,titel_ende,beschr_anfang,beschr_ende,pipeline_beschr
+JRASERVER-63530,User Email Visibility Hidden Causes @mention to show 'undefined' email address,User Email Visibility Hidden Causes @mention to show 'undefined' email address,"h3. Steps to Reproduce:
+* Set *User Email Visibility* to be hidden
+** JIRA Administration > System > General Configuration > User Email Visibility
+* Next, open an issue ticket and try to assign it to an user
+* Notice that the list of Suggestions will show the string ""undefined"" (see attached scr","{panel:bgColor=#e7f4fa}
+  *NOTE:* This bug report is for *JIRA Server*. Using *JIRA Cloud*? [See the corresponding bug report|http://jira.atlassian.com/browse/JRACLOUD-63530].
+  {panel}
+
+h3. +*Summary*+
+
+@mention is showing ""undefined"" email address when email visibility is set to Hidden. This is ","h3. Steps to Reproduce:
+* Set *User Email Visibility* to be hidden
+** JIRA Administration > System > General Configuration > User Email Visibility
+* Next, open an issue ticket and try to assign it to an user
+* Notice that the list of Suggestions will show the string ""undefined"" (see attached scr"
+ID-7043,Deleted users keep showing on People Directory,Deleted users keep showing on People Directory and it's not possible to see its profile,,"*Summary*
+- After deleting a user from a Jira/Confluence instance, this user is still showing on the People Directory. Additionally, if we try to click on the user to see its profile we get an error message saying: ""Something went wrong. We keep track of these errors, but feel free to contact us if","*Summary*
+- After deleting a user from a Jira/Confluence instance, this user is still showing on the People Directory and clicking on the user to see its profile re
+
+*Environment*
+- Cloud
+
+*Steps to Reproduce*
+# Verify a domain and set-up a SAML SSO integration with Atlassian
+# Log in to cre"
+BAM-18364,Slowness for non-admin users after upgrading Bamboo to 5.15 or above using MySQL server,Slowness for non-admin users after upgrading Bamboo to 5.15 or above,,"h3. Summary
+
+Bamboo is slow for non-admin users when they try to perform certain actions such as:
+ * Log in to the application.
+ * Access the Bamboo dashboard (allPlans.action).
+ * View personal dashboard (myBamboo.action).
+
+h3. Environment
+ * Bamboo 5.15 or above.
+ * MySQL server (5.6.x, 5","h3. Summary
+
+Bamboo is slow for non-admin users when they try to perform certain actions such as:
+
+* Log in to the application.
+* Access the Bamboo dashboard (allPlans.action).
+* View personal dashboard (myBamboo.action).
+
+h3. Environment
+* Bamboo 5.15 or above.
+* MySQL server (5.6.x, 5.7."
+CONFCLOUD-57118,Cannot disable Captcha,Cannot disable Captcha,,"Trying to disable captcha:
+ * Admin -> Security Settings
+ * Deselect the ""Captcha on login"" option
+
+After saving the page, you'll notice the captcha option is still selected.
+
+ ",
+CONFCLOUD-57646,"Allow Confluence Tables to shrink to fix any page size, and use table scrollbar for Shrunk navigation.","Improve consistency of Confluence Tables to shrink to fix any page size, and use table scrollbar for navigation.","Previously, Confluence would Shrink Tables to fit any window size and would allow traversal of the smaller table size using a table-only scroll bar. This does not occur on tables that are sufficiently small to begin with.
+
+This causes the usability of some medium sized tables to be reduced and red","Previously, Confluence would Shrink Tables to fit any window size and would allow traversal of the smaller table size using a table-only scroll bar. This does not occur on tables that are sufficiently small to begin with.
+On Sufficiently large tables, Table shrinking does not seem to occur.
+
+This","Previously, Confluence would Shrink Tables to fit any window size and would allow traversal of the smaller table size using a table-only scroll bar. This does not occur on tables that are sufficiently small to begin with.
+
+This causes the usability of some medium sized tables to be reduced and red"
+BSERV-10538,"For ssh operations, the access log does not contain the username","For ssh operations, the access log does not contain the username",,"h3. Summary
+The username field in the {{atlassian-bitbucket-access.log}} is empty and does not contain any information when performing Git operations via ssh.
+
+This applies to operations performed by using an SSH Key or an Access Key.
+
+
+h3. Steps to Reproduce
+# Perform a Git operation via ssh","h3. Summary
+
+
+h3. Environment
+*
+*
+
+h3. Steps to Reproduce
+# Step 1
+# Step 2
+
+h3. Expected Results
+
+h3. Actual Results
+The below exception is thrown in the xxxxxxx.log file:
+{noformat}
+...
+{noformat}
+ 
+h3. Notes
+
+h3.Workaround
+(If there is no workaround directly say so)"
+JRACLOUD-65385,Dashboards are showing blank in IE 11,Dashboards are showing blank in IE 11,,"h3. Summary
+JIRA dashboard is showing a blank page when viewing in IE 11.
+
+h3. Environment
+JIRA Cloud 1000.789.2
+IE 11.576.14393.0
+
+h3. Steps to reproduce
+# Create a dashboard with gadgets
+# View it in IE 11 
+
+h3. Expected result
+The dashboard is showing all contents on the first load
+","h3. Summary
+JIRA dashboard is showing a blank page when viewing in IE 11.
+
+h3. Environment
+JIRA Cloud 1000.789.2
+IE 11.576.14393.0
+
+h3. Steps to reproduce
+# Create a dashboard with gadgets
+# View it in IE 11 
+
+h3. Expected result
+The dashboard is showing all contents on the first load
+"
+JRASERVER-59280,Autocomplete needs longer string to match,Autocomplete needs longer string to match,"When comparing JIRA 6.4.5 and JIRA Software 7.0.4, I found that autocomplete needs longer substring to show right option in at least one example.
+
+Support tools
+* to show it in JIRA 6.4.5, {{Supp}} was enough to display it
+* to show it in JIRA Software 7.0.4, {{Support t}} was needed display it","{panel:bgColor=#e7f4fa}
+  *NOTE:* This bug report is for *JIRA Server*. Using *JIRA Cloud*? [See the corresponding bug report|http://jira.atlassian.com/browse/JRACLOUD-59280].
+  {panel}
+
+When comparing JIRA 6.4.5 and JIRA Software 7.0.4, I found that autocomplete needs longer substring to show right","When comparing JIRA 6.4.5 and JIRA Software 7.0.4, I found that autocomplete needs longer substring to show right option in at least one example.
+
+Support tools
+* to show it in JIRA 6.4.5, {{Supp}} was enough to display it
+* to show it in JIRA Software 7.0.4, {{Support t}} was needed display it"
+BAM-18589,REST API to Delete plan branches,REST API to Delete plan branches,"h3. Problem Definition
+# When the customer has some long running branches at times (think Release, Hotfix, etc) and that feature has not met their needs for most cases on some teams/workflows and the list grows huge, there is no way to delete plan branches in bulk.
+
+h3. Suggested Solution
+% Cust","h3. Problem Definition
+# When the customer has some long running branches at times (think Release, Hotfix, etc) and that feature has not met their needs for most cases on some teams/workflows and the list grows huge, there is no way to delete plan branches in bulk.
+
+h3. Suggested Solution
+Custom","h3. Problem Definition
+# When the customer has some long running branches at times (think Release, Hotfix, etc) and that feature has not met their needs for most cases on some teams/workflows and the list grows huge, there is no way to delete plan branches in bulk.
+
+h3. Suggested Solution
+% Cust"
+BAM-17790,Allow many linked repositories definitions to be grouped,Allow many linked repositories definitions to be grouped,,"h3. Problem Definition
+
+Some customers will have extremely large numbers of linked repositories defined for their development pipeline. In this situation, the list that is presented to the user under Cog -> Linked Repositories can be unwieldy.
+
+ 
+
+Suggested Solution
+
+Provide a way to the use","h3. Problem Definition
+
+Some customers will have extremely large numbers of linked repositories defined for their development pipeline. In tis situation, the list that is presented to the user unger Cog -> Linked Repositories can be unwieldy.
+
+ 
+
+h3. Suggested Solution
+
+Provide a way to the "
+I18N-3103,'Gefallt mir nicht mehr' translates to 'I do not like it anymore','Gefallt mir nicht mehr' translates to 'I do not like it anymore',"Hey team! Raising this on behalf of a customer.
+
+ 
+
+I tried my hand at a suggestion, but the customer had a better handle on this than Google translate. In English, we use the word 'Unlike' to remove a like from a page. In German, it's a little more complex: 
+
+""Gefällt mir nicht mehr"" - great,"," ""Gefällt mir nicht mehr"" - great, much better than ""stornieren"" ""Ihnen like this"" - starts in German, ends in English (?), should IMO be ""Ihnen gefällt das"".","Hey team! Raising this on behalf of a customer.
+
+ 
+
+I tried my hand at a suggestion, but the customer had a better handle on this than Google translate. In English, we use the word 'Unlike' to remove a like from a page. In German, it's a little more complex: 
+
+""Gefällt mir nicht mehr"" - great,"
+CONFSERVER-65061,Better logging for Page Moves,Better logging for Page Moves,"h3. Problem Definition
+
+Confluence currently does not log or track Page moves. This can cause confusion with both users and Admins if a popular / important Page is moved out of it's known location.
+
+h3. Suggested Solution
+
+Include a message in the logs (either access.log or atlassian-confluenc","h3. Problem Definition
+
+Confluence currently does not log or track Page moves. This can cause confusion with both users and Admins if a popular / important Page is moved out of it's known location.
+
+h3. Suggested Solution
+
+Include a message in the logs (either access.log or atlassian-confluenc","h3. Problem Definition
+
+Confluence currently does not log or track Page moves. This can cause confusion with both users and Admins if a popular / important Page is moved out of it's known location.
+
+h3. Suggested Solution
+
+Include a message in the logs (either access.log or atlassian-confluenc"
+CONFSERVER-43496,Page Tree Search Macro Autocomplete,Page Tree Search Macro Autocomplete,Would like to see the Page Tree Search macro have the ability to autocomplete the *root page* field.  The same functionality is offered in the *livesearch* macro (for spaces).  We would like the field to list the pages available in the dropdown which can be narrowed by inputting a particular page na,"{panel:bgColor=#e7f4fa}
+  *NOTE:* This suggestion is for *Confluence Server*. Using *Confluence Cloud*? [See the corresponding suggestion|http://jira.atlassian.com/browse/CONFCLOUD-43496].
+  {panel}
+
+Would like to see the Page Tree Search macro have the ability to autocomplete the *root page* field.",Would like to see the Page Tree Search macro have the ability to autocomplete the *root page* field.  The same functionality is offered in the *livesearch* macro (for spaces).  We would like the field to list the pages available in the dropdown which can be narrowed by inputting a particular page na
+BAM-19649,Build completed template not including the HTML link ,Build completed template not including the HTML link ,,"h3. Summary
+Email received notifying the build is completed not including the HTML link
+
+h3. Environment 
+Tested in
+* Bamboo 6.2.2
+* Bamboo 6.3.0
+* Bitbucket cloud and Fisheye Web Repository
+
+h3. Steps to Reproduce
+# Complete the build
+# Notification is sent
+
+h3. Expected Results
+The h","h3. Summary
+Email received notifying the build is completed not including the HTML link
+
+h3. Environment
+* Bamboo 6.2.2
+* Bamboo 6.3.0
+* Fisheye Web Repository
+
+h3. Steps to Reproduce
+# Complete the build
+# Notification is sent
+
+h3. Expected Results
+The hash information is clickable 
+"
+JRACLOUD-75627,Logging work requires a value before the decimal,Logging work requires a value before the decimal in new issue view,"h3. Issue Summary
+When attempting to enter a partial number decimal value such as "".5h"" to represent a 30-minute increment  or "".1h"" to represent 6 minutes into the time tracking field while logging work on an issue will fail unless a ""0"" zero is added in front of the decimal,  Noting the behavior ","h3. Issue Summary
+Using the new issue view, when attempting to enter a partial number decimal value such as "".5h"" to represent a 30-minute increment  or "".1h"" to represent 6 minutes into the time tracking field while logging work on an issue will fail unless a ""0"" zero is added in front of the deci","h3. Issue Summary
+When attempting to enter a partial number decimal value such as "".5h"" to represent a 30-minute increment  or "".1h"" to represent 6 minutes into the time tracking field while logging work on an issue will fail unless a ""0"" zero is added in front of the decimal,  Noting the behavior "
+SRCTREEWIN-7922,plus local repository won't add from list after several succeed,plus local repository won't add from list after several adds succeed,"Nonsense. Application server? This is the same beta we've been downloading or updating for months. And you know it's Windows at the top, Ten if that is presented. If there's a JDK involved, it's yours.","on Win10, the beta
+
+ 
+
+ 
+
+This one I've nailed down somewhat, after seeing it several occasions before
+ * have a goodly list of prepared Local Repositories on the list – not sure if it happens when you actually add one
+ * repeat using the +tab to use one, use it, close the tab, repeat on ano","Nonsense. Application server? This is the same beta we've been downloading or updating for months. And you know it's Windows at the top, Ten if that is presented. If there's a JDK involved, it's yours."
+JSDCLOUD-2960,"As admin, would like to have option to auto assign Customer user to JIRA Internal user group","As admin, would like to have option to auto assign Customer user to JIRA Internal user group","h3. Problem Definition
+Currently , new Customer user will only assign to Service Desk Customer role , which only have access to Customer Portal . As admin , would like to have an option to allow Customer user auto assign to JIRA Internal User group.
+
+h3. Suggested Solution
+Give option to allow Custo","{panel:bgColor=#e7f4fa}
+  *NOTE:* This suggestion is for *JIRA Service Desk Cloud*. Using *JIRA Service Desk Server*? [See the corresponding suggestion|http://jira.atlassian.com/browse/JSDSERVER-2960].
+  {panel}
+
+h3. Problem Definition
+Currently , new Customer user will only assign to Service Desk C","h3. Problem Definition
+Currently , new Customer user will only assign to Service Desk Customer role , which only have access to Customer Portal . As admin , would like to have an option to allow Customer user auto assign to JIRA Internal User group.
+
+h3. Suggested Solution
+Give option to allow Custo"
+JRACLOUD-43280,Link deletion shows as change but not deletion.,Link deletion shows as change but not deletion.,"I am trying to use our instance of JIRA for asset management. I have two tables, one for service users, one for assets. I am using links to identify those assets being used by a user.
+When I create a link and add a comment (Link Asset-7224 to User-869), that is fine. It shows the comment on the Asse","{panel:bgColor=#e7f4fa}
+  *NOTE:* This bug report is for *JIRA Cloud*. Using *JIRA Server*? [See the corresponding bug report|http://jira.atlassian.com/browse/JRASERVER-43280].
+  {panel}
+
+I am trying to use our instance of JIRA for asset management. I have two tables, one for service users, one for ","I am trying to use our instance of JIRA for asset management. I have two tables, one for service users, one for assets. I am using links to identify those assets being used by a user.
+When I create a link and add a comment (Link Asset-7224 to User-869), that is fine. It shows the comment on the Asse"
+JRACLOUD-62007,Pie Chart Gadgets do not display correct results for a custom field with more than one context with the same values,Pie Chart Gadgets do not display correct results for a custom field with more than one context with the same values,"h3. Summary
+Pie Chart Gadgets do not display correct results when the selected statistic type is a custom field configured for more than one context with the same custom field values
+
+h3. Environment
+* JIRA version 6.4.3
+* JIRA version 7.1.9
+
+h3. Steps to Reproduce
+# Create a Custom field(tested wit","{panel:bgColor=#e7f4fa}
+  *NOTE:* This bug report is for *JIRA Cloud*. Using *JIRA Server*? [See the corresponding bug report|http://jira.atlassian.com/browse/JRASERVER-62007].
+  {panel}
+
+h3. Summary
+Pie Chart Gadgets do not display correct results when the selected statistic type is a custom field ","h3. Summary
+Pie Chart Gadgets do not display correct results when the selected statistic type is a custom field configured for more than one context with the same custom field values
+
+h3. Environment
+* JIRA version 6.4.3
+* JIRA version 7.1.9
+
+h3. Steps to Reproduce
+# Create a Custom field(tested wit"
+JRASERVER-62002,"Is there a way to automatically add a issue in two projects at a time in JIRA Example: If i create a issue in ""Sample-A""","Is there a way to automatically add a issue in two projects at a time in JIRA. For example: If i create a issue in ""Samp",,"{panel:bgColor=#e7f4fa}
+  *NOTE:* This suggestion is for *JIRA Server*. Using *JIRA Cloud*? [See the corresponding suggestion|http://jira.atlassian.com/browse/JRACLOUD-62002].
+  {panel}
+
+Is it possible in jira, if yes do you have any addons for this. If it is not possible can we have a alert kind of","Is it possible in jira, if yes do you have any addons for this. If it is not possible can we have a alert kind of thing i  create a issue in one project that would be give alter in some other project."

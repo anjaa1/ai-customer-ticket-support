@@ -1,0 +1,91 @@
+gruppe,key,feld,tage,original,korrigiert,hand,hand_gleich_korrigiert,original_falsch
+betroffen,JSDCLOUD-9888,support_refs,0,1.0,0.0,0.0,True,True
+betroffen,JSDCLOUD-9888,support_refs,1,1.0,1.0,1.0,True,False
+betroffen,JSDCLOUD-9888,support_refs,7,1.0,1.0,1.0,True,False
+betroffen,JSDCLOUD-9888,uis,0,0.0,0.0,0.0,True,False
+betroffen,JSDCLOUD-9888,uis,1,0.0,0.0,0.0,True,False
+betroffen,JSDCLOUD-9888,uis,7,0.0,0.0,0.0,True,False
+betroffen,JSDCLOUD-9888,severity,0,1.0,1.0,1.0,True,False
+betroffen,JSDCLOUD-9888,severity,1,1.0,1.0,1.0,True,False
+betroffen,JSDCLOUD-9888,severity,7,1.0,1.0,1.0,True,False
+betroffen,ID-7737,support_refs,0,12.0,0.0,0.0,True,True
+betroffen,ID-7737,support_refs,1,12.0,12.0,12.0,True,False
+betroffen,ID-7737,support_refs,7,12.0,12.0,12.0,True,False
+betroffen,ID-7737,uis,0,0.0,0.0,0.0,True,False
+betroffen,ID-7737,uis,1,0.0,0.0,0.0,True,False
+betroffen,ID-7737,uis,7,0.0,0.0,0.0,True,False
+betroffen,ID-7737,severity,0,1.0,1.0,1.0,True,False
+betroffen,ID-7737,severity,1,1.0,1.0,1.0,True,False
+betroffen,ID-7737,severity,7,1.0,1.0,1.0,True,False
+betroffen,JRASERVER-72189,support_refs,0,1.0,0.0,0.0,True,True
+betroffen,JRASERVER-72189,support_refs,1,1.0,1.0,1.0,True,False
+betroffen,JRASERVER-72189,support_refs,7,1.0,1.0,1.0,True,False
+betroffen,JRASERVER-72189,uis,0,2.0,0.0,0.0,True,True
+betroffen,JRASERVER-72189,uis,1,2.0,0.0,0.0,True,True
+betroffen,JRASERVER-72189,uis,7,2.0,0.0,0.0,True,True
+betroffen,JRASERVER-72189,severity,0,1.0,1.0,1.0,True,False
+betroffen,JRASERVER-72189,severity,1,1.0,1.0,1.0,True,False
+betroffen,JRASERVER-72189,severity,7,1.0,1.0,1.0,True,False
+betroffen,BCLOUD-21124,support_refs,0,0.0,0.0,0.0,True,False
+betroffen,BCLOUD-21124,support_refs,1,1.0,1.0,1.0,True,False
+betroffen,BCLOUD-21124,support_refs,7,1.0,1.0,1.0,True,False
+betroffen,BCLOUD-21124,uis,0,23.0,0.0,0.0,True,True
+betroffen,BCLOUD-21124,uis,1,23.0,0.0,0.0,True,True
+betroffen,BCLOUD-21124,uis,7,23.0,23.0,23.0,True,False
+betroffen,BCLOUD-21124,severity,0,1.0,1.0,1.0,True,False
+betroffen,BCLOUD-21124,severity,1,1.0,1.0,1.0,True,False
+betroffen,BCLOUD-21124,severity,7,1.0,1.0,1.0,True,False
+betroffen,ID-7677,support_refs,0,1.0,0.0,0.0,True,True
+betroffen,ID-7677,support_refs,1,1.0,0.0,0.0,True,True
+betroffen,ID-7677,support_refs,7,1.0,0.0,0.0,True,True
+betroffen,ID-7677,uis,0,0.0,0.0,0.0,True,False
+betroffen,ID-7677,uis,1,0.0,0.0,0.0,True,False
+betroffen,ID-7677,uis,7,0.0,0.0,0.0,True,False
+betroffen,ID-7677,severity,0,1.0,1.0,1.0,True,False
+betroffen,ID-7677,severity,1,1.0,1.0,1.0,True,False
+betroffen,ID-7677,severity,7,1.0,1.0,1.0,True,False
+nicht betroffen,MIG-617,support_refs,0,0.0,0.0,0.0,True,False
+nicht betroffen,MIG-617,support_refs,1,1.0,1.0,1.0,True,False
+nicht betroffen,MIG-617,support_refs,7,1.0,1.0,1.0,True,False
+nicht betroffen,MIG-617,uis,0,0.0,0.0,0.0,True,False
+nicht betroffen,MIG-617,uis,1,0.0,0.0,0.0,True,False
+nicht betroffen,MIG-617,uis,7,0.0,0.0,0.0,True,False
+nicht betroffen,MIG-617,severity,0,1.0,1.0,1.0,True,False
+nicht betroffen,MIG-617,severity,1,1.0,1.0,1.0,True,False
+nicht betroffen,MIG-617,severity,7,1.0,1.0,1.0,True,False
+nicht betroffen,BSERV-12957,support_refs,0,0.0,0.0,0.0,True,False
+nicht betroffen,BSERV-12957,support_refs,1,1.0,1.0,1.0,True,False
+nicht betroffen,BSERV-12957,support_refs,7,1.0,1.0,1.0,True,False
+nicht betroffen,BSERV-12957,uis,0,0.0,0.0,0.0,True,False
+nicht betroffen,BSERV-12957,uis,1,0.0,0.0,0.0,True,False
+nicht betroffen,BSERV-12957,uis,7,1.0,1.0,1.0,True,False
+nicht betroffen,BSERV-12957,severity,0,1.0,1.0,1.0,True,False
+nicht betroffen,BSERV-12957,severity,1,1.0,1.0,1.0,True,False
+nicht betroffen,BSERV-12957,severity,7,1.0,1.0,1.0,True,False
+nicht betroffen,JRACLOUD-76707,support_refs,0,0.0,0.0,0.0,True,False
+nicht betroffen,JRACLOUD-76707,support_refs,1,1.0,1.0,1.0,True,False
+nicht betroffen,JRACLOUD-76707,support_refs,7,1.0,1.0,1.0,True,False
+nicht betroffen,JRACLOUD-76707,uis,0,0.0,0.0,0.0,True,False
+nicht betroffen,JRACLOUD-76707,uis,1,0.0,0.0,0.0,True,False
+nicht betroffen,JRACLOUD-76707,uis,7,0.0,0.0,0.0,True,False
+nicht betroffen,JRACLOUD-76707,severity,0,1.0,1.0,1.0,True,False
+nicht betroffen,JRACLOUD-76707,severity,1,1.0,1.0,1.0,True,False
+nicht betroffen,JRACLOUD-76707,severity,7,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10624,support_refs,0,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10624,support_refs,1,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10624,support_refs,7,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10624,uis,0,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10624,uis,1,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10624,uis,7,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10624,severity,0,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10624,severity,1,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10624,severity,7,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10343,support_refs,0,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10343,support_refs,1,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10343,support_refs,7,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10343,uis,0,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10343,uis,1,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10343,uis,7,0.0,0.0,0.0,True,False
+nicht betroffen,JSDCLOUD-10343,severity,0,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10343,severity,1,1.0,1.0,1.0,True,False
+nicht betroffen,JSDCLOUD-10343,severity,7,1.0,1.0,1.0,True,False

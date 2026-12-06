@@ -1,0 +1,267 @@
+{
+ "daten": "eigener Export 29.11.2026 (Standard-Import, Zeilenreihenfolge ≠ Original-Spike, Stichprobe daher anders als im Spike)",
+ "E1": {
+  "train": {
+   "n": 94161,
+   "bearbeiter_beim_anlegen_%": 47.7,
+   "bearbeiter_irgendwann_%": 56.9,
+   "bug_vorlage_%": 20.4,
+   "klassen_%": {
+    "Suggestion": 50.4,
+    "Bug": 49.6
+   }
+  },
+  "cal": {
+   "n": 10286,
+   "bearbeiter_beim_anlegen_%": 59.2,
+   "bearbeiter_irgendwann_%": 71.8,
+   "bug_vorlage_%": 44.0,
+   "klassen_%": {
+    "Suggestion": 52.1,
+    "Bug": 47.9
+   }
+  },
+  "test": {
+   "n": 10971,
+   "bearbeiter_beim_anlegen_%": 60.0,
+   "bearbeiter_irgendwann_%": 68.3,
+   "bug_vorlage_%": 42.9,
+   "klassen_%": {
+    "Suggestion": 56.0,
+    "Bug": 44.0
+   }
+  },
+  "test_klasse_nach_herkunft_%": {
+   "Bug": {
+    "Bearbeiter": 50.6,
+    "Kunde": 34.1
+   },
+   "Suggestion": {
+    "Bearbeiter": 49.4,
+    "Kunde": 65.9
+   }
+  },
+  "test_vorlage_nach_herkunft_und_klasse_%": {
+   "Bearbeiter / Bug": 97.0,
+   "Bearbeiter / Suggestion": 8.1,
+   "Kunde / Bug": 70.4,
+   "Kunde / Suggestion": 5.5
+  },
+  "test_marker_je_klasse_%": {
+   "steps_to_reproduce": {
+    "Bug": 88.3,
+    "Suggestion": 5.3
+   },
+   "expected_result": {
+    "Bug": 88.1,
+    "Suggestion": 6.6
+   },
+   "actual_result": {
+    "Bug": 87.8,
+    "Suggestion": 5.4
+   },
+   "h3_summary": {
+    "Bug": 85.1,
+    "Suggestion": 10.5
+   },
+   "problem_definition": {
+    "Bug": 0.1,
+    "Suggestion": 11.4
+   },
+   "suggested_solution": {
+    "Bug": 0.1,
+    "Suggestion": 13.1
+   },
+   "why_important": {
+    "Bug": 0.0,
+    "Suggestion": 3.1
+   },
+   "workaround": {
+    "Bug": 86.7,
+    "Suggestion": 13.3
+   },
+   "environment_heading": {
+    "Bug": 3.0,
+    "Suggestion": 0.0
+   },
+   "notes_heading": {
+    "Bug": 2.9,
+    "Suggestion": 0.2
+   }
+  },
+  "test_marker_je_herkunft_%": {
+   "steps_to_reproduce": {
+    "Bearbeiter": 51.9,
+    "Kunde": 26.8
+   },
+   "expected_result": {
+    "Bearbeiter": 52.8,
+    "Kunde": 26.9
+   },
+   "actual_result": {
+    "Bearbeiter": 51.9,
+    "Kunde": 26.3
+   },
+   "h3_summary": {
+    "Bearbeiter": 54.4,
+    "Kunde": 26.7
+   },
+   "problem_definition": {
+    "Bearbeiter": 6.9,
+    "Kunde": 5.7
+   },
+   "suggested_solution": {
+    "Bearbeiter": 8.3,
+    "Kunde": 6.1
+   },
+   "why_important": {
+    "Bearbeiter": 1.9,
+    "Kunde": 1.5
+   },
+   "workaround": {
+    "Bearbeiter": 56.4,
+    "Kunde": 29.5
+   },
+   "environment_heading": {
+    "Bearbeiter": 1.6,
+    "Kunde": 0.9
+   },
+   "notes_heading": {
+    "Bearbeiter": 1.8,
+    "Kunde": 0.8
+   }
+  }
+ },
+ "E1b": {
+  "train": {
+   "n": 20780,
+   "bearbeiter_beim_anlegen_%": 55.0,
+   "bearbeiter_irgendwann_%": 63.6,
+   "bug_vorlage_%": 35.9,
+   "klassen_%": {
+    "echter Bug": 77.2,
+    "kein Bug": 22.8
+   }
+  },
+  "cal": {
+   "n": 1846,
+   "bearbeiter_beim_anlegen_%": 76.2,
+   "bearbeiter_irgendwann_%": 89.7,
+   "bug_vorlage_%": 86.0,
+   "klassen_%": {
+    "echter Bug": 92.2,
+    "kein Bug": 7.8
+   }
+  },
+  "test": {
+   "n": 1143,
+   "bearbeiter_beim_anlegen_%": 75.8,
+   "bearbeiter_irgendwann_%": 84.5,
+   "bug_vorlage_%": 91.5,
+   "klassen_%": {
+    "echter Bug": 92.0,
+    "kein Bug": 8.0
+   }
+  },
+  "test_klasse_nach_herkunft_%": {
+   "echter Bug": {
+    "Bearbeiter": 93.0,
+    "Kunde": 89.2
+   },
+   "kein Bug": {
+    "Bearbeiter": 7.0,
+    "Kunde": 10.8
+   }
+  },
+  "test_vorlage_nach_herkunft_und_klasse_%": {
+   "Bearbeiter / echter Bug": 95.4,
+   "Bearbeiter / kein Bug": 96.7,
+   "Kunde / echter Bug": 78.1,
+   "Kunde / kein Bug": 86.7
+  },
+  "test_marker_je_klasse_%": {
+   "steps_to_reproduce": {
+    "echter Bug": 90.6,
+    "kein Bug": 92.3
+   },
+   "expected_result": {
+    "echter Bug": 90.2,
+    "kein Bug": 91.2
+   },
+   "actual_result": {
+    "echter Bug": 89.7,
+    "kein Bug": 92.3
+   },
+   "h3_summary": {
+    "echter Bug": 88.1,
+    "kein Bug": 87.9
+   },
+   "problem_definition": {
+    "echter Bug": 0.0,
+    "kein Bug": 0.0
+   },
+   "suggested_solution": {
+    "echter Bug": 0.0,
+    "kein Bug": 0.0
+   },
+   "why_important": {
+    "echter Bug": 0.0,
+    "kein Bug": 0.0
+   },
+   "workaround": {
+    "echter Bug": 89.4,
+    "kein Bug": 90.1
+   },
+   "environment_heading": {
+    "echter Bug": 3.5,
+    "kein Bug": 5.5
+   },
+   "notes_heading": {
+    "echter Bug": 3.5,
+    "kein Bug": 3.3
+   }
+  },
+  "test_marker_je_herkunft_%": {
+   "steps_to_reproduce": {
+    "Bearbeiter": 94.8,
+    "Kunde": 78.0
+   },
+   "expected_result": {
+    "Bearbeiter": 94.6,
+    "Kunde": 76.9
+   },
+   "actual_result": {
+    "Bearbeiter": 94.5,
+    "Kunde": 75.8
+   },
+   "h3_summary": {
+    "Bearbeiter": 92.8,
+    "Kunde": 73.3
+   },
+   "problem_definition": {
+    "Bearbeiter": 0.0,
+    "Kunde": 0.0
+   },
+   "suggested_solution": {
+    "Bearbeiter": 0.0,
+    "Kunde": 0.0
+   },
+   "why_important": {
+    "Bearbeiter": 0.0,
+    "Kunde": 0.0
+   },
+   "workaround": {
+    "Bearbeiter": 94.1,
+    "Kunde": 74.7
+   },
+   "environment_heading": {
+    "Bearbeiter": 3.6,
+    "Kunde": 4.0
+   },
+   "notes_heading": {
+    "Bearbeiter": 3.6,
+    "Kunde": 3.2
+   }
+  }
+ }
+}
