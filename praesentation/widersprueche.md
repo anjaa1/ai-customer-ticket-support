@@ -1,0 +1,110 @@
+# Widersprüche und offene Entscheidungen · Rolle A
+
+Stand 2026-12-17. Alle Entwürfe von B, C und D sind gelesen (Branches `origin/vertiefung/daten_und_ticket_typ`, `origin/spike/methodenvergleich` c11ba86, `origin/Olis-Branch`, `origin/vertiefung/prioritaet`). Ihre Dateien bleiben unverändert. Zahlen-IDs verweisen auf `zahlen.md`.
+
+## Stand je Rolle
+
+| Rolle | Stand | Kernaussage |
+|---|---|---|
+| B · Sarah | fertig (Teil 2, Teil 4 Ticket-Typ, Korrekturliste K1–K8), Stand 2026-12-06, Branch auf `main` | Die Datenaufbereitung des Spikes ist im Kern korrekt; die Frühsignale der Priorität enthalten spätere Werte (K1), und „echter Fehler?“ ist mit Tracker-Daten nicht automatisierbar. |
+| C · Oli | C1 als Arbeitsfassung ohne gerechnete Szenarien; C2 (Severity-Folien) und C3 (Prototyp) fehlen; eigene Routing-Analyse auf `Olis-Branch` | Die kostenoptimale Severity-Einstufung senkt die Fehlerkosten von 63,2 auf 31,6 KE je 100 Bugs; ob der Vorteil unter anderen Kostenannahmen hält, ist offen. |
+| D · Marc | fertig (Teil 1, Teil 4 Priorität, Teil 5 Pilot-Design), Stand 2026-12-04 | Mit Signalen aus dem Support-System nach 48 h sinken die Fehlerkosten der Priorität von 52,5 auf 38,5; der Pilot soll relativ zum Text-Modell gemessen werden. Die Signale enthalten den Fehler K1; korrigiert gilt 53,1 → 39,1 (W1). |
+
+## Legende
+
+**Urteil:** `bestätigt` (Widerspruch besteht) · `entkräftet` (kein Widerspruch) · `offen` (Beleg fehlt). **Wirkung auf die Story:** `keine` · `Zahl ändert sich` · `Aussage ändert sich` · `Einordnung 3+2+4 ändert sich`. Die Spalte „an“ nennt die Rolle, die entscheidet oder ändert.
+
+## Befunde mit Wirkung auf die Story
+
+| Nr. | Befund | Beleg | Urteil | Wirkung | Vorschlag | an |
+|---|---|---|---|---|---|---|
+| W1 | Marcs Frühsignale enthalten den Fehler K1: `groupby().last()` und `.first()` überspringen NULL. Ein Feld, das beim Anlegen leer war, bekommt für den Zeitpunkt „Eingang“ den späteren Wert. | `origin/vertiefung/prioritaet:vertiefung/prioritaet/signale.py` Z. 61–62 (ohne `skipna=False`). Nachrechnung Schritt 3 (`nachrechnung/prio_04_robustheit_korrigiert.json`): Text + Kontext 0 h 41,4 → 48,0; 48 h 37,7 → 39,1; 168 h 33,3 → 34,2; 48 h gegen nur Text −15,4 → −14,1 (KI95 −17,2 bis −11,2) | bestätigt, entschieden | Zahl ändert sich. **Go-Kriterium „≥ 10 Punkte unter Text-Modell“ hält nach 48 h: ja, −14,1, auch die KI95-Grenze −11,2 liegt jenseits von 10.** Beim Eingang hält es nicht: 53,1 − 48,0 = 5,1 Punkte (PRIO-0H-GEWINN). | PRIO-Werte aus der Nachrechnung übernehmen (Status `korrigiert` in `zahlen.md`); Pilot misst nach 48 h, nicht beim Eingang | D (Marc), A |
+| W17 | „78 % laufen automatisch“ (V11) beruht auf einer Schwelle, die auf der Test-Stichprobe gewählt wurde. Nachgerechnet mit Schwelle aus der Kalibrierung 2020: 77,7 % (S1000, Schwelle 0,725) bzw. 79,6 % (voller Test, Schwelle 0,675 aus der ganzen Kalibrierung), Kosten 16,3 bzw. 16,2. | `folgeversuche_2.json` · `V11.hinweis`; `nachrechnung/routing_w17.json` | entkräftet (Wert hält, Kostenkurve flach) | keine | 78 % bleiben; Fußnote „Schwelle auf Kalibrierung 2020 bestätigt“ | A |
+| W21 | Ds Sprechertext Folie 2 sagt „Schon beim Eingang sinken die Fehlerkosten um zehn Punkte“. Korrigiert sinken sie beim Eingang von 53,1 auf 48,0, also um 5,1. Der Schritt von 0 h auf 48 h bringt korrigiert −8,9 statt −3,7. | D `teil4_prioritaet.md` Folie 2 Sprechertext; PRIO-0H-GEWINN, PRIO-48H-0H | bestätigt | Aussage ändert sich: Die Priorität ist beim Eingang kaum besser als mit Text allein vorhersagbar; der Gewinn entsteht in den ersten 48 h (Nachpriorisierung statt Eingangs-Triage). | Sprechertext und `v_prioritaet` auf „nach 48 h“ umstellen; Story-Entscheidung beim Team | D, alle |
+| W2 | Severity-Kernzahl: C1 will die Stichprobe (63,2 → 31,6, −50 %) als primären Vergleich, B die volle Testmenge (62,6 → 33,1, −47 %). Zusätzlich gilt S1000 nur auf dem Original-Export; andere Exporte ziehen eine andere Stichprobe (K2). | C1 Abschn. 2 und 7.4; B Teil 2 Folie 4 Fußnote; `D2/K4.json` (`stichprobe` / `test`); B `STICHPROBE.md` Z. 10 | bestätigt | Zahl ändert sich (Wahl der Kernzahl) | Vorschlag: Kernzahl auf der vollen Testmenge (62,6 → 33,1), Stichprobe nur im LLM-Vergleich. Grund: unabhängig vom Export, größeres n (4.020). Entscheidung beim Team. | C (Oli), alle |
+| W6 | Go/No-Go Priorität: Vorlage `roadmap` „Fehlerkosten unter 40 mit Signalen der ersten 48 Stunden“, D3 „≥ 10 Punkte unter Text-Modell“. | Vorlagenfolie `roadmap`; D `teil5_pilot_design.md` Folie 1; PRIO-48H-TK 39,1 (KI95 36,1–42,2) | bestätigt | Zahl ändert sich (Schwelle) | D3-Kriterium übernehmen (relativ, Drift „Low“ 61 % → 87 %, PRIO-LOW-DRIFT). Grund: Das absolute Kriterium „unter 40“ wird korrigiert nur knapp erfüllt (39,1), die KI95-Obergrenze 42,2 liegt darüber; das relative hält mit Abstand (W1). | D, A |
+| W8 | „Rückfrage“ (E2): Handprüfung findet 13 echte Rückfragen in 40 positiven Fällen. Die Vorlage begründet „verworfen“ mit „Label ungeprüft“. | B `KORREKTURLISTE.md` K3; Vorlagenfolie `b_rueckfrage` | bestätigt | keine (Einordnung „verworfen“ bleibt; Begründung wird stärker) | Begründung auf `b_rueckfrage`: „Label zu ⅔ Rauschen (13/40), daher keine faire Messung“ | A |
+| W9 | B3 empfiehlt „echter Fehler?“ als KI im Kundenkanal. Die Vorlage `roadmap` nennt das nicht. | B `teil4_ticket_typ.md` „Übergabe an A2“; Vorlagenfolie `roadmap` | bestätigt | keine (Einordnung „verworfen“ bleibt) | In der Roadmap als Idee für einen nächsten Durchlauf aufnehmen, nicht als Pilot | A, B |
+
+## Befunde ohne Wirkung auf die Story
+
+| Nr. | Befund | Beleg | Urteil | Wirkung | Vorschlag | an |
+|---|---|---|---|---|---|---|
+| W3 | Ticketzahl 274.545 (B) gegen 274.535 (D). | `README.md` Z. 3: Rohexport 274.545, davon 10 doppelt; B Teil 2 Folie 1 Z. 17; D `teil1_einstieg.md` Z. 50 | entkräftet (beide richtig, verschiedene Bezugsgröße) | keine | 274.535 auf Folien (DATA-TICKETS), Fußnote „Rohexport 274.545, 10 Zeilen doppelt“ | B |
+| W4 | Bearbeiterkonten 69 % (EDA, D, Vorlage `daten`) gegen 60 % (B). | `12_business_case.json` · `reporter_bearbeiter` 68,9 (Rolle irgendwann); B `02_herkunft.json` · `bearbeiter_beim_anlegen_%` 60,0 | bestätigt | Zahl ändert sich (69 → 60) | 60 % (DATA-KONTO); 69 % enthält Zukunftswissen | D, B |
+| W10 | B nennt in `teil4_ticket_typ.md` 68 % (Lessons, Z. 48) und 69 % (Sprechernotiz, Z. 13). Die Quelle sagt 68,3 (B) bzw. 68,9 (EDA). | B `02_herkunft.json` · `bearbeiter_irgendwann_%` 68,3 | bestätigt | keine | Auf der Folie nur 60 %; falls der Vergleich bleibt: „68 %“ mit Quelle B | B |
+| W5 | Baseline Priorität: 49,8 (S1000), 50,9 (voll), 68,8 (neuer Export ohne Fix, laut Nachricht von Marc). | `zusammenfassung.md` D1; D `04_robustheit.json` · `immer_low` 50,9; B `STICHPROBE.md` Z. 10: „immer Low“ 49,8 / 59,2 / 72,2 je nach Export | bestätigt für 49,8 / 50,9; 68,8 offen (kein Beleg im Repo) | keine, wenn jede Zahl mit Menge steht | Auf Folien nur 50,9 (voll) neben 52,5 (voll); 49,8 nur im LLM-Vergleich | D |
+| W7 | Routing, drei Quellen mit verschiedenen Kennzahlen: Spike fein 63,4 % (voll), grob 80,8 % (voll); Oli fein 78,3 %, grob 89,1 %; marc-wip grob 83,8 %. Die Unterschiede entstehen vor allem durch den Testzeitraum. Abschnitt „W7 Routing“ unten. | `nachrechnung/routing_oli_abgleich.json`; `R1/K1.json`; `folgeversuche_2.json` V11; `marc-wip:PRODUCT_ROUTING.md` | bestätigt, teilweise erklärt | keine (Zahl auf der Folie bleibt aus dem Spike) | Auf Folie und im Business Case: ROUT-GROB-AUTO mit Fußnote (unten) | C (Oli) |
+| W11 | C1 hat eigene Hypothesen H1–H3 (Severity); die Canvas hat H1–H3 für das Projekt. | C1 Abschn. 1; `Canvas-TicketOptimierung.pdf` | bestätigt | keine | Immer „C1-H1“ und „Canvas-H1“ schreiben | alle |
+| W12 | Tickets ab 2015: 121.100 (B Teil 2) gegen 121.102 (B `PRUEFERGEBNISSE.md`, aus `issues_raw`). | B Teil 2 Folie 1; `PRUEFERGEBNISSE.md` Zeile „Anfangszustand“ | bestätigt (Differenz 2, vermutlich Dubletten) | keine | Auf der Folie „121.100“ mit Hinweis „nach Entfernen von Dubletten“; B fragen | B |
+| W13 | Projektwechsel: D nennt 6,2 je 100 (Diagramm, Feld `Key`), dieselbe JSON hat `rate_projekt` 4,89 („inkl. Server ↔ Cloud“). | `12_business_case.json` · Diagramm `12_business_case_eingriffe` (`Key` 6,2) und `rate_projekt` 4,89 | offen (zwei Zählweisen, Unterschied nicht dokumentiert) | keine für `ist`; relevant für den Routing-Hebel im Business Case | Business Case nutzt nur `rate_familie` 3,88 (Familienwechsel, das Feld des groben Routings); Abgrenzung in Notebook 12 klären | A |
+| W14 | B-Original weicht bei 1 und 7 Tagen von Spike V17 ab (Text + Kontext 39,2 gegen 39,8; 34,3 gegen 33,8); „nur Kontext“ stimmt exakt. | B `b1_05_v17.json` · `original_kosten`; `folgeversuche_2.json` V17 | bestätigt (≤ 0,6 Punkte) | keine | Ursache wie bei D bekannt (Textmerkmale je Bibliotheksversion, D README „Grenzen“); immer B-korrigiert gegen B-Original vergleichen | B, D |
+| W15 | „30 % der kritischen Fehler stehen auf Low“ hat keine Ergebnisdatei. | D `teil4_prioritaet.md` Folie 1; D `README.md` Problemstellung | offen | keine, wenn belegt | Marc um Skript oder JSON bitten; sonst Satz streichen | D |
+| W16 | B nennt für „echter Fehler?“ „7,9 gegen 8,0“; im JSON stehen 8,0 (Mehrheit) und 8,0 (TF-IDF jung), der Wert 7,9 ist nicht auffindbar. | B `teil4_ticket_typ.md` Folie 3; `04_e1b_konto_drift.json` | offen | keine (Aussage „nicht besser als Mehrheitsregel“ bleibt) | B fragen, aus welcher Datei 7,9 stammt | B |
+| W18 | Vorlagenfolie `b_routing`: Begründung nennt „ein fein-getuntes Sprachmodell“; V11 misst aber K1 (TF-IDF + logistische Regression). Die Zahl „21,8 Fehlerkosten“ ist ModernBERT (E2) fein mit Mensch, nicht die Grobzuordnung (16,2). | `zusammenfassung.md` R1 (E2 21,8); `folgeversuche_2.json` V11 (`nur_stufe1` 16,2, K1) | bestätigt | keine | `b_routing` auf K1 und 16,2 umstellen (Schritt 6, `teil7_backup.md`) | A |
+| W19 | Begriff: Vorlage `stilregeln` und `aufbereitung` sagen „Server/Cloud-Duplikate“; B, `README.md` und `DATEN.md` sagen „Zwillinge“. | Vorlagenfolien `stilregeln`, `aufbereitung`; B Teil 2 Folie 4; `README.md` Z. 109 | bestätigt | keine | Einheitlich „Server/Cloud-Zwillinge“, weil „Duplikat“ schon E3 bezeichnet (Regel 4) | A (Vorlage), B |
+| W20 | Vorlagen `empfehlung` und `ruecksprung` nennen „−36 % Fehlerkosten nach 7 Tagen (52,5 → 33,8)“. D hat 33,0, B korrigiert 34,1, Nachrechnung korrigiert 53,1 → 34,2. | PRIO-K1-7T-TK, PRIO-168H-TK, PRIO-TEXT | bestätigt, Vorschlag | Zahl ändert sich (gering) | Beide Werte aus einem Lauf: 53,1 → 34,2 (−36 %). Grund: gleicher Lauf, gleiche Textmerkmale; die Prozentzahl auf der Folie bleibt. | A |
+| W22 | B Teil 2 Folie 3 nennt „9 Triage-Aufgaben“ (Modeling) und „10 Aufgaben mit festem Split“ (Data Preparation). | B `teil2_daten_und_vorgehen.md` Z. 52–53 | entkräftet (E1b ist die zehnte, abgeleitete Aufgabe aus V15) | keine | Fußnote: „9 Teilaufgaben, dazu E1b als Präzisierung von E1“ | B |
+| W23 | C1: „22,5 % automatisch“ bezieht sich auf die Konfidenzschwelle 0,9, nicht auf eine menschliche Übergabe; mit der Kostenregel gehen 0 % an Menschen. | C1 Abschn. 4; `D2/K4.json` · `kosten.an_mensch_%` 0,0 | bestätigt (C1 stellt es selbst klar) | keine | Auf Folien „Prüfliste“ (SEV-PRUEF5) statt „Mensch-in-der-Schleife-Anteil“ verwenden | C |
+| W24 | Vorlage `v_tickettyp` (Notiz): „bestes Modell findet bei 10 % markierten Tickets nur jeden fünften Fall“ (V15, S1000: 22 % erkannt). B misst auf der vollen Menge mit anderen Zahlen. | `spike/BEFUNDE.md` V15; B Methode 04 | bestätigt | keine | Nur Bs Werte (voll) verwenden | B |
+
+## Offen aus Schritt 3–5
+
+| Nr. | Befund | Beleg | Urteil | Wirkung | Vorschlag | an |
+|---|---|---|---|---|---|---|
+| W27 | Korrigiert tragen die Support-Fälle fast den gesamten Effekt der Frühsignale: Text + Support-Fälle 39,8 gegen Text + alle Signale 39,1, Differenz +0,7 (KI95 −1,3 bis +2,6). Original lag die Differenz bei +3,2 (KI95 1,1–5,3). UIS allein bringt korrigiert nichts (53,0 gegen 53,1). | `nachrechnung/prio_04_robustheit_korrigiert.json` · `differenzen_2021`; `prio_03_signal_wichtigkeit_korrigiert.json` · `text_plus` | bestätigt | Aussage ändert sich (gering): Der Pilot braucht nur die Schnittstelle zum Support-System; UIS und Aktivität sind verzichtbar. | In `v_prioritaet` und `roadmap` „ein Signal: Support-Fälle“ statt „Kontextsignale“; Entscheidung bei D | D |
+| W28 | C1-Szenarien: Der Severity-Vorteil gegen „immer Minor“ hält in allen sechs Szenarien. Kleinste Ersparnis S1 (Schaden halbiert) 9,7 FK je 100 Bugs, KI95 7,5–11,9 (voll). Prüfkosten (S3, S4) ändern das Ergebnis nicht, weil die Kostenregel bei 1 KE je Prüfung niemanden prüfen lässt. | `nachrechnung/c1_sensitivitaet_voll.json` · `szenarien`; SEV-S0…S5, SEV-S-ERSPARNIS | C1-H (Vorteil robust) bestätigt | keine (stützt die Einordnung Quick Win) | Auf `v_severity` die Spanne 9,7–77,5 als Robustheit nennen | C (Oli) |
+| W29 | Kontrolllauf ohne Fix weicht von Marcs Werten um bis zu 0,9 Punkte ab (nur Text 53,1 gegen 52,5; 0 h 41,4 gegen 42,3; 48 h 37,7 gegen 38,5); „nur Kontext“ 168 h stimmt exakt (35,1). | `nachrechnung/prio_0{2,4}_*_original.json`; D `02_fruehsignale_48h.json`, `04_robustheit.json` | bestätigt (innerhalb der bekannten Spanne 1,3, Textmerkmale je Bibliotheksversion, W14) | keine | Immer korrigiert gegen Original aus demselben Lauf vergleichen | A |
+
+## W7 Routing · Abgleich Spike R1, Oli, marc-wip (Schritt 4)
+
+Olis Ergebnis ist nicht falsch, sondern anders gemessen. Wir haben vier Unterschiede im Messaufbau geprüft. Beleg: `nachrechnung/routing_oli_abgleich.py` (Auszählung von `svm_predictions.parquet`, gelesen mit `python -I`) und `oli.ipynb`.
+
+| Punkt | Spike R1 | Oli | Urteil |
+|---|---|---|---|
+| (1) Text | summary + description im Anfangszustand (`s01_daten.py` · `base`, `first_value`) | summary + description im Endzustand (Notebook, Spalte `text`) | Unterschied besteht; Endtext enthält Bearbeitungen der Bearbeiter und erleichtert die Aufgabe. Größe nicht getrennt gemessen. |
+| (2) Split | Training 2015–2019, Kalibrierung 2020, Test 2021 | 80/20 nach `created` über alle Jahre: Training bis 2017-12-07, Test 2017-12-07 bis 2022-01-05 (51.104 Tickets, davon 2021: 11.389) | Hauptursache. Olis Genauigkeit fällt mit dem Abstand zum Training: fein 82,6 % (2018) → 78,8 % (2020) → 68,0 % (2021); grob 90,5 % → 86,0 %. |
+| (3) Zwillinge | eine Gruppe ganz im frühesten Split, im Test ein Ticket je Gruppe | keine Gruppierung; 3.268 Testtickets (6,4 %) haben einen Server/Cloud-Zwilling vor Testbeginn | Keine Ursache. Testtickets mit Zwilling liegen bei 77,0 %, ohne Zwilling bei 78,4 %. |
+| (4) Klassen | 14 (inkl. „Sonstige“, „ID“, „Atlassian Cloud“, „Advanced Roadmaps“; Familien mit ≥ 500 Trainingstickets) | 12 Familien, im Test 11; grob = Jira, Jira Software, JSM zusammengefasst (Advanced Roadmaps getrennt) | Unterschied besteht; die Spike-Klassen „Sonstige“, „ID“ und „Atlassian Cloud“ fehlen bei Oli. Größe nicht getrennt gemessen. |
+
+**Fein (63,4 ↔ 78,3):** teilweise erklärt. Auf dem Testjahr 2021 misst Oli 68,0 %; der Rest von 4,6 Punkten fällt auf Text (1) und Klassen (4).
+**Grob (80,8 ↔ 89,1):** teilweise erklärt. Auf 2021 misst Oli 86,0 %; der Rest von 5,2 Punkten fällt auf Text (1) und Klassen (4). Die Grobdefinitionen unterscheiden sich nur bei Advanced Roadmaps.
+**marc-wip (83,8 %):** gleicher Aufbau wie Oli (Training < 2018, Test ab 2018, 55.657 Tickets, keine Zwillingsgruppierung, 12 Klassen „Jira products merged“, TF-IDF + logistische Regression). Die Vorlagenzahl 84 % ist 83,8 % gerundet; „ab Sicherheit 0,7 laufen 80 % automatisch“ gilt dort bei 91,2 % Genauigkeit. Einordnung wie Oli.
+
+**Festlegung für Folie und Business Case:** ROUT-GROB-AUTO, 78 % automatisch (V11, `spike/BEFUNDE.md` Z. 51), richtig unter den automatischen 87,6 % (ROUT-GROB-AUTO-RICHTIG).
+Fußnote: „Grobzuordnung Jira-Familie oder anderes Produkt, TF-IDF + logistische Regression, Training 2015–2019, Test 2021 (S1000), Text beim Anlegen; Schwelle auf der Kalibrierung 2020 bestätigt. Messungen über 2018–2021 mit Endtext ergeben 84–89 %.“
+
+| Nr. | Befund | Beleg | Urteil | Wirkung | Vorschlag | an |
+|---|---|---|---|---|---|---|
+| W25 | Heute wechseln 3,88 je 100 Tickets die Produktfamilie; die Meldenden wählen die Familie also zu 96,1 % richtig. Das grobe Routing trifft 80,8 % (voll). Ersetzt das Modell die Wahl der Meldenden, steigt die Fehlrate. | IST-FAMILIE; ROUT-GROB (voll, `routing_w17.json`) | bestätigt | Aussage ändert sich: Routing lohnt nur in einem Kanal ohne Vorsortierung (Portal, E-Mail) oder als Prüfhinweis bei Abweichung von der Wahl der Meldenden, nicht als Ersatz im Jira-Formular. | Quick Win „grobes Routing“ auf den Kundenkanal eingrenzen; Business Case rechnet nur die Familienwechsel. Entscheidung beim Team. | alle |
+| W26 | Die Severity-Ersparnis (29,5 KE je 100 Bugs) vergleicht K4 mit „immer Minor“, nicht mit dem heutigen Prozess. **Nachgerechnet 2026-12-20:** Die Severity beim Anlegen (rekonstruiert aus der Historie) kostet 4,3 gewichtete Fehler je 100 Bugs (voll, n = 4.020; S1000 4,7), K4 kostenoptimal 33,1. K4 ist damit gegen die Einstufung beim Anlegen um 28,8 teurer (KI95 26,3–31,2). Nur 9 von 119 Critical wurden später hochgestuft. Nach Rolle der Anlegenden (`nachrechnung/sev_ist_nach_rolle.json`): Bearbeiter-Konten 5,4, andere Konten 1,9; K4 in beiden Gruppen schlechter (31,6 / 36,5). Die These „gut, weil Fachleute anlegen“ trägt nicht. Einschränkung: Label = Endwert und bei 97,6 % gleich dem Anfangswert; nie korrigierte Fehleinstufungen sind unsichtbar (zirkulärer Vergleich). | C1 Abschn. 2; SEV-K4-VOLL; IST-SEV; `nachrechnung/sev_ist_einstufung.json` | bestätigt · **entschieden 2026-12-20 (Anja): Severity verworfen** | Aussage ändert sich: Severity ist der größte Hebel im Business Case (708 € von 1.003 €), gilt aber nur gegen „keine Einstufung“. Gegen die Einstufung beim Anlegen ist K4 nach diesem Maß klar schlechter. | Team entscheidet: Severity als Quick Win halten (nur sinnvoll, wo beim Eingang keine Einstufung erfolgt) oder abstufen; Business Case ohne Severity-Hebel neu rechnen. Unabhängiges Label im Schattenbetrieb messen. | C (Oli), alle |
+| W30 | Break-even der Quick Wins 1.416 Tickets pro Monat, über dem Volumen von 1.106. Die Vorlage nennt ~711 mit Standardannahmen. Nur mit dem Komponenten-Pilot (Zielwert 65 %) sinkt er auf 527. In 2 von 9 Sensitivitätsfällen liegt er unter 1.106 (Minuten doppelt, Kosten halb). | `nachrechnung/business_case.json`; `business_case_rechnung.md` Abschn. 4 und 6 | bestätigt, Empfehlung angenommen (Anja, 2026-12-17) | Aussage ändert sich: „3 Quick Wins lohnen sich“ hält beim heutigen Volumen nicht ohne Pilot. Mögliche Folgerungen: Quick Wins und Komponenten-Pilot als ein Paket; Einführung schlanker planen; Minuten im Schattenbetrieb messen. | Empfehlung: Einführung auf 30 PT begrenzen (Break-even 986, BC-BREAKEVEN-SCHLANK), im Schattenbetrieb Minuten messen (Go ab 5,4 min, BC-GO-MINUTEN), Wert über die Piloten mit Kontext (527). Team-Abstimmung offen. | alle **Nachtrag 2026-12-20:** Ohne Severity-Hebel (W26) sparen die 2 Quick Wins 295 €/Monat; Break-even 4.818 (60 PT) bzw. 3.355 (30 PT), mit Komponenten-Pilot 498, mit beiden Piloten 410 (`nachrechnung/business_case.json` · `ohne_severity`). Empfehlung jetzt: Quick Wins nur im Paket mit Komponenten-Pilot; Go ab Top-1 65 % und ≥ 2,9 min je Eingriff. |
+| W31 | Vorlage `roadmap` (Notiz): Kaskade „64 % einfaches Modell, 34 % Sprachmodell, 2 % Mensch“. Die Werte stammen aus V8 für den Ticket-Typ (E1); Stufe 2 ist ModernBERT, ein Encoder, kein Sprachmodell. Mit einem LLM als Stufe 2 steigen die Kosten (6,3 statt 4,1). Die Schwelle ist auf dem Test gewählt. | KASK-E1, KASK-LLM; `spike/BEFUNDE.md` V8 | bestätigt | keine (Begriff, Bezug) | „billig → Encoder → Mensch“ schreiben; Bezug „am Beispiel Ticket-Typ“ nennen | A |
+| W32 | Vorlage `b_bearbeiter` sagt „Nicht getestet“. Der Spike hat R3 gemessen: K1 trifft 39,9 %, Top-3 64,0 %. | BEARB-K1, BEARB-FK | bestätigt | keine (Einordnung „verworfen“ bleibt, Begründung mit Zahl) | Folie mit Spike-Werten füllen | A |
+| W33 | Vorlage `b_relevanz` sagt „Nicht getestet“. Der Spike hat D3 gemessen: Kein Verfahren schlägt die Mehrheitsregel (11,8 FK). | REL-FK | bestätigt | keine (Einordnung bleibt) | Folie mit Spike-Wert füllen | A |
+
+## Fragen ans Team
+
+**Marc (D):**
+1. Übernimmst du die korrigierten Werte aus `praesentation/nachrechnung/`? Das Go-Kriterium „10 Punkte“ hält nach 48 h (−14,1), beim Eingang nicht (−5,1). (W1, W6, W21)
+2. Reicht für den Pilot die Schnittstelle zu den Support-Fällen? (W27)
+3. Woher stammt „30 % der kritischen Fehler auf Low“? (W15)
+4. Die Baseline 68,8 aus deiner Nachricht: auf welchem Export und welcher Menge? (W5)
+
+**Oli (C):**
+1. Wo stehen C2 (Severity-Folien) und C3 (Prototyp)?
+2. Die Szenarien S0–S5 sind in `praesentation/nachrechnung/c1_sensitivitaet_*.json` gerechnet. Übernimmst du sie in C1? (W28)
+3. Kernzahl Severity: Stichprobe (63,2 → 31,6) oder volle Testmenge (62,6 → 33,1)? (W2)
+4. Dein Test reicht von 2017-12 bis 2022-01; auf 2021 allein misst dein Modell fein 68,0 % und grob 86,0 %. Können wir auf der Folie den Spike-Wert (Test 2021, Text beim Anlegen) zeigen und deinen Wert als Fußnote „über 2018–2021“? (W7)
+
+**Sarah (B):**
+1. Ticketzahl: 274.535 auf den Folien, 274.545 als Fußnote? (W3)
+2. „Echter Fehler?“ im Kundenkanal als Roadmap-Idee übernehmen? (W9)
+3. Sprechernotiz und Lessons auf 60 % vereinheitlichen; woher stammen 121.100 und „7,9“? (W10, W12, W16)
+4. Begriff „Server/Cloud-Zwillinge“ statt „-Duplikate“ in der Vorlage? (W19)
+
+**Alle:**
+1. Euro-Sätze und Annahmen im Business Case abnehmen (ersetzt die Entscheidung „Kostenmatrix abnehmen“): 58,5 €/h, 6 min je Eingriff, 60 PT Einführung, 8 h Wartung.
+2. Routing-Kennzahl bestätigen: 78 % automatisch (V11) mit Fußnote, Abschnitt „W7 Routing“ (W7, W17).
+3. Break-even 1.416 statt 711: Stimmt ihr der Empfehlung „schlank starten (30 PT, Break-even 986), messen, mit Kontext ausbauen“ zu? (W30)
+4. Grobes Routing nur im Kundenkanal oder als Prüfhinweis? (W25)

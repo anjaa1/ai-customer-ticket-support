@@ -1,0 +1,883 @@
+{
+ "id": "12_business_case",
+ "title": "Business Case",
+ "crisp": "Business Understanding ↔ Data Understanding",
+ "bezug": [
+  "P4",
+  "P6",
+  "P3",
+  "P1"
+ ],
+ "frage": "Wie viel manuelle Arbeit fällt messbar an, was ist sie wert, und ab welchem Ticketvolumen lohnt sich KI?",
+ "metrics": [
+  {
+   "key": "volumen",
+   "label": "Neue Tickets pro Monat (2019–2021)",
+   "value": 1106,
+   "unit": "Tickets",
+   "note": ""
+  },
+  {
+   "key": "anteil_bug",
+   "label": "davon Bugs",
+   "value": 47.1,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "anteil_suggestion",
+   "label": "davon Suggestions",
+   "value": 52.0,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "support_requests",
+   "label": "Support Requests 2019–2021",
+   "value": 2,
+   "unit": "Tickets",
+   "note": "Typ wird seit 2019 praktisch nicht mehr genutzt"
+  },
+  {
+   "key": "rate_triage",
+   "label": "Manuelle Triage-Eingriffe je 100 neue Tickets",
+   "value": 67.2,
+   "unit": "",
+   "note": "Komponente, Priorität, Typ, Projekt, Severity; ohne Massenänderungen"
+  },
+  {
+   "key": "triage_tickets",
+   "label": "Tickets mit manueller Triage",
+   "value": 27.9,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "rate_rueckfrage",
+   "label": "Rückfragen je 100 neue Tickets",
+   "value": 9.6,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "rate_duplikat",
+   "label": "Duplikate je 100 neue Tickets",
+   "value": 3.9,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "dup_days",
+   "label": "Median Tage bis ein Duplikat erkannt ist",
+   "value": 15.3,
+   "unit": "Tage",
+   "note": ""
+  },
+  {
+   "key": "dup_1day",
+   "label": "Duplikate am ersten Tag erkannt",
+   "value": 21.1,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "delay_diff",
+   "label": "Mehr Tage bis zur Lösung bei früher Korrektur (Median)",
+   "value": -4.4,
+   "unit": "Tage",
+   "note": "Korrelation, keine bewiesene Ursache"
+  },
+  {
+   "key": "rueck_delay",
+   "label": "Median Tage Bugs mit / ohne Rückfrage (alle gelösten)",
+   "value": "126 / 62",
+   "unit": "Tage",
+   "note": ""
+  },
+  {
+   "key": "rueck_delay7",
+   "label": "Median Tage, an Tag 7 offen: frühe Rückfrage / keine",
+   "value": "69 / 145",
+   "unit": "Tage",
+   "note": "gleiche Startbedingung wie beim Umsortier-Test"
+  },
+  {
+   "key": "reporter_bearbeiter",
+   "label": "Neue Tickets, angelegt von Konten mit Bearbeiterrolle",
+   "value": 68.9,
+   "unit": "%",
+   "note": "Näherung: ändert Status, Lösung, Komponente … an fremden Tickets oder ist Assignee"
+  },
+  {
+   "key": "rate_familie",
+   "label": "Familienwechsel je 100 neue Tickets",
+   "value": 3.88,
+   "unit": "",
+   "note": "ohne Server ↔ Cloud innerhalb derselben Familie"
+  },
+  {
+   "key": "rate_projekt",
+   "label": "Projektwechsel je 100 neue Tickets (inkl. Server ↔ Cloud)",
+   "value": 4.89,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "familie_kunde",
+   "label": "Familienwechsel je 100 Tickets von Kunden",
+   "value": 2.0,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "familie_bearbeiter",
+   "label": "Familienwechsel je 100 Tickets von Bearbeitern",
+   "value": 4.73,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "komp_bei_anlage",
+   "label": "Neue Tickets mit Komponente schon bei Anlage",
+   "value": 94.5,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "komp_fuell_jira",
+   "label": "Füllgrad Komponente, Familie Jira, neue Tickets",
+   "value": 96.3,
+   "unit": "%",
+   "note": "über alle Jahre: 62,9 %"
+  },
+  {
+   "key": "komp_multi_jira",
+   "label": "davon mit mehreren Komponenten",
+   "value": 11.8,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "komp_aend_bearbeiter",
+   "label": "Komponenten-Änderungen durch Bearbeiter",
+   "value": 98.2,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "ersparnis_ticket",
+   "label": "Ersparnis je Ticket (Standardannahmen)",
+   "value": 3.3,
+   "unit": "€",
+   "note": ""
+  },
+  {
+   "key": "stunden",
+   "label": "Eingesparte Stunden pro Monat",
+   "value": 56,
+   "unit": "h",
+   "note": ""
+  },
+  {
+   "key": "ersparnis_monat",
+   "label": "Ersparnis pro Monat bei 1.106 Tickets",
+   "value": 3652,
+   "unit": "€",
+   "note": ""
+  },
+  {
+   "key": "kosten_monat",
+   "label": "KI-Kosten pro Monat",
+   "value": 2355,
+   "unit": "€",
+   "note": ""
+  },
+  {
+   "key": "netto_monat",
+   "label": "Netto pro Monat",
+   "value": 1297,
+   "unit": "€",
+   "note": ""
+  },
+  {
+   "key": "break_even",
+   "label": "Break-even-Volumen",
+   "value": 711,
+   "unit": "Tickets/Monat",
+   "note": ""
+  },
+  {
+   "key": "break_even_pess",
+   "label": "Break-even pessimistisch",
+   "value": 12523,
+   "unit": "Tickets/Monat",
+   "note": ""
+  },
+  {
+   "key": "break_even_opt",
+   "label": "Break-even optimistisch",
+   "value": 74,
+   "unit": "Tickets/Monat",
+   "note": ""
+  },
+  {
+   "key": "netto_pess",
+   "label": "Netto pessimistisch bei 1.106 Tickets",
+   "value": -5014,
+   "unit": "€/Monat",
+   "note": ""
+  },
+  {
+   "key": "netto_opt",
+   "label": "Netto optimistisch bei 1.106 Tickets",
+   "value": 15566,
+   "unit": "€/Monat",
+   "note": ""
+  }
+ ],
+ "charts": [
+  {
+   "id": "12_business_case_eingriffe",
+   "title": "Manuelle Triage-Eingriffe je 100 neue Tickets",
+   "kind": "barh",
+   "x": [
+    "Component",
+    "priority",
+    "issuetype",
+    "Key",
+    "Symptom Severity",
+    "assignee"
+   ],
+   "series": [
+    {
+     "name": "je 100 Tickets",
+     "y": [
+      40.2,
+      13.5,
+      3.4,
+      6.2,
+      3.9,
+      33.7
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Eingriffe je 100 neue Tickets",
+   "ylabel": ""
+  },
+  {
+   "id": "12_business_case_delay",
+   "title": "Median Tage bis zur Lösung (Bugs, an Tag 7 noch offen)",
+   "kind": "bar",
+   "x": [
+    "in 7 Tagen Komponente ergänzt",
+    "in 7 Tagen korrigiert/verschoben",
+    "ohne frühe Umsortierung"
+   ],
+   "series": [
+    {
+     "name": "Median Tage",
+     "y": [
+      111.4,
+      139.5,
+      143.9
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "",
+   "ylabel": "Tage"
+  },
+  {
+   "id": "12_business_case_sens",
+   "title": "Netto pro Monat (Standard: 1.297 €) je Parameter an Unter- und Obergrenze",
+   "kind": "barh",
+   "x": [
+    "Minuten je manuellem Triage-Eingriff",
+    "Stundensatz Support/Triage",
+    "Automatisierbarer Anteil Triage",
+    "Laufende KI-Kosten (Betrieb, Monitoring, Nachtraining)",
+    "Einmalige Entwicklung und Einführung",
+    "Minuten je Rückfrage-Zyklus",
+    "Vermeidbare Rückfragen",
+    "Abschreibung der Einmalkosten über",
+    "Minuten je Duplikat (prüfen, verlinken, schließen)",
+    "Beim Eingang erkannte Duplikate",
+    "Variable Kosten je Ticket (Inferenz, LLM-API)"
+   ],
+   "series": [
+    {
+     "name": "Untergrenze",
+     "y": [
+      -153.0,
+      173.0,
+      -153.0,
+      1997.0,
+      1714.0,
+      952.0,
+      952.0,
+      880.0,
+      1179.0,
+      1156.0,
+      1314.0
+     ]
+    },
+    {
+     "name": "Obergrenze",
+     "y": [
+      5646.0,
+      2702.0,
+      2263.0,
+      -203.0,
+      464.0,
+      1815.0,
+      1642.0,
+      1505.0,
+      1532.0,
+      1391.0,
+      1231.0
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Netto € pro Monat",
+   "ylabel": "",
+   "height": 460
+  },
+  {
+   "id": "12_business_case_breakeven",
+   "title": "Ersparnis und Kosten nach Ticketvolumen (Standardannahmen)",
+   "kind": "line",
+   "x": [
+    0,
+    250,
+    500,
+    750,
+    1000,
+    1250,
+    1500,
+    1750,
+    2000,
+    2250,
+    2500,
+    2750,
+    3000,
+    3250,
+    3500,
+    3750,
+    4000,
+    4250,
+    4500,
+    4750,
+    5000
+   ],
+   "series": [
+    {
+     "name": "Ersparnis €/Monat",
+     "y": [
+      0,
+      826,
+      1651,
+      2477,
+      3303,
+      4128,
+      4954,
+      5780,
+      6605,
+      7431,
+      8257,
+      9082,
+      9908,
+      10734,
+      11559,
+      12385,
+      13211,
+      14036,
+      14862,
+      15688,
+      16513
+     ]
+    },
+    {
+     "name": "KI-Kosten €/Monat",
+     "y": [
+      2333,
+      2338,
+      2343,
+      2348,
+      2353,
+      2358,
+      2363,
+      2368,
+      2373,
+      2378,
+      2383,
+      2388,
+      2393,
+      2398,
+      2403,
+      2408,
+      2413,
+      2418,
+      2423,
+      2428,
+      2433
+     ]
+    }
+   ],
+   "caption": "Schnittpunkt = Break-even. Pessimistisch (alle Annahmen ungünstig) und optimistisch siehe Kennzahlen.",
+   "xlabel": "neue Tickets pro Monat",
+   "ylabel": "€ pro Monat"
+  }
+ ],
+ "tables": [
+  {
+   "id": "12_business_case_eingriffe",
+   "title": "Manuelle Eingriffe 2019–2021 (ohne Massenänderungen)",
+   "caption": "Korrektur = vorher war ein anderer Wert gesetzt. Assignee zählt nicht zur Triage-Rate.",
+   "columns": [
+    "eingriff",
+    "je_monat",
+    "je_100_tickets",
+    "korrektur_%",
+    "median_stunden_nach_eingang",
+    "in_7_tagen_%"
+   ],
+   "rows": [
+    [
+     "Component",
+     444.2,
+     40.2,
+     43.5,
+     314.1,
+     45.0
+    ],
+    [
+     "priority",
+     149.6,
+     13.5,
+     94.4,
+     310.5,
+     43.7
+    ],
+    [
+     "issuetype",
+     37.5,
+     3.4,
+     100.0,
+     753.6,
+     39.5
+    ],
+    [
+     "Key",
+     68.8,
+     6.2,
+     100.0,
+     145.7,
+     52.0
+    ],
+    [
+     "Symptom Severity",
+     43.3,
+     3.9,
+     55.0,
+     144.0,
+     52.4
+    ],
+    [
+     "assignee",
+     373.1,
+     33.7,
+     29.9,
+     1926.8,
+     29.1
+    ]
+   ],
+   "n_total": 6
+  },
+  {
+   "id": "12_business_case_delay",
+   "title": "Bugs, die an Tag 7 noch offen waren: Bearbeitungszeit nach früher Umsortierung",
+   "caption": "Nur Umsortierungen in den ersten 7 Tagen zählen; damit scheidet „lange offen, daher öfter umsortiert“ als Erklärung weitgehend aus.",
+   "columns": [
+    "gruppe",
+    "bugs",
+    "gelöst_%",
+    "median_tage",
+    "p75_tage"
+   ],
+   "rows": [
+    [
+     "in 7 Tagen Komponente ergänzt",
+     340,
+     41.8,
+     111.4,
+     376.5
+    ],
+    [
+     "in 7 Tagen korrigiert/verschoben",
+     1937,
+     50.6,
+     139.5,
+     408.4
+    ],
+    [
+     "ohne frühe Umsortierung",
+     14385,
+     47.2,
+     143.9,
+     366.0
+    ]
+   ],
+   "n_total": 3
+  },
+  {
+   "id": "12_business_case_annahmen",
+   "title": "Annahmen (Standardwert und Spannweite, zu belegen)",
+   "caption": "",
+   "columns": [
+    "parameter",
+    "wert",
+    "von",
+    "bis",
+    "einheit"
+   ],
+   "rows": [
+    [
+     "Minuten je manuellem Triage-Eingriff",
+     6.0,
+     3.0,
+     15.0,
+     "min"
+    ],
+    [
+     "Minuten je Rückfrage-Zyklus",
+     15.0,
+     5.0,
+     30.0,
+     "min"
+    ],
+    [
+     "Minuten je Duplikat (prüfen, verlinken, schließen)",
+     10.0,
+     5.0,
+     20.0,
+     "min"
+    ],
+    [
+     "Stundensatz Support/Triage",
+     65.0,
+     45.0,
+     90.0,
+     "€/h"
+    ],
+    [
+     "Automatisierbarer Anteil Triage",
+     60.0,
+     30.0,
+     80.0,
+     "%"
+    ],
+    [
+     "Vermeidbare Rückfragen",
+     30.0,
+     10.0,
+     50.0,
+     "%"
+    ],
+    [
+     "Beim Eingang erkannte Duplikate",
+     50.0,
+     20.0,
+     70.0,
+     "%"
+    ],
+    [
+     "Laufende KI-Kosten (Betrieb, Monitoring, Nachtraining)",
+     1500.0,
+     800.0,
+     3000.0,
+     "€/Monat"
+    ],
+    [
+     "Variable Kosten je Ticket (Inferenz, LLM-API)",
+     0.02,
+     0.005,
+     0.08,
+     "€/Ticket"
+    ],
+    [
+     "Einmalige Entwicklung und Einführung",
+     30000.0,
+     15000.0,
+     60000.0,
+     "€"
+    ],
+    [
+     "Abschreibung der Einmalkosten über",
+     36.0,
+     24.0,
+     48.0,
+     "Monate"
+    ]
+   ],
+   "n_total": 11
+  },
+  {
+   "id": "12_business_case_sens",
+   "title": "Sensitivität: Netto pro Monat, je ein Parameter an seiner Grenze",
+   "caption": "",
+   "columns": [
+    "parameter",
+    "netto_bei_untergrenze",
+    "netto_bei_obergrenze",
+    "spanne"
+   ],
+   "rows": [
+    [
+     "Minuten je manuellem Triage-Eingriff",
+     -153.0,
+     5646.0,
+     5799.0
+    ],
+    [
+     "Stundensatz Support/Triage",
+     173.0,
+     2702.0,
+     2529.0
+    ],
+    [
+     "Automatisierbarer Anteil Triage",
+     -153.0,
+     2263.0,
+     2416.0
+    ],
+    [
+     "Laufende KI-Kosten (Betrieb, Monitoring, Nachtraining)",
+     1997.0,
+     -203.0,
+     2200.0
+    ],
+    [
+     "Einmalige Entwicklung und Einführung",
+     1714.0,
+     464.0,
+     1250.0
+    ],
+    [
+     "Minuten je Rückfrage-Zyklus",
+     952.0,
+     1815.0,
+     864.0
+    ],
+    [
+     "Vermeidbare Rückfragen",
+     952.0,
+     1642.0,
+     691.0
+    ],
+    [
+     "Abschreibung der Einmalkosten über",
+     880.0,
+     1505.0,
+     625.0
+    ],
+    [
+     "Minuten je Duplikat (prüfen, verlinken, schließen)",
+     1179.0,
+     1532.0,
+     353.0
+    ],
+    [
+     "Beim Eingang erkannte Duplikate",
+     1156.0,
+     1391.0,
+     235.0
+    ],
+    [
+     "Variable Kosten je Ticket (Inferenz, LLM-API)",
+     1314.0,
+     1231.0,
+     83.0
+    ]
+   ],
+   "n_total": 11
+  }
+ ],
+ "befunde": [
+  {
+   "text": "69 % der neuen Tickets legen Konten mit Bearbeiterrolle an, 31 % Kunden. Die Produktfamilie wechselt bei 3,9 von 100 Tickets (Kunden 2,0, Bearbeiter 4,7). Das Produkt ist ein Pflichtfeld beim Anlegen; die Daten messen also die Fehlerquote der Erst-Zuordnung, nicht ihren Zeitaufwand.",
+   "klassen": [
+    "P3",
+    "P4",
+    "P7"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Ab 2019 ist die Komponente bei 95 % der neuen Tickets schon bei Anlage gesetzt; in der Familie Jira haben 96 % eine Komponente (über alle Jahre 62,9 %). 98 % der Komponenten-Änderungen machen Bearbeiter. Der schwache Füllgrad betrifft vor allem ältere Tickets.",
+   "klassen": [
+    "P3",
+    "P4"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Pro 100 neue Tickets fallen 67 manuelle Triage-Eingriffe, 10 Rückfragen und 3,9 Duplikate an (2019–2021, Massenänderungen herausgerechnet). Diese Raten sind die Datenbasis des Business Case.",
+   "klassen": [
+    "P4",
+    "P6"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Der 7-Tage-Test widerlegt den Verzögerungs-Hebel: Früh umsortierte Bugs (an Tag 7 noch offen) brauchen im Median 140 Tage, die übrigen 144 Tage. Der Unterschied über alle Tickets (118 gegen 62 Tage) entsteht, weil lange offene Tickets öfter umsortiert werden. Verzögerung durch Fehlrouting ist kein belastbarer Geldhebel und bleibt aus der Rechnung.",
+   "klassen": [
+    "P4",
+    "P3",
+    "P6"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Rückfragen: über alle gelösten Bugs 126 gegen 62 Tage; bei gleicher Startbedingung (an Tag 7 offen, Rückfrage in den ersten 7 Tagen) 69 gegen 145 Tage. Früh nachgefragte Tickets werden sogar schneller gelöst: Eine Rückfrage zeigt aktive Bearbeitung, keinen Stau. Rückfragen zählen deshalb nur als Arbeitszeit, nicht als Verzögerung.",
+   "klassen": [
+    "P4",
+    "P6"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Mit den Standardannahmen spart KI 3,30 € je Ticket, also 3.652 € pro Monat bei 1.106 Tickets; netto bleiben 1.297 €. Break-even ab 711 Tickets pro Monat (optimistisch 74, pessimistisch 12.523).",
+   "klassen": [
+    "P6"
+   ],
+   "art": "Annahme"
+  },
+  {
+   "text": "Den größten Einfluss hat „Minuten je manuellem Triage-Eingriff“. Diesen Wert muss das Team zuerst belegen.",
+   "klassen": [
+    "P6"
+   ],
+   "art": "Bewertung"
+  },
+  {
+   "text": "Seit 2019 gibt es praktisch keine Support Requests mehr; die Typ-Klassifikation ist in aktuellen Daten Bug gegen Suggestion. Der Business Case stützt sich daher auf Routing, Rückfragen und Duplikate, nicht auf die Typ-Klassifikation.",
+   "klassen": [
+    "P1",
+    "P6"
+   ],
+   "art": "Bewertung"
+  }
+ ],
+ "extra": {
+  "rates": {
+   "triage": 0.6722,
+   "rueckfrage": 0.0961,
+   "duplikat": 0.0392
+  },
+  "volume": 1105.9167,
+  "assumptions": {
+   "min_triage": {
+    "label": "Minuten je manuellem Triage-Eingriff",
+    "unit": "min",
+    "value": 6,
+    "low": 3,
+    "high": 15
+   },
+   "min_rueckfrage": {
+    "label": "Minuten je Rückfrage-Zyklus",
+    "unit": "min",
+    "value": 15,
+    "low": 5,
+    "high": 30
+   },
+   "min_duplikat": {
+    "label": "Minuten je Duplikat (prüfen, verlinken, schließen)",
+    "unit": "min",
+    "value": 10,
+    "low": 5,
+    "high": 20
+   },
+   "stundensatz": {
+    "label": "Stundensatz Support/Triage",
+    "unit": "€/h",
+    "value": 65,
+    "low": 45,
+    "high": 90
+   },
+   "auto_triage": {
+    "label": "Automatisierbarer Anteil Triage",
+    "unit": "%",
+    "value": 60,
+    "low": 30,
+    "high": 80
+   },
+   "auto_rueckfrage": {
+    "label": "Vermeidbare Rückfragen",
+    "unit": "%",
+    "value": 30,
+    "low": 10,
+    "high": 50
+   },
+   "auto_duplikat": {
+    "label": "Beim Eingang erkannte Duplikate",
+    "unit": "%",
+    "value": 50,
+    "low": 20,
+    "high": 70
+   },
+   "kosten_fix": {
+    "label": "Laufende KI-Kosten (Betrieb, Monitoring, Nachtraining)",
+    "unit": "€/Monat",
+    "value": 1500,
+    "low": 800,
+    "high": 3000
+   },
+   "kosten_var": {
+    "label": "Variable Kosten je Ticket (Inferenz, LLM-API)",
+    "unit": "€/Ticket",
+    "value": 0.02,
+    "low": 0.005,
+    "high": 0.08
+   },
+   "kosten_einmal": {
+    "label": "Einmalige Entwicklung und Einführung",
+    "unit": "€",
+    "value": 30000,
+    "low": 15000,
+    "high": 60000
+   },
+   "laufzeit": {
+    "label": "Abschreibung der Einmalkosten über",
+    "unit": "Monate",
+    "value": 36,
+    "low": 24,
+    "high": 48
+   }
+  },
+  "delay": [
+   {
+    "gruppe": "in 7 Tagen Komponente ergänzt",
+    "bugs": 340,
+    "gelöst_%": 41.8,
+    "median_tage": 111.4,
+    "p75_tage": 376.5
+   },
+   {
+    "gruppe": "in 7 Tagen korrigiert/verschoben",
+    "bugs": 1937,
+    "gelöst_%": 50.6,
+    "median_tage": 139.5,
+    "p75_tage": 408.4
+   },
+   {
+    "gruppe": "ohne frühe Umsortierung",
+    "bugs": 14385,
+    "gelöst_%": 47.2,
+    "median_tage": 143.9,
+    "p75_tage": 366.0
+   }
+  ]
+ }
+}

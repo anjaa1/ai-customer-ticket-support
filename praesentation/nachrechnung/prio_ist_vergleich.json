@@ -1,0 +1,433 @@
+{
+ "definition": "Priorität (D1): Modell Text + Kontext gegen den Ticketstand zum selben Zeitpunkt t nach dem Anlegen.\n\nFrage: Vergleichen wir das Modell mit dem Richtigen? Bisher stand das Modell gegen „immer Low“. Hier zusätzlich:\n(a) Ticketstand: Priorität, die zum Zeitpunkt Anlegen + t im Ticket steht. Rekonstruiert aus\n    changelog_items (field = 'priority') wie signale._as_of mit skipna=False: letzter to_string mit created ≤ t\n    (Sortierung created, item_no), sonst from_string der ersten Änderung, sonst Endwert (Label y).\n    Altes Schema → neues wie spike/DATEN.md Schritt 2 (Blocker → Highest, Critical → High, Major → Medium,\n    Minor/Trivial → Low). Leerer Wert (NaN) = Standardwert Low (Anzahl wird ausgewiesen).\n(b) Modell Text + Kontext(t): gleicher Code wie vertiefung/prioritaet_fix/04_robustheit.py (K1_FIX=1, korrigiert),\n    Kosten je Ticket nach Temperature Scaling, kostenoptimale Entscheidung.\n(c) Regel nur aus der Zahl verknüpfter Support-Fälle zum Zeitpunkt t (signale.Signale.merkmale(t)[:, 0], roh):\n    Anzahl ≥ s_Highest → Highest, sonst ≥ s_High → High, sonst ≥ s_Medium → Medium, sonst Low\n    (s_Highest ≥ s_High ≥ s_Medium; „nie“ erlaubt). Schwellen kostenminimal auf Training 2015–2019\n    bzw. auf Kalibrierung 2020 gewählt, ausgewertet auf Test 2021. Keine Schwellenwahl auf dem Test.\n(d) Kombination: Ticketstand, wo er zum Zeitpunkt t nicht mehr Low ist; sonst Entscheidung des Modells (b).\n\nLabel: Priorität im Endzustand (spike/work/tasks/D1.parquet · y). Kosten: spike/src/triage/tasks.py, Task D1.\nBootstrap: gepaart, 2.000 Ziehungen, Seed 42, je Zeitpunkt dieselben Indizes für alle Differenzen.\n\nStart vom Repo-Ordner:  K1_FIX=1 spike/.venv/Scripts/python.exe praesentation/nachrechnung/prio_ist_vergleich.py\n(das Skript setzt K1_FIX=1 selbst).",
+ "quellen": {
+  "label": "spike/work/tasks/D1.parquet · y (Priorität im Endzustand), split test = 2021",
+  "historie": "analysis/data/parquet/changelog_items.parquet · field = 'priority'",
+  "schema_alt_neu": "spike/DATEN.md Schritt 2",
+  "modell_und_kontext": "vertiefung/prioritaet_fix/signale.py, 04_robustheit.py (K1_FIX=1)",
+  "kosten": "spike/src/triage/tasks.py · TASKS['D1'].kosten",
+  "soll_werte": "praesentation/nachrechnung/prio_04_robustheit_korrigiert.json, prio_02_fruehsignale_48h_korrigiert.json"
+ },
+ "kostenmatrix": {
+  "zeilen_wahr_spalten_entscheidung": [
+   "High",
+   "Highest",
+   "Low",
+   "Medium"
+  ],
+  "C": [
+   [
+    0.0,
+    0.5,
+    6.0,
+    3.0
+   ],
+   [
+    5.0,
+    0.0,
+    15.0,
+    10.0
+   ],
+   [
+    1.0,
+    1.5,
+    0.0,
+    0.5
+   ],
+   [
+    0.5,
+    1.0,
+    1.0,
+    0.0
+   ]
+  ]
+ },
+ "kontrolle": {
+  "ist": {
+   "immer_low_je_100": 50.9,
+   "text_kontext_0h_je_100": 48.0,
+   "text_kontext_24h_je_100": 41.9,
+   "text_kontext_48h_je_100": 39.1,
+   "text_kontext_168h_je_100": 34.2
+  },
+  "soll": {
+   "immer_low": 50.9,
+   "text_kontext_0h": 48.0,
+   "text_kontext_24h": 41.9,
+   "text_kontext_48h": 39.1,
+   "text_kontext_168h": 34.2
+  },
+  "abweichung": {
+   "immer_low": 0.0,
+   "text_kontext_0h": 0.0,
+   "text_kontext_24h": 0.0,
+   "text_kontext_48h": 0.0,
+   "text_kontext_168h": 0.0
+  },
+  "ok_toleranz_0_2": true
+ },
+ "historie_test": {
+  "n_test": 5103,
+  "tickets_mit_prioritaetsaenderung": 666,
+  "aenderungen": 962,
+  "endwert_rekonstruktion_gleich_label_%": 100.0,
+  "anlagewert_low_%": 99.5,
+  "anlagewert_leer_als_low": 1,
+  "kreuztabelle_anlagewert_x_label": {
+   "High": {
+    "High": 5,
+    "Highest": 0,
+    "Low": 231,
+    "Medium": 1
+   },
+   "Highest": {
+    "High": 0,
+    "Highest": 3,
+    "Low": 52,
+    "Medium": 0
+   },
+   "Low": {
+    "High": 1,
+    "Highest": 0,
+    "Low": 4460,
+    "Medium": 0
+   },
+   "Medium": {
+    "High": 3,
+    "Highest": 0,
+    "Low": 337,
+    "Medium": 10
+   }
+  },
+  "aenderungen_binnen_1_min_nach_anlegen": 50,
+  "median_stunden_bis_aenderung": 116.9
+ },
+ "zeitpunkte": {
+  "0h": {
+   "n": 5103,
+   "anteil_prioritaet_abweichend_vom_anlagewert_%": 0.0,
+   "anteil_ticketstand_nicht_low_%": 0.5,
+   "anteil_ticketstand_gleich_label_%": 87.8,
+   "ticketstand_leer_als_low": 1,
+   "anteil_mit_support_fall_%": 1.4,
+   "je_100": {
+    "immer_low": 50.9,
+    "a_ticketstand": 49.2,
+    "b_modell_text_kontext": 48.0,
+    "c_regel_support_faelle_training": 50.9,
+    "c_regel_support_faelle_kalibrierung": 51.2,
+    "d_ticketstand_sonst_modell": 47.8
+   },
+   "regel": {
+    "training": {
+     "schwellen_highest_high_medium": [
+      40,
+      20,
+      4
+     ],
+     "kosten_auf_wahlmenge_je_100": 136.0,
+     "anteil_nicht_low_%": 0.5
+    },
+    "kalibrierung": {
+     "schwellen_highest_high_medium": [
+      47,
+      5,
+      1
+     ],
+     "kosten_auf_wahlmenge_je_100": 62.9,
+     "anteil_nicht_low_%": 1.4
+    }
+   },
+   "bootstrap": {
+    "b_minus_a": {
+     "differenz_je_100": -1.2,
+     "ki95": [
+      -4.9,
+      2.3
+     ]
+    },
+    "b_minus_c_training": {
+     "differenz_je_100": -2.9,
+     "ki95": [
+      -6.8,
+      0.8
+     ]
+    },
+    "b_minus_c_kalibrierung": {
+     "differenz_je_100": -3.2,
+     "ki95": [
+      -7.2,
+      0.4
+     ]
+    },
+    "d_minus_a": {
+     "differenz_je_100": -1.4,
+     "ki95": [
+      -5.1,
+      2.1
+     ]
+    },
+    "d_minus_b": {
+     "differenz_je_100": -0.2,
+     "ki95": [
+      -0.4,
+      -0.1
+     ]
+    },
+    "a_minus_immer_low": {
+     "differenz_je_100": -1.7,
+     "ki95": [
+      -2.9,
+      -0.7
+     ]
+    }
+   }
+  },
+  "24h": {
+   "n": 5103,
+   "anteil_prioritaet_abweichend_vom_anlagewert_%": 4.8,
+   "anteil_ticketstand_nicht_low_%": 5.0,
+   "anteil_ticketstand_gleich_label_%": 91.1,
+   "ticketstand_leer_als_low": 1,
+   "anteil_mit_support_fall_%": 64.1,
+   "je_100": {
+    "immer_low": 50.9,
+    "a_ticketstand": 31.6,
+    "b_modell_text_kontext": 41.9,
+    "c_regel_support_faelle_training": 39.3,
+    "c_regel_support_faelle_kalibrierung": 39.4,
+    "d_ticketstand_sonst_modell": 37.1
+   },
+   "regel": {
+    "training": {
+     "schwellen_highest_high_medium": [
+      6,
+      2,
+      2
+     ],
+     "kosten_auf_wahlmenge_je_100": 133.0,
+     "anteil_nicht_low_%": 7.2
+    },
+    "kalibrierung": {
+     "schwellen_highest_high_medium": [
+      4,
+      2,
+      2
+     ],
+     "kosten_auf_wahlmenge_je_100": 47.8,
+     "anteil_nicht_low_%": 7.2
+    }
+   },
+   "bootstrap": {
+    "b_minus_a": {
+     "differenz_je_100": 10.3,
+     "ki95": [
+      7.1,
+      13.7
+     ]
+    },
+    "b_minus_c_training": {
+     "differenz_je_100": 2.6,
+     "ki95": [
+      -0.7,
+      5.9
+     ]
+    },
+    "b_minus_c_kalibrierung": {
+     "differenz_je_100": 2.4,
+     "ki95": [
+      -0.9,
+      5.7
+     ]
+    },
+    "d_minus_a": {
+     "differenz_je_100": 5.5,
+     "ki95": [
+      2.7,
+      8.4
+     ]
+    },
+    "d_minus_b": {
+     "differenz_je_100": -4.8,
+     "ki95": [
+      -6.4,
+      -3.3
+     ]
+    },
+    "a_minus_immer_low": {
+     "differenz_je_100": -19.3,
+     "ki95": [
+      -22.7,
+      -16.2
+     ]
+    }
+   }
+  },
+  "48h": {
+   "n": 5103,
+   "anteil_prioritaet_abweichend_vom_anlagewert_%": 5.7,
+   "anteil_ticketstand_nicht_low_%": 6.0,
+   "anteil_ticketstand_gleich_label_%": 91.9,
+   "ticketstand_leer_als_low": 1,
+   "anteil_mit_support_fall_%": 69.4,
+   "je_100": {
+    "immer_low": 50.9,
+    "a_ticketstand": 27.2,
+    "b_modell_text_kontext": 39.1,
+    "c_regel_support_faelle_training": 34.9,
+    "c_regel_support_faelle_kalibrierung": 34.9,
+    "d_ticketstand_sonst_modell": 33.7
+   },
+   "regel": {
+    "training": {
+     "schwellen_highest_high_medium": [
+      4,
+      2,
+      2
+     ],
+     "kosten_auf_wahlmenge_je_100": 128.6,
+     "anteil_nicht_low_%": 9.9
+    },
+    "kalibrierung": {
+     "schwellen_highest_high_medium": [
+      4,
+      2,
+      2
+     ],
+     "kosten_auf_wahlmenge_je_100": 44.5,
+     "anteil_nicht_low_%": 9.9
+    }
+   },
+   "bootstrap": {
+    "b_minus_a": {
+     "differenz_je_100": 11.8,
+     "ki95": [
+      8.7,
+      15.0
+     ]
+    },
+    "b_minus_c_training": {
+     "differenz_je_100": 4.2,
+     "ki95": [
+      1.4,
+      6.8
+     ]
+    },
+    "b_minus_c_kalibrierung": {
+     "differenz_je_100": 4.2,
+     "ki95": [
+      1.4,
+      6.8
+     ]
+    },
+    "d_minus_a": {
+     "differenz_je_100": 6.5,
+     "ki95": [
+      3.8,
+      9.0
+     ]
+    },
+    "d_minus_b": {
+     "differenz_je_100": -5.3,
+     "ki95": [
+      -7.1,
+      -3.7
+     ]
+    },
+    "a_minus_immer_low": {
+     "differenz_je_100": -23.6,
+     "ki95": [
+      -27.3,
+      -20.1
+     ]
+    }
+   }
+  },
+  "168h": {
+   "n": 5103,
+   "anteil_prioritaet_abweichend_vom_anlagewert_%": 8.2,
+   "anteil_ticketstand_nicht_low_%": 8.5,
+   "anteil_ticketstand_gleich_label_%": 94.6,
+   "ticketstand_leer_als_low": 1,
+   "anteil_mit_support_fall_%": 71.5,
+   "je_100": {
+    "immer_low": 50.9,
+    "a_ticketstand": 16.4,
+    "b_modell_text_kontext": 34.2,
+    "c_regel_support_faelle_training": 32.6,
+    "c_regel_support_faelle_kalibrierung": 31.1,
+    "d_ticketstand_sonst_modell": 26.3
+   },
+   "regel": {
+    "training": {
+     "schwellen_highest_high_medium": [
+      7,
+      2,
+      2
+     ],
+     "kosten_auf_wahlmenge_je_100": 123.1,
+     "anteil_nicht_low_%": 13.9
+    },
+    "kalibrierung": {
+     "schwellen_highest_high_medium": [
+      8,
+      3,
+      2
+     ],
+     "kosten_auf_wahlmenge_je_100": 38.6,
+     "anteil_nicht_low_%": 13.9
+    }
+   },
+   "bootstrap": {
+    "b_minus_a": {
+     "differenz_je_100": 17.8,
+     "ki95": [
+      15.0,
+      20.8
+     ]
+    },
+    "b_minus_c_training": {
+     "differenz_je_100": 1.6,
+     "ki95": [
+      -0.9,
+      4.1
+     ]
+    },
+    "b_minus_c_kalibrierung": {
+     "differenz_je_100": 3.1,
+     "ki95": [
+      0.7,
+      5.6
+     ]
+    },
+    "d_minus_a": {
+     "differenz_je_100": 10.0,
+     "ki95": [
+      8.0,
+      11.9
+     ]
+    },
+    "d_minus_b": {
+     "differenz_je_100": -7.9,
+     "ki95": [
+      -10.1,
+      -5.9
+     ]
+    },
+    "a_minus_immer_low": {
+     "differenz_je_100": -34.5,
+     "ki95": [
+      -39.1,
+      -30.2
+     ]
+    }
+   }
+  }
+ },
+ "bootstrap": {
+  "ziehungen": 2000,
+  "seed": 42,
+  "gepaart": true,
+  "hinweis": "je Zeitpunkt dieselben Bootstrap-Indizes für alle Differenzen; negative Differenz = erstes Verfahren besser"
+ }
+}

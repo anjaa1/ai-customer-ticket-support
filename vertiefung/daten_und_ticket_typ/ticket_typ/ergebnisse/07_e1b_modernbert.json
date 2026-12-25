@@ -1,0 +1,520 @@
+{
+ "daten": "eigener Export 29.11.2026 (Standard-Import, Zeilenreihenfolge ≠ Original-Spike, Stichprobe daher anders als im Spike)",
+ "gpu": "NVIDIA GeForce RTX 4070 SUPER",
+ "modell": "answerdotai/ModernBERT-base",
+ "startwerte": [
+  42,
+  1,
+  2
+ ],
+ "train_n": {
+  "2015-2019": 20780,
+  "2015-2019 begrenzt": 20000,
+  "2018-2019": 6578
+ },
+ "laufzeit_s": {
+  "E2 Basis / 42": 264.5,
+  "E2 Basis / 1": 262.1,
+  "E2 Basis / 2": 260.0,
+  "E2 jung / 42": 85.5,
+  "E2 jung / 1": 86.9,
+  "E2 jung / 2": 93.9
+ },
+ "K1 Basis": {
+  "test": {
+   "macro_f1": 0.489,
+   "accuracy": 0.918,
+   "fehlerkosten_je_100": 8.2,
+   "ece": 0.0342,
+   "positiv": "kein Bug",
+   "auroc": 0.612,
+   "top10_praezision_%": 16.7,
+   "top10_recall_%": 20.9,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.49,
+   "accuracy": 0.916,
+   "fehlerkosten_je_100": 8.4,
+   "ece": 0.0323
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.499,
+   "accuracy": 0.884,
+   "fehlerkosten_je_100": 11.6,
+   "ece": 0.0451,
+   "positiv": "kein Bug",
+   "auroc": 0.615,
+   "top10_praezision_%": 21.4,
+   "top10_recall_%": 20.0,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.0307,
+   "positiv": "kein Bug",
+   "auroc": 0.599,
+   "top10_praezision_%": 16.1,
+   "top10_recall_%": 23.0,
+   "basisrate_%": 7.0
+  }
+ },
+ "K1 jung": {
+  "test": {
+   "macro_f1": 0.479,
+   "accuracy": 0.92,
+   "fehlerkosten_je_100": 8.0,
+   "ece": 0.0117,
+   "positiv": "kein Bug",
+   "auroc": 0.667,
+   "top10_praezision_%": 15.8,
+   "top10_recall_%": 19.8,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.479,
+   "accuracy": 0.918,
+   "fehlerkosten_je_100": 8.2,
+   "ece": 0.0147
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.471,
+   "accuracy": 0.892,
+   "fehlerkosten_je_100": 10.8,
+   "ece": 0.0355,
+   "positiv": "kein Bug",
+   "auroc": 0.745,
+   "top10_praezision_%": 35.7,
+   "top10_recall_%": 33.3,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.482,
+   "accuracy": 0.93,
+   "fehlerkosten_je_100": 7.0,
+   "ece": 0.0095,
+   "positiv": "kein Bug",
+   "auroc": 0.627,
+   "top10_praezision_%": 9.2,
+   "top10_recall_%": 13.1,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 Basis / Startwert 42": {
+  "test": {
+   "macro_f1": 0.497,
+   "accuracy": 0.913,
+   "fehlerkosten_je_100": 8.7,
+   "ece": 0.0275,
+   "positiv": "kein Bug",
+   "auroc": 0.633,
+   "top10_praezision_%": 14.0,
+   "top10_recall_%": 17.6,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.488,
+   "accuracy": 0.911,
+   "fehlerkosten_je_100": 8.9,
+   "ece": 0.0285
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.52,
+   "accuracy": 0.877,
+   "fehlerkosten_je_100": 12.3,
+   "ece": 0.0573,
+   "positiv": "kein Bug",
+   "auroc": 0.683,
+   "top10_praezision_%": 17.9,
+   "top10_recall_%": 16.7,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.925,
+   "fehlerkosten_je_100": 7.5,
+   "ece": 0.0213,
+   "positiv": "kein Bug",
+   "auroc": 0.603,
+   "top10_praezision_%": 11.5,
+   "top10_recall_%": 16.4,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 Basis / Startwert 1": {
+  "test": {
+   "macro_f1": 0.497,
+   "accuracy": 0.914,
+   "fehlerkosten_je_100": 8.6,
+   "ece": 0.0219,
+   "positiv": "kein Bug",
+   "auroc": 0.645,
+   "top10_praezision_%": 17.5,
+   "top10_recall_%": 22.0,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.487,
+   "accuracy": 0.91,
+   "fehlerkosten_je_100": 9.0,
+   "ece": 0.0212
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.522,
+   "accuracy": 0.881,
+   "fehlerkosten_je_100": 11.9,
+   "ece": 0.0318,
+   "positiv": "kein Bug",
+   "auroc": 0.694,
+   "top10_praezision_%": 21.4,
+   "top10_recall_%": 20.0,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.925,
+   "fehlerkosten_je_100": 7.5,
+   "ece": 0.0237,
+   "positiv": "kein Bug",
+   "auroc": 0.615,
+   "top10_praezision_%": 14.9,
+   "top10_recall_%": 21.3,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 Basis / Startwert 2": {
+  "test": {
+   "macro_f1": 0.499,
+   "accuracy": 0.918,
+   "fehlerkosten_je_100": 8.2,
+   "ece": 0.027,
+   "positiv": "kein Bug",
+   "auroc": 0.623,
+   "top10_praezision_%": 13.2,
+   "top10_recall_%": 16.5,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.489,
+   "accuracy": 0.914,
+   "fehlerkosten_je_100": 8.6,
+   "ece": 0.0264
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.525,
+   "accuracy": 0.884,
+   "fehlerkosten_je_100": 11.6,
+   "ece": 0.0396,
+   "positiv": "kein Bug",
+   "auroc": 0.691,
+   "top10_praezision_%": 25.0,
+   "top10_recall_%": 23.3,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.0287,
+   "positiv": "kein Bug",
+   "auroc": 0.582,
+   "top10_praezision_%": 4.6,
+   "top10_recall_%": 6.6,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 Basis / Mittel": {
+  "test": {
+   "macro_f1": 0.499,
+   "accuracy": 0.918,
+   "fehlerkosten_je_100": 8.2,
+   "ece": 0.023,
+   "positiv": "kein Bug",
+   "auroc": 0.64,
+   "top10_praezision_%": 14.9,
+   "top10_recall_%": 18.7,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.489,
+   "accuracy": 0.914,
+   "fehlerkosten_je_100": 8.6,
+   "ece": 0.0234
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.525,
+   "accuracy": 0.884,
+   "fehlerkosten_je_100": 11.6,
+   "ece": 0.0457,
+   "positiv": "kein Bug",
+   "auroc": 0.693,
+   "top10_praezision_%": 21.4,
+   "top10_recall_%": 20.0,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.0185,
+   "positiv": "kein Bug",
+   "auroc": 0.607,
+   "top10_praezision_%": 12.6,
+   "top10_recall_%": 18.0,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 Basis / Streuung AUROC": {
+  "min": 0.623,
+  "max": 0.645
+ },
+ "E2 jung / Startwert 42": {
+  "test": {
+   "macro_f1": 0.479,
+   "accuracy": 0.92,
+   "fehlerkosten_je_100": 8.0,
+   "ece": 0.0146,
+   "positiv": "kein Bug",
+   "auroc": 0.611,
+   "top10_praezision_%": 18.4,
+   "top10_recall_%": 23.1,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.478,
+   "accuracy": 0.917,
+   "fehlerkosten_je_100": 8.3,
+   "ece": 0.0186
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.47,
+   "accuracy": 0.888,
+   "fehlerkosten_je_100": 11.2,
+   "ece": 0.0439,
+   "positiv": "kein Bug",
+   "auroc": 0.734,
+   "top10_praezision_%": 32.1,
+   "top10_recall_%": 30.0,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.482,
+   "accuracy": 0.93,
+   "fehlerkosten_je_100": 7.0,
+   "ece": 0.0147,
+   "positiv": "kein Bug",
+   "auroc": 0.548,
+   "top10_praezision_%": 11.5,
+   "top10_recall_%": 16.4,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 jung / Startwert 1": {
+  "test": {
+   "macro_f1": 0.479,
+   "accuracy": 0.92,
+   "fehlerkosten_je_100": 8.0,
+   "ece": 0.0113,
+   "positiv": "kein Bug",
+   "auroc": 0.633,
+   "top10_praezision_%": 21.9,
+   "top10_recall_%": 27.5,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.478,
+   "accuracy": 0.917,
+   "fehlerkosten_je_100": 8.3,
+   "ece": 0.0096
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.471,
+   "accuracy": 0.892,
+   "fehlerkosten_je_100": 10.8,
+   "ece": 0.0317,
+   "positiv": "kein Bug",
+   "auroc": 0.764,
+   "top10_praezision_%": 32.1,
+   "top10_recall_%": 30.0,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.0224,
+   "positiv": "kein Bug",
+   "auroc": 0.567,
+   "top10_praezision_%": 14.9,
+   "top10_recall_%": 21.3,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 jung / Startwert 2": {
+  "test": {
+   "macro_f1": 0.479,
+   "accuracy": 0.92,
+   "fehlerkosten_je_100": 8.0,
+   "ece": 0.0115,
+   "positiv": "kein Bug",
+   "auroc": 0.637,
+   "top10_praezision_%": 19.3,
+   "top10_recall_%": 24.2,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.478,
+   "accuracy": 0.917,
+   "fehlerkosten_je_100": 8.3,
+   "ece": 0.015
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.471,
+   "accuracy": 0.892,
+   "fehlerkosten_je_100": 10.8,
+   "ece": 0.0383,
+   "positiv": "kein Bug",
+   "auroc": 0.725,
+   "top10_praezision_%": 32.1,
+   "top10_recall_%": 30.0,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.0123,
+   "positiv": "kein Bug",
+   "auroc": 0.594,
+   "top10_praezision_%": 13.8,
+   "top10_recall_%": 19.7,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 jung / Mittel": {
+  "test": {
+   "macro_f1": 0.479,
+   "accuracy": 0.919,
+   "fehlerkosten_je_100": 8.1,
+   "ece": 0.014,
+   "positiv": "kein Bug",
+   "auroc": 0.637,
+   "top10_praezision_%": 20.2,
+   "top10_recall_%": 25.3,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.478,
+   "accuracy": 0.916,
+   "fehlerkosten_je_100": 8.4,
+   "ece": 0.0143
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.47,
+   "accuracy": 0.888,
+   "fehlerkosten_je_100": 11.2,
+   "ece": 0.0343,
+   "positiv": "kein Bug",
+   "auroc": 0.754,
+   "top10_praezision_%": 39.3,
+   "top10_recall_%": 36.7,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.0162,
+   "positiv": "kein Bug",
+   "auroc": 0.577,
+   "top10_praezision_%": 13.8,
+   "top10_recall_%": 19.7,
+   "basisrate_%": 7.0
+  }
+ },
+ "E2 jung / Streuung AUROC": {
+  "min": 0.611,
+  "max": 0.637
+ },
+ "bootstrap": {
+  "ziehungen": 2000,
+  "auroc": {
+   "K1 Basis": {
+    "punkt": 0.612,
+    "ci95": [
+     0.551,
+     0.672
+    ]
+   },
+   "K1 jung": {
+    "punkt": 0.667,
+    "ci95": [
+     0.608,
+     0.73
+    ]
+   },
+   "E2 Basis": {
+    "punkt": 0.64,
+    "ci95": [
+     0.579,
+     0.701
+    ]
+   },
+   "E2 jung": {
+    "punkt": 0.637,
+    "ci95": [
+     0.576,
+     0.7
+    ]
+   }
+  },
+  "differenzen": {
+   "E2 jung − E2 Basis": {
+    "punkt": -0.002,
+    "ci95": [
+     -0.047,
+     0.043
+    ],
+    "anteil_ziehungen_mit_gewinn_%": 45.5
+   },
+   "E2 Basis − K1 Basis": {
+    "punkt": 0.027,
+    "ci95": [
+     -0.03,
+     0.086
+    ],
+    "anteil_ziehungen_mit_gewinn_%": 82.5
+   },
+   "E2 jung − K1 jung": {
+    "punkt": -0.031,
+    "ci95": [
+     -0.089,
+     0.024
+    ],
+    "anteil_ziehungen_mit_gewinn_%": 13.5
+   }
+  }
+ }
+}

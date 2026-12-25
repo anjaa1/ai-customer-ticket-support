@@ -1,0 +1,48 @@
+{
+  "n_issues_in_corpus": 274535,
+  "n_duplicate_pairs": 22609,
+  "note": "Corpus size strongly affects these numbers; a 30k sample has ~9x fewer distractors than the full 274k.",
+  "tfidf_all_projects": {
+    "recall@1": 0.155,
+    "recall@5": 0.279,
+    "recall@10": 0.347,
+    "recall@20": 0.423,
+    "mrr": 0.219,
+    "median_rank": 39.0
+  },
+  "tfidf_same_project": {
+    "recall@1": 0.188,
+    "recall@5": 0.354,
+    "recall@10": 0.434,
+    "recall@20": 0.518,
+    "mrr": 0.271,
+    "median_rank": 18.0
+  },
+  "cosine_similarity_by_link_type": {
+    "Duplicate": {
+      "n": 2000,
+      "median": 0.091,
+      "p25": 0.045,
+      "p75": 0.178
+    },
+    "Reference": {
+      "n": 2000,
+      "median": 0.954,
+      "p25": 0.094,
+      "p75": 1.0
+    },
+    "Cloners": {
+      "n": 2000,
+      "median": 0.867,
+      "p25": 0.553,
+      "p75": 0.993
+    },
+    "random pairs": {
+      "n": 2000,
+      "median": 0.001,
+      "p25": 0.0,
+      "p75": 0.006
+    }
+  },
+  "n_issues_with_twins": 72065
+}

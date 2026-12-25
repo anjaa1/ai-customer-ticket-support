@@ -1,0 +1,130 @@
+{
+ "definition": "Rolle „Bearbeiter-Konto“ = das Melderkonto (issues_core.reporter) hatte VOR dem Anlegen des Tickets an einem fremden Ticket Status, Lösung, Komponente, Priorität, Bearbeiter oder Typ geändert (kein Zukunftswissen). Definition 1:1 aus Rolle B, Branch origin/vertiefung/daten_und_ticket_typ, ticket_typ/hilfen.py · bearbeiter_flags (verwendet von ticket_typ/02_herkunft.py → ergebnisse/02_herkunft.json · E1.test.bearbeiter_beim_anlegen_%). Kontrolle: E1-Test 2021 muss 60,0 % ergeben (n = 10.971).",
+ "methode": "Einstufung beim Anlegen, Kosten, K4 und Bootstrap wie in sev_ist_einstufung.py (Variante a: leer beim Anlegen zählt als Minor). Kein Modelllauf: K4-Wahrscheinlichkeiten aus spike/work/results/D2/K4.npz; Temperature Scaling auf der jeweils ganzen Kalibrierung (voll bzw. S1000), wie im Grundskript.",
+ "kontrolle_e1": {
+  "E1_test_n": 10971,
+  "E1_test_bearbeiter_beim_anlegen_%": 60.0,
+  "soll": {
+   "n": 10971,
+   "%": 60.0
+  },
+  "ok": true
+ },
+ "quellen": {
+  "rolle": "origin/vertiefung/daten_und_ticket_typ:ticket_typ/hilfen.py · bearbeiter_flags; Daten: analysis/data/parquet/issues_core.parquet (reporter), changelog_items.parquet",
+  "label": "spike/work/tasks/D2.parquet · y",
+  "historie": "analysis/data/parquet/changelog_items.parquet · field = 'Symptom Severity'",
+  "k4": "spike/work/results/D2/K4.npz"
+ },
+ "voll": {
+  "gesamt_kontrolle": {
+   "n": 4020,
+   "heute_je_100": 4.3,
+   "k4_je_100": 33.1,
+   "immer_minor_je_100": 62.6,
+   "temperatur": 1.008
+  },
+  "bearbeiter_konto": {
+   "n": 2760,
+   "anteil_an_gesamt_%": 68.7,
+   "critical_endwert": 37,
+   "heute_einstufung_beim_anlegen_je_100": 5.4,
+   "k4_kostenoptimal_je_100": 31.6,
+   "immer_minor_je_100": 46.0,
+   "severity_geaendert": {
+    "n": 78,
+    "anteil_%": 2.8
+   },
+   "leer_beim_anlegen": 11,
+   "spaeter_auf_critical_hochgestuft": 9,
+   "bootstrap_k4_minus_heute": {
+    "differenz_je_100": 26.1,
+    "ki95": [
+     23.5,
+     28.9
+    ],
+    "ziehungen": 2000,
+    "seed": 42
+   }
+  },
+  "anderes_konto": {
+   "n": 1260,
+   "anteil_an_gesamt_%": 31.3,
+   "critical_endwert": 82,
+   "heute_einstufung_beim_anlegen_je_100": 1.9,
+   "k4_kostenoptimal_je_100": 36.5,
+   "immer_minor_je_100": 98.9,
+   "severity_geaendert": {
+    "n": 17,
+    "anteil_%": 1.3
+   },
+   "leer_beim_anlegen": 0,
+   "spaeter_auf_critical_hochgestuft": 0,
+   "bootstrap_k4_minus_heute": {
+    "differenz_je_100": 34.6,
+    "ki95": [
+     29.6,
+     40.1
+    ],
+    "ziehungen": 2000,
+    "seed": 42
+   }
+  }
+ },
+ "S1000": {
+  "gesamt_kontrolle": {
+   "n": 1000,
+   "heute_je_100": 4.7,
+   "k4_je_100": 31.6,
+   "immer_minor_je_100": 63.2,
+   "temperatur": 1.033
+  },
+  "bearbeiter_konto": {
+   "n": 691,
+   "anteil_an_gesamt_%": 69.1,
+   "critical_endwert": 9,
+   "heute_einstufung_beim_anlegen_je_100": 5.8,
+   "k4_kostenoptimal_je_100": 29.4,
+   "immer_minor_je_100": 45.2,
+   "severity_geaendert": {
+    "n": 19,
+    "anteil_%": 2.7
+   },
+   "leer_beim_anlegen": 4,
+   "spaeter_auf_critical_hochgestuft": 2,
+   "bootstrap_k4_minus_heute": {
+    "differenz_je_100": 23.6,
+    "ki95": [
+     19.5,
+     27.9
+    ],
+    "ziehungen": 2000,
+    "seed": 42
+   }
+  },
+  "anderes_konto": {
+   "n": 309,
+   "anteil_an_gesamt_%": 30.9,
+   "critical_endwert": 21,
+   "heute_einstufung_beim_anlegen_je_100": 2.1,
+   "k4_kostenoptimal_je_100": 36.6,
+   "immer_minor_je_100": 103.6,
+   "severity_geaendert": {
+    "n": 4,
+    "anteil_%": 1.3
+   },
+   "leer_beim_anlegen": 0,
+   "spaeter_auf_critical_hochgestuft": 0,
+   "bootstrap_k4_minus_heute": {
+    "differenz_je_100": 34.5,
+    "ki95": [
+     25.1,
+     45.3
+    ],
+    "ziehungen": 2000,
+    "seed": 42
+   }
+  }
+ },
+ "kontrolle_gesamt_wie_sev_ist_einstufung": true
+}

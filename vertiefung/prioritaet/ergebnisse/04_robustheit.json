@@ -1,0 +1,161 @@
+{
+ "hinweis": "Kosten je 100 Bugs, kostenoptimal nach Temperature Scaling; KI95 aus 2000 Bootstrap-Stichproben",
+ "test_2021": {
+  "immer_low": {
+   "kosten_je_100": 50.9,
+   "ki95": [
+    45.8,
+    56.3
+   ]
+  },
+  "nur_text": {
+   "kosten_je_100": 52.5,
+   "ki95": [
+    48.4,
+    56.7
+   ]
+  },
+  "text_support_refs_48h": {
+   "kosten_je_100": 40.1,
+   "ki95": [
+    36.7,
+    43.7
+   ]
+  },
+  "text_kontext_0h": {
+   "kosten_je_100": 42.3,
+   "ki95": [
+    39.0,
+    45.7
+   ]
+  },
+  "text_kontext_48h": {
+   "kosten_je_100": 38.5,
+   "ki95": [
+    35.6,
+    41.7
+   ]
+  },
+  "text_kontext_168h": {
+   "kosten_je_100": 33.0,
+   "ki95": [
+    30.5,
+    35.7
+   ]
+  }
+ },
+ "differenzen_2021": {
+  "text_kontext_48h minus nur_text": {
+   "kosten_je_100": -14.0,
+   "ki95": [
+    -16.9,
+    -11.3
+   ]
+  },
+  "text_kontext_48h minus immer_low": {
+   "kosten_je_100": -12.4,
+   "ki95": [
+    -16.3,
+    -8.3
+   ]
+  },
+  "text_kontext_48h minus text_kontext_0h": {
+   "kosten_je_100": -3.7,
+   "ki95": [
+    -5.5,
+    -2.0
+   ]
+  },
+  "text_support_refs_48h minus text_kontext_48h": {
+   "kosten_je_100": 1.6,
+   "ki95": [
+    -0.3,
+    3.5
+   ]
+  },
+  "text_kontext_168h minus text_kontext_48h": {
+   "kosten_je_100": -5.6,
+   "ki95": [
+    -7.3,
+    -3.9
+   ]
+  }
+ },
+ "seeds": {
+  "text_support_refs_48h": {
+   "werte": [
+    40.1,
+    40.1,
+    40.1,
+    40.1,
+    40.1
+   ],
+   "mittel": 40.1,
+   "min": 40.1,
+   "max": 40.1
+  },
+  "text_kontext_48h": {
+   "werte": [
+    38.5,
+    38.5,
+    38.5,
+    38.5,
+    38.5
+   ],
+   "mittel": 38.5,
+   "min": 38.5,
+   "max": 38.5
+  }
+ },
+ "test_2020": {
+  "n": {
+   "train": 38088,
+   "cal": 7273,
+   "test": 5178
+  },
+  "immer_low": {
+   "kosten_je_100": 63.5,
+   "ki95": [
+    57.5,
+    69.4
+   ]
+  },
+  "nur_text": {
+   "kosten_je_100": 67.7,
+   "ki95": [
+    63.8,
+    71.8
+   ]
+  },
+  "text_support_refs_48h": {
+   "kosten_je_100": 57.7,
+   "ki95": [
+    54.1,
+    61.3
+   ]
+  },
+  "text_kontext_48h": {
+   "kosten_je_100": 50.1,
+   "ki95": [
+    46.8,
+    53.4
+   ]
+  },
+  "text_kontext_48h minus nur_text": {
+   "kosten_je_100": -17.6,
+   "ki95": [
+    -20.6,
+    -14.7
+   ]
+  }
+ },
+ "anteil_low_je_jahr_%": {
+  "2015": 67.3,
+  "2016": 61.1,
+  "2017": 62.5,
+  "2018": 60.5,
+  "2019": 70.0,
+  "2020": 85.7,
+  "2021": 87.4
+ }
+}

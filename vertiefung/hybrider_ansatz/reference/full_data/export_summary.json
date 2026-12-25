@@ -1,0 +1,59 @@
+{
+  "rows": {
+    "issues": 274545,
+    "comments": 779104,
+    "links": 202381,
+    "changelog": 2506663
+  },
+  "issuetype": {
+    "Suggestion": 138378,
+    "Bug": 131040,
+    "Sub-task": 2501,
+    "Support Request": 2438,
+    "Public Security Vulnerability": 98,
+    "Improvement": 52,
+    "New Feature": 23,
+    "Task": 12,
+    "Fug": 2,
+    "Feedback": 1
+  },
+  "resolution_top15": {
+    "Fixed": 76256,
+    "(unresolved)": 57817,
+    "Won't Fix": 38318,
+    "Duplicate": 24715,
+    "Timed out": 15400,
+    "Won't Do": 12612,
+    "Answered": 11244,
+    "Obsolete": 10561,
+    "Invalid": 5293,
+    "Support Request": 4553,
+    "Cannot Reproduce": 3641,
+    "Not a bug": 3439,
+    "Tracked Elsewhere": 2795,
+    "Handled by Support": 2453,
+    "Low Engagement": 1733
+  },
+  "issues_with_comments_pct": 75.4,
+  "attachment_field_present_pct": 0.0,
+  "link_types": {
+    "Reference": 129156,
+    "Duplicate": 45592,
+    "Cloners": 6134,
+    "Detail": 5460,
+    "Part": 5132,
+    "Cause": 3739,
+    "Blocker": 2157,
+    "Derived": 1114,
+    "Supersession": 1023,
+    "Regression": 798,
+    "Relate": 546,
+    "Bonfire Testing": 476,
+    "Split": 365,
+    "Depends": 335,
+    "Resolve": 156,
+    "Follows": 100,
+    "Related": 78,
+    "Issue split": 20
+  }
+}

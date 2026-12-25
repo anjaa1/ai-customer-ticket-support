@@ -1,0 +1,39 @@
+{
+ "tickets": 121102,
+ "historie_unvollstaendig": 0,
+ "summary": {
+  "geaendert": 14422,
+  "anfang_gleich_%": 100.0,
+  "abweichend": 0,
+  "konsistent_letzte_aenderung_=_endwert_%": 99.99,
+  "inkonsistent": 1
+ },
+ "description": {
+  "geaendert": 59918,
+  "anfang_gleich_%": 92.442,
+  "abweichend": 9153,
+  "konsistent_letzte_aenderung_=_endwert_%": 99.94,
+  "inkonsistent": 35
+ },
+ "environment": {
+  "geaendert": 799,
+  "anfang_gleich_%": 99.973,
+  "abweichend": 33,
+  "konsistent_letzte_aenderung_=_endwert_%": 99.75,
+  "inkonsistent": 2
+ },
+ "issuetype": {
+  "geaendert": 11984,
+  "anfang_gleich_%": 100.0,
+  "abweichend": 0,
+  "konsistent_letzte_aenderung_=_endwert_%": 99.97,
+  "inkonsistent": 3
+ },
+ "priority": {
+  "geaendert": 13770,
+  "anfang_gleich_%": 99.81,
+  "abweichend": 230,
+  "konsistent_letzte_aenderung_=_endwert_%": 75.68,
+  "inkonsistent": 3349
+ }
+}

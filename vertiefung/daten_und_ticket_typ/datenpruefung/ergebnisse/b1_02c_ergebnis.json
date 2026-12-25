@@ -1,0 +1,204 @@
+{
+ "description": {
+  "betroffen_ab_2015": 9160,
+  "erster_eintrag_durch_melder_%": 97.3,
+  "minuten_bis_erster_eintrag_median": 3.4,
+  "innerhalb_10_min_%": 80.6,
+  "nach_mehr_als_1_tag_%": 1.5
+ },
+ "summary": {
+  "betroffen_ab_2015": 0,
+  "erster_eintrag_durch_melder_%": null,
+  "minuten_bis_erster_eintrag_median": null,
+  "innerhalb_10_min_%": null,
+  "nach_mehr_als_1_tag_%": null
+ },
+ "environment": {
+  "betroffen_ab_2015": 34,
+  "erster_eintrag_durch_melder_%": 97.1,
+  "minuten_bis_erster_eintrag_median": 6.8,
+  "innerhalb_10_min_%": 61.8,
+  "nach_mehr_als_1_tag_%": 8.8
+ },
+ "priority": {
+  "betroffen_ab_2015": 230,
+  "erster_eintrag_durch_melder_%": 23.0,
+  "minuten_bis_erster_eintrag_median": 13892.2,
+  "innerhalb_10_min_%": 7.8,
+  "nach_mehr_als_1_tag_%": 74.3
+ },
+ "issuetype": {
+  "betroffen_ab_2015": 0,
+  "erster_eintrag_durch_melder_%": null,
+  "minuten_bis_erster_eintrag_median": null,
+  "innerhalb_10_min_%": null,
+  "nach_mehr_als_1_tag_%": null
+ },
+ "je_aufgabe": {
+  "D1": {
+   "train": {
+    "n": 45364,
+    "betroffen_%": 18.39,
+    "davon_nicht_melder_sofort_%": 3.78
+   },
+   "cal": {
+    "n": 5178,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   },
+   "test": {
+    "n": 5103,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   }
+  },
+  "D2": {
+   "train": {
+    "n": 30633,
+    "betroffen_%": 27.08,
+    "davon_nicht_melder_sofort_%": 5.48
+   },
+   "cal": {
+    "n": 3900,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   },
+   "test": {
+    "n": 4020,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   }
+  },
+  "D3": {
+   "train": {
+    "n": 26502,
+    "betroffen_%": 0.58,
+    "davon_nicht_melder_sofort_%": 0.16
+   },
+   "cal": {
+    "n": 6035,
+    "betroffen_%": 1.47,
+    "davon_nicht_melder_sofort_%": 0.27
+   },
+   "test": {
+    "n": 5959,
+    "betroffen_%": 0.59,
+    "davon_nicht_melder_sofort_%": 0.18
+   }
+  },
+  "E1": {
+   "train": {
+    "n": 94161,
+    "betroffen_%": 9.63,
+    "davon_nicht_melder_sofort_%": 1.98
+   },
+   "cal": {
+    "n": 10286,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   },
+   "test": {
+    "n": 10971,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   }
+  },
+  "E1b": {
+   "train": {
+    "n": 20780,
+    "betroffen_%": 19.29,
+    "davon_nicht_melder_sofort_%": 3.86
+   },
+   "cal": {
+    "n": 1846,
+    "betroffen_%": 0.05,
+    "davon_nicht_melder_sofort_%": 0.0
+   },
+   "test": {
+    "n": 1143,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   }
+  },
+  "E2": {
+   "train": {
+    "n": 86781,
+    "betroffen_%": 10.2,
+    "davon_nicht_melder_sofort_%": 2.1
+   },
+   "cal": {
+    "n": 10316,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   },
+   "test": {
+    "n": 8437,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   }
+  },
+  "E3": {
+   "cal": {
+    "n": 286,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   },
+   "test": {
+    "n": 140,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   }
+  },
+  "R1": {
+   "train": {
+    "n": 95854,
+    "betroffen_%": 9.55,
+    "davon_nicht_melder_sofort_%": 1.97
+   },
+   "cal": {
+    "n": 10327,
+    "betroffen_%": 0.01,
+    "davon_nicht_melder_sofort_%": 0.01
+   },
+   "test": {
+    "n": 10989,
+    "betroffen_%": 0.02,
+    "davon_nicht_melder_sofort_%": 0.01
+   }
+  },
+  "R2": {
+   "train": {
+    "n": 11177,
+    "betroffen_%": 17.4,
+    "davon_nicht_melder_sofort_%": 3.63
+   },
+   "cal": {
+    "n": 1287,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   },
+   "test": {
+    "n": 1274,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   }
+  },
+  "R3": {
+   "train": {
+    "n": 7294,
+    "betroffen_%": 14.37,
+    "davon_nicht_melder_sofort_%": 3.15
+   },
+   "cal": {
+    "n": 652,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   },
+   "test": {
+    "n": 258,
+    "betroffen_%": 0.0,
+    "davon_nicht_melder_sofort_%": 0.0
+   }
+  }
+ }
+}

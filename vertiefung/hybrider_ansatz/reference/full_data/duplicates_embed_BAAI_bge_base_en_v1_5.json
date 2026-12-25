@@ -1,0 +1,66 @@
+{
+  "model": "BAAI/bge-base-en-v1.5",
+  "max_len": 256,
+  "n_issues": 274535,
+  "n_duplicate_pairs": 22609,
+  "n_pairs_evaluated": 3000,
+  "hybrid_weight_grid_mrr_tune_half": {
+    "0.05": 0.387,
+    "0.1": 0.391,
+    "0.2": 0.396,
+    "0.3": 0.396,
+    "0.5": 0.398,
+    "0.8": 0.394,
+    "1.2": 0.379
+  },
+  "hybrid_best_weight": 0.5,
+  "n_pairs_test_half": 1486,
+  "embedding_all_projects": {
+    "recall@1": 0.256,
+    "recall@5": 0.444,
+    "recall@10": 0.52,
+    "recall@20": 0.607,
+    "mrr": 0.345,
+    "median_rank": 9.0
+  },
+  "embedding_same_project": {
+    "recall@1": 0.287,
+    "recall@5": 0.488,
+    "recall@10": 0.577,
+    "recall@20": 0.655,
+    "mrr": 0.384,
+    "median_rank": 6.0
+  },
+  "tfidf_all_projects": {
+    "recall@1": 0.153,
+    "recall@5": 0.293,
+    "recall@10": 0.354,
+    "recall@20": 0.428,
+    "mrr": 0.221,
+    "median_rank": 35.0
+  },
+  "tfidf_same_project": {
+    "recall@1": 0.18,
+    "recall@5": 0.357,
+    "recall@10": 0.423,
+    "recall@20": 0.517,
+    "mrr": 0.266,
+    "median_rank": 18.0
+  },
+  "hybrid_all_projects": {
+    "recall@1": 0.253,
+    "recall@5": 0.457,
+    "recall@10": 0.565,
+    "recall@20": 0.637,
+    "mrr": 0.35,
+    "median_rank": 7.0
+  },
+  "hybrid_same_project": {
+    "recall@1": 0.275,
+    "recall@5": 0.522,
+    "recall@10": 0.613,
+    "recall@20": 0.679,
+    "mrr": 0.387,
+    "median_rank": 5.0
+  }
+}

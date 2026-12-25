@@ -1,0 +1,13 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Daten (zu groß für Git, Lizenz CC BY 4.0 – Bezug über Zenodo 15719919)
+data/
+*.archive
+*.parquet
+
+# Zwischenstände der EDA (werden aus data/ neu berechnet)
+reports/cache/

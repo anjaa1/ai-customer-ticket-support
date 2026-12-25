@@ -1,0 +1,57 @@
+{
+ "hinweis": "V11 Stufe 1, K1 (TF-IDF + logistische Regression); Kosten Fehler 1, Mensch 0,3",
+ "accuracy_%": {
+  "kal_stichprobe": 80.5,
+  "kal_voll": 82.4,
+  "test_s1000": 81.2,
+  "test_voll": 80.8
+ },
+ "schwelle_aus_kal_stichprobe": {
+  "test_s1000": {
+   "kosten_je_100": 16.3,
+   "automatisch_%": 77.7,
+   "richtig_unter_automatischen_%": 87.6,
+   "schwelle": 0.725,
+   "n": 1000
+  },
+  "test_voll": {
+   "kosten_je_100": 16.3,
+   "automatisch_%": 75.9,
+   "richtig_unter_automatischen_%": 88.0,
+   "schwelle": 0.725,
+   "n": 10989
+  }
+ },
+ "schwelle_aus_kal_voll": {
+  "test_s1000": {
+   "kosten_je_100": 16.4,
+   "automatisch_%": 81.5,
+   "richtig_unter_automatischen_%": 86.7,
+   "schwelle": 0.675,
+   "n": 1000
+  },
+  "test_voll": {
+   "kosten_je_100": 16.2,
+   "automatisch_%": 79.6,
+   "richtig_unter_automatischen_%": 87.4,
+   "schwelle": 0.675,
+   "n": 10989
+  }
+ },
+ "spike_schwelle_auf_test": {
+  "test_s1000": {
+   "kosten_je_100": 16.3,
+   "automatisch_%": 82.8,
+   "richtig_unter_automatischen_%": 86.6,
+   "schwelle": 0.65,
+   "n": 1000
+  },
+  "test_voll": {
+   "kosten_je_100": 16.2,
+   "automatisch_%": 79.6,
+   "richtig_unter_automatischen_%": 87.4,
+   "schwelle": 0.675,
+   "n": 10989
+  }
+ }
+}

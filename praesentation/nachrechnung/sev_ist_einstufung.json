@@ -1,0 +1,195 @@
+{
+ "definition": "Heutige Einstufung = Wert des Feldes „Symptom Severity“ beim Anlegen des Tickets, rekonstruiert aus der Änderungshistorie wie in spike/DATEN.md Schritt 2: alter Wert (from_string) der ersten Änderung des Feldes (früheste created, bei Gleichstand kleinste item_no); ohne Änderung gilt der Endwert (Label y). Altes Schema wird auf das neue abgebildet: Critical → Severity 1, Major → Severity 2, Minor → Severity 3.",
+ "kostenmatrix": {
+  "zeilen_wahr_spalten_vorhersage": [
+   "Severity 1 - Critical",
+   "Severity 2 - Major",
+   "Severity 3 - Minor"
+  ],
+  "C": [
+   [
+    0.0,
+    5.0,
+    10.0
+   ],
+   [
+    0.5,
+    0.0,
+    2.0
+   ],
+   [
+    1.0,
+    0.5,
+    0.0
+   ]
+  ]
+ },
+ "quellen": {
+  "label": "spike/work/tasks/D2.parquet · y (Symptom Severity im Endzustand)",
+  "historie": "analysis/data/parquet/changelog_items.parquet · field = 'Symptom Severity', from_string",
+  "k4": "spike/work/results/D2/K4.npz · P_test, P_cal (Temperature Scaling wie metriken.bewerten)"
+ },
+ "voll": {
+  "kennzahlen": {
+   "n": 4020,
+   "leer_beim_anlegen": {
+    "n": 11,
+    "anteil_%": 0.3,
+    "davon_erster_eintrag_binnen_1_min": 0,
+    "davon_erster_eintrag_binnen_1_h": 1,
+    "median_stunden_bis_erster_eintrag": 98.4
+   },
+   "wert_geaendert_klasse": {
+    "n": 95,
+    "anteil_%": 2.4,
+    "hinweis": "Anfangswert nicht leer und nach Abbildung aufs neue Schema ungleich Endwert"
+   },
+   "mit_irgendeinem_historieneintrag": {
+    "n": 146,
+    "anteil_%": 3.6
+   },
+   "nur_schema_umbenennung": 40,
+   "critical_endwert": 119,
+   "critical_hochgestuft_aus_major_oder_minor": 9,
+   "critical_anfangs_leer": 0,
+   "critical_schon_beim_anlegen": 110,
+   "kreuztabelle_anfang_x_endwert": {
+    "Severity 1 - Critical": {
+     "(leer)": 0,
+     "Severity 1 - Critical": 110,
+     "Severity 2 - Major": 8,
+     "Severity 3 - Minor": 1
+    },
+    "Severity 2 - Major": {
+     "(leer)": 1,
+     "Severity 1 - Critical": 10,
+     "Severity 2 - Major": 600,
+     "Severity 3 - Minor": 52
+    },
+    "Severity 3 - Minor": {
+     "(leer)": 10,
+     "Severity 1 - Critical": 1,
+     "Severity 2 - Major": 23,
+     "Severity 3 - Minor": 3204
+    }
+   }
+  },
+  "kontrolle": {
+   "immer_minor_je_100": 62.6,
+   "k4_kostenoptimal_je_100": 33.1,
+   "temperatur": 1.008
+  },
+  "heute_a_leer_als_minor": {
+   "n": 4020,
+   "je_100": 4.3
+  },
+  "heute_b_leer_ausgeschlossen": {
+   "n": 4009,
+   "je_100": 4.3,
+   "k4_auf_gleicher_menge_je_100": 33.1,
+   "immer_minor_auf_gleicher_menge_je_100": 62.7
+  },
+  "bootstrap_k4_minus_heute_a": {
+   "n": 4020,
+   "differenz_je_100": 28.8,
+   "ki95": [
+    26.3,
+    31.2
+   ],
+   "ziehungen": 2000,
+   "seed": 42
+  },
+  "bootstrap_k4_minus_heute_b": {
+   "n": 4009,
+   "differenz_je_100": 28.8,
+   "ki95": [
+    26.5,
+    31.3
+   ],
+   "ziehungen": 2000,
+   "seed": 42
+  }
+ },
+ "S1000": {
+  "kennzahlen": {
+   "n": 1000,
+   "leer_beim_anlegen": {
+    "n": 4,
+    "anteil_%": 0.4,
+    "davon_erster_eintrag_binnen_1_min": 0,
+    "davon_erster_eintrag_binnen_1_h": 0,
+    "median_stunden_bis_erster_eintrag": 242.1
+   },
+   "wert_geaendert_klasse": {
+    "n": 23,
+    "anteil_%": 2.3,
+    "hinweis": "Anfangswert nicht leer und nach Abbildung aufs neue Schema ungleich Endwert"
+   },
+   "mit_irgendeinem_historieneintrag": {
+    "n": 34,
+    "anteil_%": 3.4
+   },
+   "nur_schema_umbenennung": 7,
+   "critical_endwert": 30,
+   "critical_hochgestuft_aus_major_oder_minor": 2,
+   "critical_anfangs_leer": 0,
+   "critical_schon_beim_anlegen": 28,
+   "kreuztabelle_anfang_x_endwert": {
+    "Severity 1 - Critical": {
+     "(leer)": 0,
+     "Severity 1 - Critical": 28,
+     "Severity 2 - Major": 2,
+     "Severity 3 - Minor": 0
+    },
+    "Severity 2 - Major": {
+     "(leer)": 1,
+     "Severity 1 - Critical": 1,
+     "Severity 2 - Major": 148,
+     "Severity 3 - Minor": 16
+    },
+    "Severity 3 - Minor": {
+     "(leer)": 3,
+     "Severity 1 - Critical": 0,
+     "Severity 2 - Major": 4,
+     "Severity 3 - Minor": 797
+    }
+   }
+  },
+  "kontrolle": {
+   "immer_minor_je_100": 63.2,
+   "k4_kostenoptimal_je_100": 31.6,
+   "temperatur": 1.033
+  },
+  "heute_a_leer_als_minor": {
+   "n": 1000,
+   "je_100": 4.7
+  },
+  "heute_b_leer_ausgeschlossen": {
+   "n": 996,
+   "je_100": 4.5,
+   "k4_auf_gleicher_menge_je_100": 31.4,
+   "immer_minor_auf_gleicher_menge_je_100": 63.3
+  },
+  "bootstrap_k4_minus_heute_a": {
+   "n": 1000,
+   "differenz_je_100": 27.0,
+   "ki95": [
+    22.8,
+    31.2
+   ],
+   "ziehungen": 2000,
+   "seed": 42
+  },
+  "bootstrap_k4_minus_heute_b": {
+   "n": 996,
+   "differenz_je_100": 27.0,
+   "ki95": [
+    23.0,
+    31.4
+   ],
+   "ziehungen": 2000,
+   "seed": 42
+  }
+ },
+ "kontrolle_ok": true
+}

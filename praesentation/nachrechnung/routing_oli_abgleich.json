@@ -1,0 +1,91 @@
+{
+ "oli_test": {
+  "n": 51104,
+  "beginn": "2017-12-07",
+  "ende": "2022-01-05",
+  "jahre": {
+   "2017": 839,
+   "2018": 14743,
+   "2019": 13376,
+   "2020": 10676,
+   "2021": 11389,
+   "2022": 81
+  },
+  "training_bis": "2017-12-07 (80/20 nach created, laut Notebook)",
+  "klassen_im_test": [
+   "Atlassian Access",
+   "Bamboo",
+   "Bitbucket",
+   "Confluence",
+   "Crowd",
+   "Crucible",
+   "FishEye",
+   "Jira",
+   "Jira Service Management",
+   "Jira Software",
+   "Sourcetree"
+  ]
+ },
+ "zwillinge": {
+  "testtickets_mit_zwilling_vor_testbeginn": 3268,
+  "anteil_%": 6.4,
+  "fein_%_mit_zwilling": 77.0,
+  "fein_%_ohne_zwilling": 78.4
+ },
+ "oli_je_jahr": {
+  "2017": {
+   "n": 839,
+   "fein_%": 81.9,
+   "grob_%": 90.0
+  },
+  "2018": {
+   "n": 14743,
+   "fein_%": 82.6,
+   "grob_%": 90.5
+  },
+  "2019": {
+   "n": 13376,
+   "fein_%": 81.8,
+   "grob_%": 90.1
+  },
+  "2020": {
+   "n": 10676,
+   "fein_%": 78.8,
+   "grob_%": 89.2
+  },
+  "2021": {
+   "n": 11389,
+   "fein_%": 68.0,
+   "grob_%": 86.0
+  },
+  "2022": {
+   "n": 81,
+   "fein_%": 72.8,
+   "grob_%": 84.0
+  }
+ },
+ "oli_gesamt": {
+  "fein_%": 78.3,
+  "grob_%": 89.1
+ },
+ "spike_r1_test": {
+  "n": 10989,
+  "zeitraum": "2021",
+  "klassen": [
+   "Advanced Roadmaps",
+   "Atlassian Cloud",
+   "Bamboo",
+   "Bitbucket",
+   "Confluence",
+   "Crowd",
+   "Crucible",
+   "FishEye",
+   "ID",
+   "Jira",
+   "Jira Service Management",
+   "Jira Software",
+   "Sonstige",
+   "Sourcetree"
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "e1b_loesungen_je_split_%": {
+  "cal": {
+   "Answered": 1.0,
+   "Fixed": 87.3,
+   "Handled by Support": 0.1,
+   "Invalid": 2.1,
+   "Not a bug": 4.7,
+   "Support Request": 0.0,
+   "Won't Fix": 4.9
+  },
+  "test": {
+   "Answered": 0.5,
+   "Fixed": 87.5,
+   "Handled by Support": 0.1,
+   "Invalid": 1.6,
+   "Not a bug": 5.8,
+   "Support Request": 0.0,
+   "Won't Fix": 4.5
+  },
+  "train": {
+   "Answered": 4.5,
+   "Fixed": 65.9,
+   "Handled by Support": 3.1,
+   "Invalid": 5.0,
+   "Not a bug": 4.9,
+   "Support Request": 5.2,
+   "Won't Fix": 11.3
+  }
+ },
+ "e1b_kein_bug_%": {
+  "cal": 7.8,
+  "test": 8.0,
+  "train": 22.8
+ }
+}

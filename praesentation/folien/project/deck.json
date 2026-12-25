@@ -1,0 +1,91 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-17T21:56:07Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Foliensatz Ticket-Triage · Entwurf Rolle A",
+ "order": [
+  "cover",
+  "landkarte",
+  "idee",
+  "ist",
+  "teilaufgaben",
+  "daten",
+  "aufbereitung",
+  "screening",
+  "v_severity",
+  "v_prioritaet",
+  "v_tickettyp",
+  "businesscase",
+  "empfehlung",
+  "roadmap",
+  "demo",
+  "ruecksprung",
+  "lessons",
+  "quellen",
+  "quellen2",
+  "backup",
+  "b_businesscase",
+  "b_routing",
+  "b_aehnlich",
+  "b_komponente",
+  "b_rueckfrage",
+  "b_bearbeiter",
+  "b_relevanz",
+  "b_canvas"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Einstieg: Titel und Landkarte",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Ausgangslage: Idee, Ist-Triage, neun Teilaufgaben",
+   "start": "idee"
+  },
+  "s3": {
+   "description": "Daten und Vorgehen: Datensatz, Grenzen, fairer Test",
+   "start": "daten"
+  },
+  "s4": {
+   "description": "Screening der neun Teilaufgaben",
+   "start": "screening"
+  },
+  "s5": {
+   "description": "Drei Vertiefungen: Severity, Priorität, Ticket-Typ",
+   "start": "v_severity"
+  },
+  "s6": {
+   "description": "Business Case, Empfehlung, Roadmap, Prototyp",
+   "start": "businesscase"
+  },
+  "s7": {
+   "description": "Rücksprung, Lessons Learned, Quellen",
+   "start": "ruecksprung"
+  },
+  "s8": {
+   "description": "Backup für Rückfragen",
+   "start": "backup"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

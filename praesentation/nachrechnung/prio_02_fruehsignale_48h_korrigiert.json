@@ -1,0 +1,138 @@
+{
+ "variante": "korrigiert",
+ "k1_fix_skipna_false": true,
+ "hinweis": "ganzer Test-Split 2021 (5.103 Bugs), LightGBM wie V17; Kontext rekonstruiert aus der Änderungshistorie",
+ "nur_text": {
+  "macro_f1": 0.232,
+  "kosten_optimal": 53.1,
+  "dringend_auroc": 0.663
+ },
+ "anteil_mit_signal_test_%": {
+  "0h": {
+   "support_refs": 1.4,
+   "uis": 0.5,
+   "severity": 96.5,
+   "remote_links": 0.0,
+   "links": 0.0,
+   "attachments": 0.0,
+   "kommentare": 0.0
+  },
+  "24h": {
+   "support_refs": 64.1,
+   "uis": 1.5,
+   "severity": 96.6,
+   "remote_links": 11.3,
+   "links": 8.6,
+   "attachments": 14.5,
+   "kommentare": 12.5
+  },
+  "48h": {
+   "support_refs": 69.4,
+   "uis": 5.3,
+   "severity": 96.6,
+   "remote_links": 13.0,
+   "links": 9.3,
+   "attachments": 15.0,
+   "kommentare": 15.1
+  },
+  "168h": {
+   "support_refs": 71.5,
+   "uis": 8.5,
+   "severity": 96.6,
+   "remote_links": 19.5,
+   "links": 11.2,
+   "attachments": 16.2,
+   "kommentare": 22.3
+  }
+ },
+ "kontext_0h": {
+  "macro_f1": 0.26,
+  "kosten_optimal": 48.8,
+  "dringend_auroc": 0.609,
+  "wichtigkeit": {
+   "support_refs": 11405,
+   "uis": 27750,
+   "severity": 6534,
+   "remote_links": 0,
+   "links": 0,
+   "attachments": 0,
+   "kommentare": 2311
+  }
+ },
+ "text_und_kontext_0h": {
+  "macro_f1": 0.237,
+  "kosten_optimal": 48.0,
+  "dringend_auroc": 0.695
+ },
+ "kontext_24h": {
+  "macro_f1": 0.302,
+  "kosten_optimal": 44.0,
+  "dringend_auroc": 0.767,
+  "wichtigkeit": {
+   "support_refs": 7368,
+   "uis": 11424,
+   "severity": 4792,
+   "remote_links": 7026,
+   "links": 4644,
+   "attachments": 5346,
+   "kommentare": 7400
+  }
+ },
+ "text_und_kontext_24h": {
+  "macro_f1": 0.272,
+  "kosten_optimal": 41.9,
+  "dringend_auroc": 0.777
+ },
+ "kontext_48h": {
+  "macro_f1": 0.332,
+  "kosten_optimal": 41.4,
+  "dringend_auroc": 0.797,
+  "wichtigkeit": {
+   "support_refs": 7871,
+   "uis": 11133,
+   "severity": 4424,
+   "remote_links": 6979,
+   "links": 4989,
+   "attachments": 4870,
+   "kommentare": 7734
+  }
+ },
+ "text_und_kontext_48h": {
+  "macro_f1": 0.314,
+  "kosten_optimal": 39.1,
+  "dringend_auroc": 0.808
+ },
+ "kontext_168h": {
+  "macro_f1": 0.385,
+  "kosten_optimal": 36.0,
+  "dringend_auroc": 0.84,
+  "wichtigkeit": {
+   "support_refs": 7978,
+   "uis": 8936,
+   "severity": 3952,
+   "remote_links": 7488,
+   "links": 5136,
+   "attachments": 5614,
+   "kommentare": 8896
+  }
+ },
+ "text_und_kontext_168h": {
+  "macro_f1": 0.382,
+  "kosten_optimal": 34.2,
+  "dringend_auroc": 0.852
+ },
+ "abgleich_v17": {
+  "0h": {
+   "spike": 41.0,
+   "neu": 48.0
+  },
+  "24h": {
+   "spike": 39.8,
+   "neu": 41.9
+  },
+  "168h": {
+   "spike": 33.8,
+   "neu": 34.2
+  }
+ }
+}

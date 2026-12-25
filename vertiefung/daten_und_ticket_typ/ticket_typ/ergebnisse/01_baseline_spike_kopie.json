@@ -1,0 +1,38 @@
+{
+ "E1 R": {
+  "macro_f1": 0.91,
+  "accuracy": 0.912,
+  "fehlerkosten_je_100": 8.8,
+  "ece": 0.088
+ },
+ "E1 K1": {
+  "macro_f1": 0.944,
+  "accuracy": 0.944,
+  "fehlerkosten_je_100": 5.6,
+  "ece": 0.0131
+ },
+ "E1 E2 (Spike)": {
+  "macro_f1": 0.951,
+  "accuracy": 0.952,
+  "fehlerkosten_je_100": 4.8,
+  "ece": 0.0188
+ },
+ "E1b R": {
+  "macro_f1": 0.479,
+  "accuracy": 0.918,
+  "fehlerkosten_je_100": 8.2,
+  "ece": 0.082
+ },
+ "E1b K1": {
+  "macro_f1": 0.49,
+  "accuracy": 0.916,
+  "fehlerkosten_je_100": 8.4,
+  "ece": 0.0323
+ },
+ "E1b E2 (Spike)": {
+  "macro_f1": 0.489,
+  "accuracy": 0.915,
+  "fehlerkosten_je_100": 8.5,
+  "ece": 0.0301
+ }
+}

@@ -1,0 +1,387 @@
+{
+ "hinweis": "Euro je Monat bei 1.106 Tickets; Severity in KE aus C1 (volle Testmenge) mit 1 KE = eine Prüfung; Annahmen siehe business_case_rechnung.md",
+ "severity_ke_je_100_bugs": {
+  "S0_Original": 29.49,
+  "S1_geringer_Schaden": 9.69,
+  "S2_hoher_Schaden": 77.46,
+  "S3_teure_Pruefung": 29.49,
+  "S4_guenstige_Pruefung": 29.49,
+  "S5_hohe_Uebertriagekosten": 19.38
+ },
+ "basisfall": {
+  "nutzen_je_ticket_eur": 0.907,
+  "hebel_je_ticket_eur": {
+   "grobes_routing": 0.154,
+   "aehnliche_tickets": 0.112,
+   "severity_pruefliste": 0.64
+  },
+  "nutzen_monat_eur": 1003,
+  "laufende_kosten_monat_eur": 1284,
+  "kosten_aufteilung_monat_eur": {
+   "betrieb_vm": 35.99,
+   "wartung": 468,
+   "einmalkosten_abgeschrieben": 780
+  },
+  "einmalkosten_eur": 28080,
+  "netto_monat_eur": -281,
+  "break_even_tickets_monat": 1416
+ },
+ "basisfall_ohne_severity": {
+  "nutzen_je_ticket_eur": 0.266,
+  "hebel_je_ticket_eur": {
+   "grobes_routing": 0.154,
+   "aehnliche_tickets": 0.112,
+   "severity_pruefliste": 0.0
+  },
+  "nutzen_monat_eur": 295,
+  "laufende_kosten_monat_eur": 1284,
+  "kosten_aufteilung_monat_eur": {
+   "betrieb_vm": 35.99,
+   "wartung": 468,
+   "einmalkosten_abgeschrieben": 780
+  },
+  "einmalkosten_eur": 28080,
+  "netto_monat_eur": -989,
+  "break_even_tickets_monat": 4818
+ },
+ "sensitivitaet": {
+  "saetze_halb": {
+   "nutzen_je_ticket_eur": 0.453,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.077,
+    "aehnliche_tickets": 0.056,
+    "severity_pruefliste": 0.32
+   },
+   "nutzen_monat_eur": 501,
+   "laufende_kosten_monat_eur": 660,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 35.99,
+    "wartung": 234,
+    "einmalkosten_abgeschrieben": 390
+   },
+   "einmalkosten_eur": 14040,
+   "netto_monat_eur": -159,
+   "break_even_tickets_monat": 1456
+  },
+  "saetze_doppelt": {
+   "nutzen_je_ticket_eur": 1.813,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.308,
+    "aehnliche_tickets": 0.225,
+    "severity_pruefliste": 1.28
+   },
+   "nutzen_monat_eur": 2005,
+   "laufende_kosten_monat_eur": 2532,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 35.99,
+    "wartung": 936,
+    "einmalkosten_abgeschrieben": 1560
+   },
+   "einmalkosten_eur": 56160,
+   "netto_monat_eur": -527,
+   "break_even_tickets_monat": 1396
+  },
+  "minuten_halb": {
+   "nutzen_je_ticket_eur": 0.405,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.077,
+    "aehnliche_tickets": 0.007,
+    "severity_pruefliste": 0.32
+   },
+   "nutzen_monat_eur": 447,
+   "laufende_kosten_monat_eur": 1284,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 35.99,
+    "wartung": 468,
+    "einmalkosten_abgeschrieben": 780
+   },
+   "einmalkosten_eur": 28080,
+   "netto_monat_eur": -837,
+   "break_even_tickets_monat": 3174
+  },
+  "minuten_doppelt": {
+   "nutzen_je_ticket_eur": 1.911,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.308,
+    "aehnliche_tickets": 0.322,
+    "severity_pruefliste": 1.28
+   },
+   "nutzen_monat_eur": 2113,
+   "laufende_kosten_monat_eur": 1284,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 35.99,
+    "wartung": 468,
+    "einmalkosten_abgeschrieben": 780
+   },
+   "einmalkosten_eur": 28080,
+   "netto_monat_eur": 829,
+   "break_even_tickets_monat": 672
+  },
+  "kosten_halb": {
+   "nutzen_je_ticket_eur": 0.907,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.154,
+    "aehnliche_tickets": 0.112,
+    "severity_pruefliste": 0.64
+   },
+   "nutzen_monat_eur": 1003,
+   "laufende_kosten_monat_eur": 642,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 18.0,
+    "wartung": 234,
+    "einmalkosten_abgeschrieben": 390
+   },
+   "einmalkosten_eur": 14040,
+   "netto_monat_eur": 361,
+   "break_even_tickets_monat": 708
+  },
+  "kosten_doppelt": {
+   "nutzen_je_ticket_eur": 0.907,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.154,
+    "aehnliche_tickets": 0.112,
+    "severity_pruefliste": 0.64
+   },
+   "nutzen_monat_eur": 1003,
+   "laufende_kosten_monat_eur": 2568,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 71.98,
+    "wartung": 936,
+    "einmalkosten_abgeschrieben": 1560
+   },
+   "einmalkosten_eur": 56160,
+   "netto_monat_eur": -1565,
+   "break_even_tickets_monat": 2833
+  },
+  "c1_ungünstigstes_szenario_S1_geringer_Schaden": {
+   "nutzen_je_ticket_eur": 0.477,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.154,
+    "aehnliche_tickets": 0.112,
+    "severity_pruefliste": 0.21
+   },
+   "nutzen_monat_eur": 527,
+   "laufende_kosten_monat_eur": 1284,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 35.99,
+    "wartung": 468,
+    "einmalkosten_abgeschrieben": 780
+   },
+   "einmalkosten_eur": 28080,
+   "netto_monat_eur": -757,
+   "break_even_tickets_monat": 2693
+  },
+  "vorschlag_ansehen_0_3_min": {
+   "nutzen_je_ticket_eur": 0.712,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.154,
+    "aehnliche_tickets": -0.083,
+    "severity_pruefliste": 0.64
+   },
+   "nutzen_monat_eur": 787,
+   "laufende_kosten_monat_eur": 1284,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 35.99,
+    "wartung": 468,
+    "einmalkosten_abgeschrieben": 780
+   },
+   "einmalkosten_eur": 28080,
+   "netto_monat_eur": -497,
+   "break_even_tickets_monat": 1804
+  },
+  "vorschlag_ansehen_0_min": {
+   "nutzen_je_ticket_eur": 1.004,
+   "hebel_je_ticket_eur": {
+    "grobes_routing": 0.154,
+    "aehnliche_tickets": 0.21,
+    "severity_pruefliste": 0.64
+   },
+   "nutzen_monat_eur": 1111,
+   "laufende_kosten_monat_eur": 1284,
+   "kosten_aufteilung_monat_eur": {
+    "betrieb_vm": 35.99,
+    "wartung": 468,
+    "einmalkosten_abgeschrieben": 780
+   },
+   "einmalkosten_eur": 28080,
+   "netto_monat_eur": -173,
+   "break_even_tickets_monat": 1279
+  }
+ },
+ "potenzial_pilot_komponente": {
+  "hinweis": "nur Potenzial, nicht im Basisfall: Zielwert Top-1 65 % (Annahme D3) auf 40,2 Komponenten-Korrekturen je 100 Tickets",
+  "nutzen_je_ticket_eur": 1.529,
+  "nutzen_monat_eur": 1691
+ },
+ "potenzial_pilot_prioritaet": {
+  "hinweis": "nur Potenzial: 14,1 KE je 100 Bugs (PRIO-48H-DIFF, korrigiert), 1 KE = eine Prüfung; Vergleich gegen Text-Modell, nicht gegen heute",
+  "nutzen_je_ticket_eur": 0.389,
+  "nutzen_monat_eur": 430
+ },
+ "mit_pilot_komponente": {
+  "hinweis": "Annahme: gleiche laufende Kosten wie Basisfall (gleiche VM, gleiche Wartung); Pilot erreicht sein Go-Kriterium",
+  "nutzen_je_ticket_eur": 2.436,
+  "nutzen_monat_eur": 2694,
+  "netto_monat_eur": 1410,
+  "break_even_tickets_monat": 527
+ },
+ "mit_beiden_piloten": {
+  "hinweis": "Annahme: gleiche laufende Kosten wie Basisfall (gleiche VM, gleiche Wartung); Pilot erreicht sein Go-Kriterium",
+  "nutzen_je_ticket_eur": 2.824,
+  "nutzen_monat_eur": 3123,
+  "netto_monat_eur": 1839,
+  "break_even_tickets_monat": 455
+ },
+ "abgleich_notebook_12": {
+  "nutzen_je_ticket_eur": {
+   "triage": 2.62,
+   "rueckfrage": 0.47,
+   "duplikat": 0.21,
+   "summe": 3.3
+  },
+  "fixkosten_monat_eur": 2333,
+  "variable_kosten_je_ticket_eur": 0.02,
+  "break_even_tickets_monat": 711
+ },
+ "empfehlung_schlank_30pt": {
+  "nutzen_je_ticket_eur": 0.907,
+  "hebel_je_ticket_eur": {
+   "grobes_routing": 0.154,
+   "aehnliche_tickets": 0.112,
+   "severity_pruefliste": 0.64
+  },
+  "nutzen_monat_eur": 1003,
+  "laufende_kosten_monat_eur": 894,
+  "kosten_aufteilung_monat_eur": {
+   "betrieb_vm": 35.99,
+   "wartung": 468,
+   "einmalkosten_abgeschrieben": 390
+  },
+  "einmalkosten_eur": 14040,
+  "netto_monat_eur": 109,
+  "break_even_tickets_monat": 986
+ },
+ "go_mindestminuten_je_eingriff": {
+  "hinweis": "Minuten je Eingriff (Severity-Prüfung gleich, Duplikat × 10/6), ab denen der Break-even bei 30 PT Einführung unter 1.106 Tickets/Monat liegt",
+  "minuten": 5.4
+ },
+ "ohne_severity": {
+  "60pt": {
+   "quick_wins": {
+    "nutzen_je_ticket_eur": 0.266,
+    "hebel_je_ticket_eur": {
+     "grobes_routing": 0.154,
+     "aehnliche_tickets": 0.112,
+     "severity_pruefliste": 0.0
+    },
+    "nutzen_monat_eur": 295,
+    "laufende_kosten_monat_eur": 1284,
+    "kosten_aufteilung_monat_eur": {
+     "betrieb_vm": 35.99,
+     "wartung": 468,
+     "einmalkosten_abgeschrieben": 780
+    },
+    "einmalkosten_eur": 28080,
+    "netto_monat_eur": -989,
+    "break_even_tickets_monat": 4818
+   },
+   "mit_pilot_komponente": {
+    "nutzen_monat_eur": 1985,
+    "netto_monat_eur": 701,
+    "break_even_tickets_monat": 715
+   },
+   "mit_beiden_piloten": {
+    "nutzen_monat_eur": 2415,
+    "netto_monat_eur": 1131,
+    "break_even_tickets_monat": 588
+   }
+  },
+  "30pt": {
+   "quick_wins": {
+    "nutzen_je_ticket_eur": 0.266,
+    "hebel_je_ticket_eur": {
+     "grobes_routing": 0.154,
+     "aehnliche_tickets": 0.112,
+     "severity_pruefliste": 0.0
+    },
+    "nutzen_monat_eur": 295,
+    "laufende_kosten_monat_eur": 894,
+    "kosten_aufteilung_monat_eur": {
+     "betrieb_vm": 35.99,
+     "wartung": 468,
+     "einmalkosten_abgeschrieben": 390
+    },
+    "einmalkosten_eur": 14040,
+    "netto_monat_eur": -599,
+    "break_even_tickets_monat": 3355
+   },
+   "mit_pilot_komponente": {
+    "nutzen_monat_eur": 1985,
+    "netto_monat_eur": 1091,
+    "break_even_tickets_monat": 498
+   },
+   "mit_beiden_piloten": {
+    "nutzen_monat_eur": 2415,
+    "netto_monat_eur": 1521,
+    "break_even_tickets_monat": 410
+   }
+  },
+  "sensitivitaet_30pt_quick_wins": {
+   "minuten_doppelt": {
+    "nutzen_je_ticket_eur": 0.63,
+    "hebel_je_ticket_eur": {
+     "grobes_routing": 0.308,
+     "aehnliche_tickets": 0.322,
+     "severity_pruefliste": 0.0
+    },
+    "nutzen_monat_eur": 697,
+    "laufende_kosten_monat_eur": 894,
+    "kosten_aufteilung_monat_eur": {
+     "betrieb_vm": 35.99,
+     "wartung": 468,
+     "einmalkosten_abgeschrieben": 390
+    },
+    "einmalkosten_eur": 14040,
+    "netto_monat_eur": -197,
+    "break_even_tickets_monat": 1418
+   },
+   "kosten_halb": {
+    "nutzen_je_ticket_eur": 0.266,
+    "hebel_je_ticket_eur": {
+     "grobes_routing": 0.154,
+     "aehnliche_tickets": 0.112,
+     "severity_pruefliste": 0.0
+    },
+    "nutzen_monat_eur": 295,
+    "laufende_kosten_monat_eur": 642,
+    "kosten_aufteilung_monat_eur": {
+     "betrieb_vm": 18.0,
+     "wartung": 234,
+     "einmalkosten_abgeschrieben": 390
+    },
+    "einmalkosten_eur": 14040,
+    "netto_monat_eur": -347,
+    "break_even_tickets_monat": 2409
+   },
+   "wartung_4h": {
+    "nutzen_je_ticket_eur": 0.266,
+    "hebel_je_ticket_eur": {
+     "grobes_routing": 0.154,
+     "aehnliche_tickets": 0.112,
+     "severity_pruefliste": 0.0
+    },
+    "nutzen_monat_eur": 295,
+    "laufende_kosten_monat_eur": 660,
+    "kosten_aufteilung_monat_eur": {
+     "betrieb_vm": 35.99,
+     "wartung": 234,
+     "einmalkosten_abgeschrieben": 390
+    },
+    "einmalkosten_eur": 14040,
+    "netto_monat_eur": -365,
+    "break_even_tickets_monat": 2477
+   }
+  },
+  "go_mindestminuten_mit_komponente_30pt": 2.9
+ }
+}

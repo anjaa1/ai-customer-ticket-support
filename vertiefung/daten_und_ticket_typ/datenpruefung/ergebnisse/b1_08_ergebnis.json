@@ -1,0 +1,98 @@
+{
+ "E1 K1": {
+  "train_betroffen": 9064,
+  "train_n": 94161,
+  "pipeline": {
+   "test": {
+    "macro_f1": 0.935,
+    "accuracy": 0.936,
+    "fehlerkosten_je_100": 6.4,
+    "ece": 0.0127
+   },
+   "stichprobe": {
+    "macro_f1": 0.944,
+    "accuracy": 0.944,
+    "fehlerkosten_je_100": 5.6,
+    "ece": 0.0131
+   }
+  },
+  "streng": {
+   "test": {
+    "macro_f1": 0.935,
+    "accuracy": 0.935,
+    "fehlerkosten_je_100": 6.5,
+    "ece": 0.0117
+   },
+   "stichprobe": {
+    "macro_f1": 0.952,
+    "accuracy": 0.952,
+    "fehlerkosten_je_100": 4.8,
+    "ece": 0.0174
+   }
+  }
+ },
+ "D2 K4": {
+  "train_betroffen": 8296,
+  "train_n": 30633,
+  "pipeline": {
+   "test": {
+    "macro_f1": 0.458,
+    "accuracy": 0.816,
+    "fehlerkosten_je_100": 33.1,
+    "ece": 0.023
+   },
+   "stichprobe": {
+    "macro_f1": 0.431,
+    "accuracy": 0.8,
+    "fehlerkosten_je_100": 31.9,
+    "ece": 0.021
+   }
+  },
+  "streng": {
+   "test": {
+    "macro_f1": 0.449,
+    "accuracy": 0.813,
+    "fehlerkosten_je_100": 33.2,
+    "ece": 0.027
+   },
+   "stichprobe": {
+    "macro_f1": 0.42,
+    "accuracy": 0.794,
+    "fehlerkosten_je_100": 32.3,
+    "ece": 0.0251
+   }
+  }
+ },
+ "D1 K1": {
+  "train_betroffen": 8343,
+  "train_n": 45364,
+  "pipeline": {
+   "test": {
+    "macro_f1": 0.271,
+    "accuracy": 0.828,
+    "fehlerkosten_je_100": 55.7,
+    "ece": 0.0542
+   },
+   "stichprobe": {
+    "macro_f1": 0.275,
+    "accuracy": 0.815,
+    "fehlerkosten_je_100": 59.6,
+    "ece": 0.0555
+   }
+  },
+  "streng": {
+   "test": {
+    "macro_f1": 0.265,
+    "accuracy": 0.825,
+    "fehlerkosten_je_100": 55.9,
+    "ece": 0.051
+   },
+   "stichprobe": {
+    "macro_f1": 0.266,
+    "accuracy": 0.809,
+    "fehlerkosten_je_100": 58.8,
+    "ece": 0.0594
+   }
+  }
+ }
+}

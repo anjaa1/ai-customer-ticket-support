@@ -1,0 +1,26 @@
+[project]
+name = "jira-ticket-ai"
+version = "0.2.0"
+description = "Exploratory analysis and agent prototypes on the Atlassian collection of The Public Jira Dataset"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pymongo>=4.6",        # only its bson decoder is needed when reading the dump directly
+    "pandas>=2.1",
+    "pyarrow>=15",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "rank-bm25>=0.2.2",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# GPU embeddings (dup_embed.py). On macOS/Apple Silicon the PyPI torch wheel includes Metal (mps) support.
+# On Windows with an AMD GPU do NOT use this extra: install AMD's ROCm wheels instead (docs/REBUILD_windows.md).
+embed = [
+    "torch>=2.4",
+    "sentence-transformers>=3.0",
+]
+
+[tool.uv]
+package = false   # a collection of scripts, not an installable package

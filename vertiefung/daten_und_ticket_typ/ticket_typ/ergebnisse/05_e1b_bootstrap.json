@@ -1,0 +1,30 @@
+{
+ "daten": "eigener Export 29.11.2026 (Standard-Import, Zeilenreihenfolge ≠ Original-Spike, Stichprobe daher anders als im Spike)",
+ "n_test": 1143,
+ "kein_bug_im_test": 91,
+ "ziehungen": 2000,
+ "auroc": {
+  "K1 Basis": {
+   "punkt": 0.612,
+   "ci95": [
+    0.551,
+    0.672
+   ]
+  },
+  "K1 jung": {
+   "punkt": 0.667,
+   "ci95": [
+    0.608,
+    0.73
+   ]
+  }
+ },
+ "differenz_jung_minus_basis": {
+  "punkt": 0.056,
+  "ci95": [
+   0.009,
+   0.103
+  ],
+  "anteil_ziehungen_mit_gewinn_%": 98.7
+ }
+}

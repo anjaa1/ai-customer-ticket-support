@@ -1,0 +1,10 @@
+topic,Bug,Suggestion
+"Example, file or URL",0.317,0.28
+Version,0.227,0.121
+"Environment (browser, OS, DB, Java)",0.211,0.147
+Configuration / setup,0.182,0.252
+Steps / reproduction,0.176,0.03
+Clarification / use case,0.147,0.38
+Screenshot / video,0.097,0.044
+Logs / stack trace,0.096,0.028
+Error message,0.094,0.02

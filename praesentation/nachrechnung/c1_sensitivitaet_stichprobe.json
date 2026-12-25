@@ -1,0 +1,178 @@
+{
+  "metadata": {
+    "menge": "stichprobe",
+    "test_year": 2021,
+    "bootstrap_B": 2000,
+    "seed": 42,
+    "calibration_year": 2020,
+    "classes": [
+      "Severity 1 - Critical",
+      "Severity 2 - Major",
+      "Severity 3 - Minor"
+    ],
+    "limitation": "Konfidenzintervalle bedingt auf fixiertes Modell"
+  },
+  "szenarien": [
+    {
+      "name": "S0_Original",
+      "critical_under": 5.0,
+      "major_under": 2.0,
+      "over": 0.5,
+      "review": 1.0,
+      "n_test": 1000,
+      "temperature": 1.0332,
+      "baseline": 63.2,
+      "k4_argmax": 50.0,
+      "k4_kostenoptimal": 31.6,
+      "k4_mit_pruefung": 31.6,
+      "pruefanteil_pct": 0.0,
+      "ersparnis_kostenoptimal": 31.6,
+      "ersparnis_mit_pruefung": 31.6,
+      "delta_ci95": [
+        22.15,
+        41.699999999999996
+      ],
+      "delta_ci95_kostenoptimal": [
+        22.15,
+        41.699999999999996
+      ]
+    },
+    {
+      "name": "S1_geringer_Schaden",
+      "critical_under": 2.5,
+      "major_under": 1.0,
+      "over": 0.5,
+      "review": 1.0,
+      "n_test": 1000,
+      "temperature": 1.0332,
+      "baseline": 31.6,
+      "k4_argmax": 25.5,
+      "k4_kostenoptimal": 21.6,
+      "k4_mit_pruefung": 21.6,
+      "pruefanteil_pct": 0.0,
+      "ersparnis_kostenoptimal": 10.0,
+      "ersparnis_mit_pruefung": 10.0,
+      "delta_ci95": [
+        5.798750000000001,
+        14.149999999999999
+      ],
+      "delta_ci95_kostenoptimal": [
+        5.798750000000001,
+        14.149999999999999
+      ]
+    },
+    {
+      "name": "S2_hoher_Schaden",
+      "critical_under": 10.0,
+      "major_under": 4.0,
+      "over": 0.5,
+      "review": 1.0,
+      "n_test": 1000,
+      "temperature": 1.0332,
+      "baseline": 126.4,
+      "k4_argmax": 99.0,
+      "k4_kostenoptimal": 48.65,
+      "k4_mit_pruefung": 48.65,
+      "pruefanteil_pct": 0.0,
+      "ersparnis_kostenoptimal": 77.75,
+      "ersparnis_mit_pruefung": 77.75,
+      "delta_ci95": [
+        57.498749999999994,
+        99.75
+      ],
+      "delta_ci95_kostenoptimal": [
+        57.498749999999994,
+        99.75
+      ]
+    },
+    {
+      "name": "S3_teure_Pruefung",
+      "critical_under": 5.0,
+      "major_under": 2.0,
+      "over": 0.5,
+      "review": 2.0,
+      "n_test": 1000,
+      "temperature": 1.0332,
+      "baseline": 63.2,
+      "k4_argmax": 50.0,
+      "k4_kostenoptimal": 31.6,
+      "k4_mit_pruefung": 31.6,
+      "pruefanteil_pct": 0.0,
+      "ersparnis_kostenoptimal": 31.6,
+      "ersparnis_mit_pruefung": 31.6,
+      "delta_ci95": [
+        22.15,
+        41.699999999999996
+      ],
+      "delta_ci95_kostenoptimal": [
+        22.15,
+        41.699999999999996
+      ]
+    },
+    {
+      "name": "S4_guenstige_Pruefung",
+      "critical_under": 5.0,
+      "major_under": 2.0,
+      "over": 0.5,
+      "review": 0.5,
+      "n_test": 1000,
+      "temperature": 1.0332,
+      "baseline": 63.2,
+      "k4_argmax": 50.0,
+      "k4_kostenoptimal": 31.6,
+      "k4_mit_pruefung": 30.8,
+      "pruefanteil_pct": 26.4,
+      "ersparnis_kostenoptimal": 31.6,
+      "ersparnis_mit_pruefung": 32.4,
+      "delta_ci95": [
+        21.85,
+        42.90374999999998
+      ],
+      "delta_ci95_kostenoptimal": [
+        22.15,
+        41.699999999999996
+      ]
+    },
+    {
+      "name": "S5_hohe_Uebertriagekosten",
+      "critical_under": 5.0,
+      "major_under": 2.0,
+      "over": 1.0,
+      "review": 1.0,
+      "n_test": 1000,
+      "temperature": 1.0332,
+      "baseline": 63.2,
+      "k4_argmax": 51.0,
+      "k4_kostenoptimal": 43.2,
+      "k4_mit_pruefung": 43.5,
+      "pruefanteil_pct": 4.4,
+      "ersparnis_kostenoptimal": 20.0,
+      "ersparnis_mit_pruefung": 19.7,
+      "delta_ci95": [
+        11.3,
+        28.299999999999997
+      ],
+      "delta_ci95_kostenoptimal": [
+        11.597500000000002,
+        28.299999999999997
+      ]
+    }
+  ],
+  "pruefliste_5_prozent": {
+    "markiert": 50,
+    "n_test": 1000,
+    "kritische_tickets": 30,
+    "erkannte_kritische": 17,
+    "precision": 0.34,
+    "recall": 0.5666666666666667,
+    "precision_ci95_wilson": [
+      0.2243694922250009,
+      0.478461739497674
+    ],
+    "recall_ci95_wilson": [
+      0.3919730700081361,
+      0.7262251442353347
+    ],
+    "recall_zufaellige_auswahl_erwartet": 0.05
+  }
+}

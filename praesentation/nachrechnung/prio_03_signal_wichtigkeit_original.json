@@ -1,0 +1,59 @@
+{
+ "variante": "original",
+ "k1_fix_skipna_false": false,
+ "hinweis": "Zeitpunkt Eingang + 48 h, ganzer Test-Split 2021; Gruppe „aktivitaet“ = ['remote_links', 'links', 'attachments', 'kommentare']",
+ "text_und_alle": {
+  "macro_f1": 0.303,
+  "kosten_optimal": 37.7,
+  "dringend_auroc": 0.819
+ },
+ "nur_text": {
+  "macro_f1": 0.232,
+  "kosten_optimal": 53.1,
+  "dringend_auroc": 0.663
+ },
+ "text_plus": {
+  "support_refs": {
+   "macro_f1": 0.287,
+   "kosten_optimal": 40.9,
+   "dringend_auroc": 0.784
+  },
+  "uis": {
+   "macro_f1": 0.24,
+   "kosten_optimal": 49.1,
+   "dringend_auroc": 0.695
+  },
+  "severity": {
+   "macro_f1": 0.24,
+   "kosten_optimal": 47.8,
+   "dringend_auroc": 0.701
+  },
+  "aktivitaet": {
+   "macro_f1": 0.232,
+   "kosten_optimal": 49.2,
+   "dringend_auroc": 0.707
+  }
+ },
+ "alle_ohne": {
+  "support_refs": {
+   "macro_f1": 0.253,
+   "kosten_optimal": 45.3,
+   "dringend_auroc": 0.752
+  },
+  "uis": {
+   "macro_f1": 0.312,
+   "kosten_optimal": 37.5,
+   "dringend_auroc": 0.815
+  },
+  "severity": {
+   "macro_f1": 0.303,
+   "kosten_optimal": 38.6,
+   "dringend_auroc": 0.806
+  },
+  "aktivitaet": {
+   "macro_f1": 0.302,
+   "kosten_optimal": 38.0,
+   "dringend_auroc": 0.813
+  }
+ }
+}

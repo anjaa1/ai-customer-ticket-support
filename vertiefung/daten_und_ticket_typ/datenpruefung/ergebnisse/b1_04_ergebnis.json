@@ -1,0 +1,23 @@
+{
+ "mit_aenderung": 55172,
+ "inkonsistent": 3843,
+ "inkonsistent_%": 6.97,
+ "d1_gebiet_mit_aenderung": 10237,
+ "d1_gebiet_inkonsistent": 5,
+ "d1_gebiet_inkonsistent_%": 0.05,
+ "paare_top": {
+  "Major -> nan": 1367,
+  "Minor -> nan": 898,
+  "Low -> nan": 390,
+  "Critical -> nan": 308,
+  "Trivial -> nan": 245,
+  "Medium -> nan": 243,
+  "Blocker -> nan": 174,
+  "High -> nan": 151,
+  "Highest -> nan": 60,
+  "Blocker -> High": 3,
+  "Minor -> Medium": 2,
+  "Lowest -> Low": 1,
+  "Minor -> High": 1
+ }
+}

@@ -1,0 +1,3 @@
+experiment,routing,accuracy,macro_f1
+TF-IDF + Linear SVM,Fein,0.7834,0.6107
+TF-IDF + Linear SVM,Grob (nachträgliches Mapping),0.891,0.6223

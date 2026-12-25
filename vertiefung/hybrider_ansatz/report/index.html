@@ -1,0 +1,398 @@
+<meta name="dash-one-writer">
+<style>
+.jr { font-family: var(--font-anthropic-sans); max-width: 72rem; margin-inline: auto; }
+.jr h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+.jr h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-xs); }
+.jr .lede { font-size: var(--cds-font-size-body); color: var(--color-fg); max-width: 52rem; margin: 0 0 var(--cds-gap-md); line-height: 1.5; }
+.jr .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 52rem; margin: 0 0 var(--cds-gap-md); line-height: 1.5; }
+.jr b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.jr .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: var(--cds-gap-md); margin: var(--cds-gap-md) 0; }
+.jr .tile, .jr .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.jr .tile .lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.jr .tile .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; min-height: 1.3em; }
+.jr .tile .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.jr .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--cds-gap-md); }
+.jr .card h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.jr .card .cnote { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); line-height: 1.4; }
+.jr .chart { position: relative; min-height: 240px; }
+.jr .chart.tall { min-height: 320px; }
+.jr .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
+.jr .legend span { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
+.jr .sw { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; background: var(--cds-chart-muted); }
+.jr table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.jr th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs); }
+.jr td { border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs); }
+.jr td.n, .jr th.n { text-align: right; }
+.jr .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.jr .tip .t { color: var(--cds-text-secondary); }
+.jr .chart svg text { font-size: var(--cds-font-size-caption); fill: var(--color-fg-muted); font-family: var(--font-anthropic-sans); }
+.jr .chart svg .lbl { fill: var(--color-fg); }
+.jr ul.steps { margin: 0; padding-left: 1.2rem; line-height: 1.6; max-width: 56rem; }
+.jr details { margin-top: var(--cds-gap-xl); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); max-width: 56rem; }
+.jr details summary { cursor: pointer; color: var(--color-fg); }
+.jr dl dt { color: var(--color-fg); margin-top: var(--cds-gap-sm); }
+.jr dl dd { margin: 0; line-height: 1.5; }
+.jr [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+.jr [data-dash-source-state=empty] { color: transparent; }
+.jr .fail { display: flex; align-items: center; justify-content: center; gap: var(--cds-gap-xs); min-height: inherit; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.jr .fail i { width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); display: inline-block; }
+</style>
+<div class="jr">
+<h1 id="top">Public Jira Dataset (Atlassian): exploratory analysis</h1>
+<p class="lede">A text-only model tells bugs from suggestions with <b data-draw="kpi" data-source="kpis" data-where="metric=acc_text_project" data-field="value" data-fmt="pct">—</b> accuracy once leaky fields are removed. Staff ask customers for more information on <b data-draw="kpi" data-source="kpis" data-where="metric=ask_rate_bug" data-field="value" data-fmt="pct">—</b> of bugs, and bug reports that state expected vs actual results get asked about half as often.</p>
+<p class="sub">Based on all <b data-draw="kpi" data-source="kpis" data-where="metric=issues_sample" data-field="value" data-fmt="int">—</b> unique issues (<b data-draw="kpi" data-source="kpis" data-where="metric=issues_total" data-field="value" data-fmt="int">—</b> rows before removing duplicates) in the Jira collection (jira.atlassian.com). Baseline models only (TF-IDF, BM25, logistic regression); embedding and LLM steps come next.</p>
+<div class="tiles">
+<div class="tile"><div class="lab">Bug + Suggestion share</div><div class="num" data-draw="kpi" data-source="kpis" data-where="metric=share_bug_suggestion" data-field="value" data-fmt="pct">—</div><div class="note">of all issues (full instance)</div></div>
+<div class="tile"><div class="lab">Filed by staff accounts</div><div class="num" data-draw="kpi" data-source="kpis" data-where="metric=share_staff_reported" data-field="value" data-fmt="pct">—</div><div class="note">upper bound, see section 1</div></div>
+<div class="tile"><div class="lab">Bug vs Suggestion accuracy</div><div class="num" data-draw="kpi" data-source="kpis" data-where="metric=acc_text_project" data-field="value" data-fmt="pct">—</div><div class="note">tested on tickets from 2018 on</div></div>
+<div class="tile"><div class="lab">Duplicate Recall@10</div><div class="num" data-draw="kpi" data-source="kpis" data-where="metric=dup_recall10" data-field="value" data-fmt="pct">—</div><div class="note">same project, full data</div></div>
+<div class="tile"><div class="lab">Bugs with info request</div><div class="num" data-draw="kpi" data-source="kpis" data-where="metric=ask_rate_bug" data-field="value" data-fmt="pct">—</div><div class="note">customer bugs, estimate</div></div>
+<div class="tile"><div class="lab">Reporters who answer</div><div class="num" data-draw="kpi" data-source="kpis" data-where="metric=reply_rate" data-field="value" data-fmt="pct">—</div><div class="note">after a staff question</div></div>
+</div>
+<!-- ===================== 1. DATA ===================== -->
+<h2 id="data">1 · What is in the data</h2>
+<p class="sub">This is Atlassian's public bug and feature tracker, not a helpdesk: nearly everything is a Bug or a Suggestion, and real support requests are rare and stop after 2015. <b data-draw="kpi" data-source="kpis" data-where="metric=share_staff_reported" data-field="value" data-fmt="pct">—</b> of tickets were filed by staff accounts, often turning a private support case into a public bug. The staff detection gets more generous the more data it sees, so read this as an upper bound.</p>
+<div class="grid">
+<div class="card">
+<h3>Issue types by year</h3>
+<p class="cnote">Tickets created per year. Support requests stop after 2015.</p>
+<div class="legend"><span><i class="sw" data-i="0"></i>Bug</span><span><i class="sw" data-i="1"></i>Suggestion</span><span><i class="sw" data-i="2"></i>Support Request</span></div>
+<div class="chart" id="type-year" data-draw="typeYear" data-source="type_by_year"></div>
+</div>
+<div class="card">
+<h3>How tickets end</h3>
+<p class="cnote">Most common resolutions. "Support Request", "Answered" and "Not a bug" on bugs are misfiled support cases.</p>
+<div class="legend"><span><i class="sw" data-i="0"></i>Bug</span><span><i class="sw" data-i="1"></i>Suggestion</span></div>
+<div class="chart tall" id="resolutions" data-draw="resolution" data-source="resolution_by_type"></div>
+</div>
+</div>
+<div class="grid" style="margin-top: var(--cds-gap-md)">
+<div class="card">
+<h3>Custom fields that reveal the type</h3>
+<p class="cnote">Share of tickets of each type where the field is filled. A field at 100% for one type and 0% for the others gives the answer away and must not be used as model input.</p>
+<table id="leak-table" data-source="leak_fields" data-row-key="field">
+<thead><tr><th data-field="field">Field</th><th class="n" data-field="Bug">Bug</th><th class="n" data-field="Suggestion">Suggestion</th><th class="n" data-field="Support Request">Support Request</th></tr></thead>
+<tbody data-draw="leakTable"></tbody>
+</table>
+</div>
+<div class="card">
+<h3>Two more traps in the labels</h3>
+<p class="cnote">Things that make a model look better than it is, or the data noisier than it is.</p>
+<p class="sub" style="margin:0 0 var(--cds-gap-sm)"><b data-draw="kpi" data-source="kpis" data-where="metric=type_banner_share" data-field="value" data-fmt="pct">—</b> of descriptions start with a staff-inserted banner ("This suggestion is for Jira Server… see the corresponding suggestion") that names the type outright. The scripts strip it before training.</p>
+<p class="sub" style="margin:0">Most issue type changes in the history are bulk migrations (Improvement, New Feature, Story → Suggestion). Real reclassifications between Bug, Suggestion and Support Request affect only <b data-draw="kpi" data-source="kpis" data-where="metric=genuine_type_flips" data-field="value" data-fmt="pct2">—</b> of tickets, so the final type is a clean label.</p>
+</div>
+</div>
+<!-- ===================== 2. CLASSIFIER ===================== -->
+<h2 id="classify">2 · Ticket-type classification</h2>
+<p class="sub">Logistic regression on TF-IDF of summary and description, trained on tickets created before 2018 and tested on tickets from 2018 on. Telling bugs from suggestions is easy. Spotting a "bug" that is really a support case is the hard and more useful problem: ROC-AUC only <b data-draw="kpi" data-source="kpis" data-where="metric=auc_support_case" data-field="value" data-fmt="dec">—</b> so far.</p>
+<div class="grid">
+<div class="card">
+<h3>Bug vs Suggestion: accuracy by input</h3>
+<p class="cnote">Test accuracy for each set of inputs. The last bar shows what leaky custom fields would fake.</p>
+<div class="chart" id="cls-variants" data-draw="clsVariants" data-source="classifier_variants"></div>
+</div>
+<div class="card">
+<h3>Words the model relies on</h3>
+<p class="cnote">Strongest terms per class after removing the banner. They read like real bug and feature language.</p>
+<table id="terms" data-source="classifier_top_terms" data-row-key="rank">
+<thead><tr><th class="n" data-field="rank">#</th><th data-field="Bug">Bug</th><th data-field="Suggestion">Suggestion</th></tr></thead>
+<tbody data-draw="terms"></tbody>
+</table>
+</div>
+</div>
+<!-- ===================== 3. DUPLICATES ===================== -->
+<h2 id="duplicates">3 · Duplicate detection</h2>
+<p class="sub">The ground truth is the "Duplicate" links, <b data-draw="kpi" data-source="kpis" data-where="metric=dup_pairs" data-field="value" data-fmt="int">—</b> pairs. For each later ticket, every ticket created before it is ranked by text similarity. On the full data, word matching finds the original in the top 10 for fewer than half of the duplicates. That is the baseline embeddings have to beat.</p>
+<div class="grid">
+<div class="card">
+<h3>Recall@k: original ticket found in the top k</h3>
+<p class="cnote">Higher is better. Restricting candidates to the same project helps, since nearly all duplicates stay inside one project.</p>
+<div class="legend"><span><i class="sw" data-i="0"></i>TF-IDF, all projects</span><span><i class="sw" data-i="1"></i>TF-IDF, same project</span></div>
+<div class="chart" id="dup-recall" data-draw="dupRecall" data-source="dup_recall"></div>
+</div>
+<div class="card">
+<h3>Text similarity by link type</h3>
+<p class="cnote">Cosine similarity (TF-IDF) of linked pairs: dot = median, bar = middle half. Duplicates are often worded differently, which is why embeddings should help. "Reference" pairs are often word-for-word Cloud/Server copies of the same ticket.</p>
+<div class="chart" id="dup-sim" data-draw="dupSim" data-source="dup_similarity"></div>
+</div>
+</div>
+<!-- ===================== 4. MISSING INFO ===================== -->
+<h2 id="missing-info">4 · Missing information and follow-up questions</h2>
+<p class="sub">Staff are the accounts that move other people's tickets through the workflow. Only tickets filed by customers are analysed here. A rule-based labeler sorts staff comments. A manual spot check found about two in three "asks for information" labels correct, so treat levels as estimates and comparisons as reliable.</p>
+<div class="grid">
+<div class="card">
+<h3>First staff reply on customer tickets</h3>
+<p class="cnote">Share of first staff comments by kind of reply.</p>
+<div class="legend"><span><i class="sw" data-i="0"></i>Bug</span><span><i class="sw" data-i="1"></i>Suggestion</span></div>
+<div class="chart tall" id="resp-mix" data-draw="respMix" data-source="first_response_mix"></div>
+</div>
+<div class="card">
+<h3>Info requests on customer bugs by year</h3>
+<p class="cnote">Share of customer bugs where staff asked for information. The drop probably reflects troubleshooting moving to Atlassian's private support portal, so recent public tickets contain little back-and-forth.</p>
+<div class="chart" id="ask-year" data-draw="askYear" data-source="ask_rate_by_year"></div>
+</div>
+</div>
+<div class="grid" style="margin-top: var(--cds-gap-md)">
+<div class="card">
+<h3>What staff ask for</h3>
+<p class="cnote">Share of first info requests that mention each topic; one request can ask for several. For bugs: examples, version, environment and setup. For suggestions: the use case.</p>
+<div class="legend"><span><i class="sw" data-i="0"></i>Bug</span><span><i class="sw" data-i="1"></i>Suggestion</span></div>
+<div class="chart tall" id="ask-topics" data-draw="askTopics" data-source="ask_topics"></div>
+</div>
+<div class="card">
+<h3>Which bug reports get asked about</h3>
+<p class="cnote">Info request rate for customer bugs (2010 on) with vs without each property, measured on the description as originally submitted. * Fields that can be filled in after the question, so cause and effect may be reversed.</p>
+<div class="legend"><span><i class="sw" data-i="0"></i>With the property</span><span><i class="sw" data-i="7"></i>Without</span></div>
+<div class="chart tall" id="lift" data-draw="lift" data-source="feature_lift"></div>
+</div>
+</div>
+<div class="card" style="margin-top: var(--cds-gap-md)">
+<h3>What happens after a question</h3>
+<p class="cnote">Resolution of customer bugs that got a staff comment. When reporters answer, they answer fast (median <b data-draw="kpi" data-source="kpis" data-where="metric=median_reply_days" data-field="value" data-fmt="days">—</b> days). Unanswered questions end as "Timed out", "Cannot Reproduce" or never resolved far more often.</p>
+<table id="after-q" data-source="after_question" data-row-key="group">
+<thead><tr><th data-field="group">Group</th><th class="n" data-field="n">Bugs</th><th class="n" data-field="Fixed">Fixed</th><th class="n" data-field="Timed out">Timed out</th><th class="n" data-field="Cannot Reproduce">Cannot Reproduce</th><th class="n" data-field="(unresolved)">Unresolved</th></tr></thead>
+<tbody data-draw="afterQ"></tbody>
+</table>
+</div>
+<!-- ===================== 5. NEXT ===================== -->
+<h2 id="next">5 · What this means for the three agents</h2>
+<ul class="steps">
+<li><b>Classifier:</b> Bug vs Suggestion is mostly solved by text. The valuable target is "real bug vs support case / not a bug", which needs a fine-tuned model (DeBERTa or ModernBERT on your GPU) and the text as originally submitted.</li>
+<li><b>Duplicates:</b> on the full data, word matching finds the original in the top 10 for fewer than half of the duplicates, and most misses are reworded descriptions. Next: embeddings plus a re-ranker on the full data, with Cloud/Server copies merged.</li>
+<li><b>Missing info:</b> the clearest signal is structure. Reports that state expected vs actual results get about half as many questions; plain steps to reproduce help less. A completeness checker built only on simple features reaches ROC-AUC <b data-draw="kpi" data-source="kpis" data-where="metric=completeness_auc" data-field="value" data-fmt="dec">—</b>. Better labels from a local LLM (which question, answered or not) are the next lever.</li>
+</ul>
+<details>
+<summary>Definitions, method and what is left out</summary>
+<dl>
+<dt>Staff account</dt><dd>An account that changed the status or resolution of a ticket someone else filed. Persons in the dataset are masked IDs.</dd>
+<dt>Info request</dt><dd>A staff comment containing a question or request sentence that asks for a known topic (version, logs, steps, environment…). Comments that redirect to support, close the ticket or point to a duplicate are counted separately. Regex rules; a manual spot check found about two in three of these labels correct.</dd>
+<dt>Time split</dt><dd>Models train on older tickets and are tested on newer ones, as a deployed agent would be used.</dd>
+<dt>Left out</dt><dd>Comment text is not shown anywhere: the dataset masks person fields, but names remain inside comment bodies and signatures. Attachments exist only as changelog events. The banner share is measured on current descriptions; the report-quality features use the text as originally submitted, before later edits (many by staff, most in one bulk edit in April 2017).</dd>
+</dl>
+</details>
+</div>
+<script>
+(function () {
+const pct = d3.format('.1%'), pct2 = d3.format('.2%'), int = d3.format(','), dec = d3.format('.3f'), days = d3.format('.1f');
+const F = { pct, pct2, int, dec, days };
+const num = (v) => (v === null || v === undefined || v === '' ? NaN : Number(v));
+window.JR = { pct, int, num };
+// legend swatches follow the series colors
+const paintSwatches = () => document.querySelectorAll('.jr .sw[data-i]').forEach((s) => {
+const i = +s.dataset.i;
+s.style.background = i < 7 ? dash.colors[i % dash.colors.length] : 'var(--cds-chart-muted)';
+});
+dash.onData(paintSwatches);
+const failLine = (el) => {
+const d = el.ownerDocument.createElement('div'); d.className = 'fail';
+const i = el.ownerDocument.createElement('i'); d.append(i, el.ownerDocument.createTextNode('Failed to load'));
+el.replaceChildren(d);
+};
+const ready = (el, id) => {
+const r = dash.data(id);
+if (r.status === 'ok') { el.classList.remove('dash-skeleton'); return r.data; }
+if (r.status === 'error' || r.status === 'connect' || r.status === 'declined') { el.classList.remove('dash-skeleton'); failLine(el); return null; }
+el.replaceChildren(el.ownerDocument.createTextNode('—'));
+return null;
+};
+// ---- KPI numbers --------------------------------------------------------------------
+dash.draw('kpi', (el) => {
+const rows = ready(el, 'kpis'); if (!rows) return;
+const m = decodeURIComponent((el.dataset.where || '').split('=')[1] || '');
+const row = rows.find((r) => r.metric === m);
+el.textContent = row ? (F[el.dataset.fmt] || String)(num(row.value)) : '—';
+});
+// ---- shared chart helpers -------------------------------------------------------------
+function svgFor(el, h) {
+const w = Math.max(280, el.clientWidth || 600);
+el.replaceChildren();
+const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
+return { svg, w, h };
+}
+function textWidth(svg, strings) {
+const t = svg.append('text').attr('class', 'lbl');
+let m = 0;
+strings.forEach((s) => { t.text(s); m = Math.max(m, t.node().getComputedTextLength()); });
+t.remove();
+return m;
+}
+function tipFor(el) {
+const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+return {
+show(ev, title, lines) {
+tip.selectAll('*').remove();
+tip.append('div').attr('class', 't').text(title);
+lines.forEach(([c, n, v]) => {
+const d = tip.append('div');
+if (c) d.append('span').attr('class', 'sw').style('background', c).style('margin-right', '4px');
+d.append('span').text(n ? `${n}: ${v}` : v);
+});
+tip.style('display', null);
+const [x, y] = d3.pointer(ev, el);
+const tw = tip.node().offsetWidth, ew = el.clientWidth;
+tip.style('left', `${Math.max(0, Math.min(x + 12, ew - tw))}px`).style('top', `${Math.max(0, y - 10)}px`);
+},
+hide() { tip.style('display', 'none'); },
+};
+}
+function cleanAxis(g) { g.attr('font-size', null).attr('font-family', null); g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'); g.selectAll('.tick line').attr('stroke', 'var(--cds-chart-grid)'); }
+// Horizontal grouped bars: rows, label key, series [{key, name, color}], formatter
+function hbars(el, rows, labelKey, series, fmt, opts = {}) {
+const groupH = opts.groupH || (series.length > 1 ? 30 : 24);
+const h = rows.length * groupH + 34;
+const { svg, w } = svgFor(el, h);
+const tip = tipFor(el);
+const lw = Math.min(w * 0.45, textWidth(svg, rows.map((r) => r[labelKey])) + 8);
+const maxv = opts.max || d3.max(rows, (r) => d3.max(series, (s) => num(r[s.key]))) || 1;
+const vw = textWidth(svg, [fmt(maxv)]) + 6;
+const x = d3.scaleLinear([0, maxv], [lw, w - vw - 4]);
+const y = d3.scaleBand(rows.map((r) => r[labelKey]), [4, h - 26]).paddingInner(0.25);
+const ys = d3.scaleBand(series.map((s) => s.key), [0, y.bandwidth()]).padding(0.08);
+svg.append('g').attr('transform', `translate(0,${h - 24})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((w - lw) / 90)), opts.tickFmt || fmt)).call(cleanAxis);
+svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl')
+.attr('x', lw - 8).attr('y', (r) => y(r[labelKey]) + y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r[labelKey]);
+const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r[labelKey])})`);
+g.selectAll('rect').data((r) => series.map((s) => ({ r, s }))).join('rect')
+.attr('x', x(0)).attr('y', (d) => ys(d.s.key)).attr('height', Math.min(ys.bandwidth(), 32)).attr('rx', 2)
+.attr('width', (d) => Math.max(0, x(num(d.r[d.s.key])) - x(0)))
+.attr('fill', (d) => (opts.colorOf ? opts.colorOf(d.r, d.s) : d.s.color));
+if (opts.values !== false) {
+g.selectAll('text.v').data((r) => series.map((s) => ({ r, s }))).join('text').attr('class', 'v')
+.attr('x', (d) => x(num(d.r[d.s.key])) + 4).attr('y', (d) => ys(d.s.key) + Math.min(ys.bandwidth(), 32) / 2).attr('dy', '0.32em')
+.text((d) => fmt(num(d.r[d.s.key])));
+}
+g.append('rect').attr('x', 0).attr('width', w).attr('height', y.bandwidth()).attr('fill', 'transparent')
+.on('mousemove', (ev, r) => tip.show(ev, r[labelKey], series.map((s) => [series.length > 1 ? s.color : null, series.length > 1 ? s.name : '', fmt(num(r[s.key]))])))
+.on('mouseleave', () => tip.hide());
+}
+// Line chart: rows, x key (numeric), series [{key, name, color}] or long format via opts.long
+function lines(el, seriesData, fmtY, opts = {}) {
+const h = 240;
+const { svg, w } = svgFor(el, h);
+const tip = tipFor(el);
+const all = seriesData.flatMap((s) => s.points);
+const xs = [...new Set(all.map((p) => p.x))].sort((a, b) => a - b);
+const ymax = opts.ymax || d3.max(all, (p) => p.y) || 1;
+const yl = textWidth(svg, [fmtY(ymax)]) + 10;
+const x = d3.scaleLinear(d3.extent(xs), [yl, w - 12]);
+const y = d3.scaleLinear([0, ymax], [h - 26, 10]).nice();
+svg.append('g').attr('transform', `translate(${yl},0)`).call(d3.axisLeft(y).ticks(5, opts.yTick || fmtY).tickSize(-(w - yl - 12))).call(cleanAxis).call((g) => g.select('.domain').remove());
+const xt = opts.xTicks || Math.max(2, Math.min(xs.length, Math.floor((w - yl) / 60)));
+svg.append('g').attr('transform', `translate(0,${h - 26})`).call(d3.axisBottom(x).ticks(xt, opts.xFmt || 'd')).call(cleanAxis);
+const line = d3.line().x((p) => x(p.x)).y((p) => y(p.y));
+seriesData.forEach((s) => {
+svg.append('path').datum(s.points).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', line);
+if (opts.dots) svg.append('g').selectAll('circle').data(s.points).join('circle').attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', 3).attr('fill', s.color);
+});
+const rule = svg.append('line').attr('stroke', 'var(--cds-chart-reference)').attr('y1', 10).attr('y2', h - 26).style('display', 'none');
+svg.append('rect').attr('x', yl).attr('y', 0).attr('width', w - yl - 12).attr('height', h - 26).attr('fill', 'transparent')
+.on('mousemove', (ev) => {
+const [mx] = d3.pointer(ev);
+const xv = xs[d3.minIndex(xs, (v) => Math.abs(x(v) - mx))];
+rule.attr('x1', x(xv)).attr('x2', x(xv)).style('display', null);
+tip.show(ev, (opts.xLabel || String)(xv), seriesData.map((s) => {
+const p = s.points.find((q) => q.x === xv);
+return [seriesData.length > 1 ? s.color : null, seriesData.length > 1 ? s.name : '', p ? fmtY(p.y) : '–'];
+}));
+})
+.on('mouseleave', () => { tip.hide(); rule.style('display', 'none'); });
+}
+const C = (i) => dash.colors[i % dash.colors.length];
+// ---- 1. data ----------------------------------------------------------------------------
+dash.draw('typeYear', (el) => {
+const rows = ready(el, 'type_by_year'); if (!rows) return;
+const keys = ['Bug', 'Suggestion', 'Support Request'];
+lines(el, keys.map((k, i) => ({ name: k, color: C(i), points: rows.map((r) => ({ x: num(r.year), y: num(r[k]) })) })), int);
+});
+dash.draw('resolution', (el) => {
+const rows = ready(el, 'resolution_by_type'); if (!rows) return;
+hbars(el, rows, 'resolution', [{ key: 'Bug', name: 'Bug', color: C(0) }, { key: 'Suggestion', name: 'Suggestion', color: C(1) }], int, { groupH: 26, values: false });
+});
+dash.draw('leakTable', (tb) => {
+const r = dash.data('leak_fields');
+if (r.status !== 'ok') { tb.replaceChildren(); return; }
+d3.select(tb).selectAll('tr').data(r.data).join('tr').call((tr) => {
+tr.selectAll('td').data((d) => [d.field, d.Bug, d.Suggestion, d['Support Request']]).join('td')
+.attr('class', (d, i) => (i ? 'n' : null))
+.style('color', (d, i) => (i && num(d) >= 0.99 ? 'var(--color-bad)' : null))
+.text((d, i) => (i ? pct(num(d)) : d));
+});
+});
+// ---- 2. classifier -------------------------------------------------------------------------
+dash.draw('clsVariants', (el) => {
+const rows = ready(el, 'classifier_variants'); if (!rows) return;
+hbars(el, rows, 'variant', [{ key: 'accuracy', name: 'Accuracy', color: C(0) }], pct, {
+max: 1, tickFmt: '.0%',
+colorOf: (r) => (/leaky/.test(r.variant) ? 'var(--cds-chart-status-critical)' : (r.variant === 'Summary + description + project' ? C(0) : 'var(--cds-chart-muted)')),
+});
+});
+dash.draw('terms', (tb) => {
+const r = dash.data('classifier_top_terms');
+if (r.status !== 'ok') { tb.replaceChildren(); return; }
+d3.select(tb).selectAll('tr').data(r.data).join('tr').call((tr) => {
+tr.selectAll('td').data((d) => [d.rank, d.Bug, d.Suggestion]).join('td').attr('class', (d, i) => (i ? null : 'n')).text((d) => d);
+});
+});
+// ---- 3. duplicates -------------------------------------------------------------------------
+dash.draw('dupRecall', (el) => {
+const rows = ready(el, 'dup_recall'); if (!rows) return;
+const methods = ['TF-IDF, all projects', 'TF-IDF, same project', 'BM25, all projects'];
+lines(el, methods.map((m, i) => ({ name: m, color: C(i), points: rows.filter((r) => r.method === m).map((r) => ({ x: num(r.k), y: num(r.recall) })) })).filter((s) => s.points.length),
+pct, { ymax: 1, yTick: '.0%', dots: true, xLabel: (k) => `Top ${k}`, xFmt: (k) => `Top ${k}`, xTicks: 4 });
+});
+dash.draw('dupSim', (el) => {
+const rows = ready(el, 'dup_similarity'); if (!rows) return;
+const h = rows.length * 34 + 34;
+const { svg, w } = svgFor(el, h);
+const tip = tipFor(el);
+const lw = textWidth(svg, rows.map((r) => r.link_type)) + 10;
+const x = d3.scaleLinear([0, 1], [lw, w - 12]);
+const y = d3.scaleBand(rows.map((r) => r.link_type), [4, h - 26]).padding(0.35);
+svg.append('g').attr('transform', `translate(0,${h - 24})`).call(d3.axisBottom(x).ticks(5, '.1f')).call(cleanAxis);
+const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.link_type)})`);
+g.append('text').attr('class', 'lbl').attr('x', lw - 8).attr('y', y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.link_type);
+g.append('rect').attr('x', (r) => x(num(r.p25))).attr('width', (r) => Math.max(2, x(num(r.p75)) - x(num(r.p25)))).attr('y', 0).attr('height', y.bandwidth()).attr('rx', 3)
+.attr('fill', (r) => (r.link_type === 'Duplicate' ? C(0) : 'var(--cds-chart-muted)')).attr('opacity', 0.45);
+g.append('circle').attr('cx', (r) => x(num(r.median))).attr('cy', y.bandwidth() / 2).attr('r', 5).attr('fill', (r) => (r.link_type === 'Duplicate' ? C(0) : 'var(--color-fg-muted)'));
+g.append('rect').attr('width', w).attr('height', y.bandwidth()).attr('fill', 'transparent')
+.on('mousemove', (ev, r) => tip.show(ev, `${r.link_type} (${int(num(r.n))} pairs)`, [[null, 'Median', dec(num(r.median))], [null, 'Middle half', `${dec(num(r.p25))} – ${dec(num(r.p75))}`]]))
+.on('mouseleave', () => tip.hide());
+});
+// ---- 4. missing info -------------------------------------------------------------------------
+const BS = () => [{ key: 'Bug', name: 'Bug', color: C(0) }, { key: 'Suggestion', name: 'Suggestion', color: C(1) }];
+dash.draw('respMix', (el) => { const rows = ready(el, 'first_response_mix'); if (rows) hbars(el, rows, 'response', BS(), pct, { tickFmt: '.0%' }); });
+dash.draw('askTopics', (el) => { const rows = ready(el, 'ask_topics'); if (rows) hbars(el, rows, 'topic', BS(), pct, { tickFmt: '.0%' }); });
+dash.draw('askYear', (el) => {
+const rows = ready(el, 'ask_rate_by_year'); if (!rows) return;
+lines(el, [{ name: 'Info request rate', color: C(0), points: rows.map((r) => ({ x: num(r.year), y: num(r.ask_rate) })) }], pct, { yTick: '.0%', dots: true });
+});
+dash.draw('lift', (el) => {
+const rows = ready(el, 'feature_lift'); if (!rows) return;
+const h = rows.length * 30 + 34;
+const { svg, w } = svgFor(el, h);
+const tip = tipFor(el);
+const lw = Math.min(w * 0.45, textWidth(svg, rows.map((r) => r.feature)) + 10);
+const maxv = d3.max(rows, (r) => Math.max(num(r.with), num(r.without)));
+const x = d3.scaleLinear([0, maxv * 1.1], [lw, w - 12]);
+const y = d3.scaleBand(rows.map((r) => r.feature), [4, h - 26]).padding(0.3);
+svg.append('g').attr('transform', `translate(0,${h - 24})`).call(d3.axisBottom(x).ticks(5, '.0%')).call(cleanAxis);
+const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.feature) + y.bandwidth() / 2})`);
+g.append('text').attr('class', 'lbl').attr('x', lw - 8).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.feature);
+g.append('line').attr('x1', (r) => x(num(r.with))).attr('x2', (r) => x(num(r.without))).attr('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 3);
+g.append('circle').attr('cx', (r) => x(num(r.without))).attr('r', 5).attr('fill', 'var(--cds-chart-muted)');
+g.append('circle').attr('cx', (r) => x(num(r.with))).attr('r', 5).attr('fill', C(0));
+g.append('rect').attr('y', -y.bandwidth() / 2).attr('width', w).attr('height', y.bandwidth()).attr('fill', 'transparent')
+.on('mousemove', (ev, r) => tip.show(ev, r.feature, [[C(0), 'With', pct(num(r.with))], ['var(--cds-chart-muted)', 'Without', pct(num(r.without))], [null, 'Bugs with it', pct(num(r.share_with))]]))
+.on('mouseleave', () => tip.hide());
+});
+dash.draw('afterQ', (tb) => {
+const r = dash.data('after_question');
+if (r.status !== 'ok') { tb.replaceChildren(); return; }
+const cols = ['group', 'n', 'Fixed', 'Timed out', 'Cannot Reproduce', '(unresolved)'];
+d3.select(tb).selectAll('tr').data(r.data).join('tr').call((tr) => {
+tr.selectAll('td').data((d) => cols.map((c) => [c, d[c]])).join('td').attr('class', ([c]) => (c === 'group' ? null : 'n'))
+.text(([c, v]) => (c === 'group' ? v : c === 'n' ? int(num(v)) : pct(num(v))));
+});
+});
+})();
+</script>

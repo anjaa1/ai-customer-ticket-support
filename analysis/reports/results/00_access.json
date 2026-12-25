@@ -1,0 +1,171 @@
+{
+ "id": "00_access",
+ "title": "Datenzugang und Export",
+ "crisp": "Collect Initial Data",
+ "bezug": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7"
+ ],
+ "frage": "Sind alle Daten der Instanz Jira vollständig und ohne Feldverlust in Parquet angekommen?",
+ "metrics": [
+  {
+   "key": "issues",
+   "label": "Issues",
+   "value": 274545,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "changelog_items",
+   "label": "Änderungseinträge",
+   "value": 5693081,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "comments",
+   "label": "Kommentare",
+   "value": 779104,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "issuelinks",
+   "label": "Link-Einträge",
+   "value": 202381,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "export_min",
+   "label": "Laufzeit Export",
+   "value": 5.2,
+   "unit": "min",
+   "note": ""
+  },
+  {
+   "key": "mongo_gb",
+   "label": "Größe Collection in MongoDB (unkomprimiert)",
+   "value": 7.6,
+   "unit": "GB",
+   "note": "db.Jira.stats().size"
+  },
+  {
+   "key": "parquet_mb",
+   "label": "Größe aller Parquet-Dateien",
+   "value": 1144,
+   "unit": "MB",
+   "note": ""
+  }
+ ],
+ "charts": [],
+ "tables": [
+  {
+   "id": "00_access_checksum",
+   "title": "Prüfsummen MongoDB ↔ Parquet",
+   "caption": "",
+   "columns": [
+    "tabelle",
+    "mongodb",
+    "parquet",
+    "gleich"
+   ],
+   "rows": [
+    [
+     "issues",
+     274545,
+     274545,
+     true
+    ],
+    [
+     "changelog_items",
+     5693081,
+     5693081,
+     true
+    ],
+    [
+     "comments",
+     779104,
+     779104,
+     true
+    ],
+    [
+     "issuelinks",
+     202381,
+     202381,
+     true
+    ],
+    [
+     "issues_raw (Original-JSON)",
+     274545,
+     274545,
+     true
+    ]
+   ],
+   "n_total": 5
+  },
+  {
+   "id": "00_access_files",
+   "title": "Parquet-Dateien",
+   "caption": "",
+   "columns": [
+    "datei",
+    "MB"
+   ],
+   "rows": [
+    [
+     "changelog_items.parquet",
+     225.8
+    ],
+    [
+     "comments.parquet",
+     119.4
+    ],
+    [
+     "issuelinks.parquet",
+     2.6
+    ],
+    [
+     "issues_core.parquet",
+     95.0
+    ],
+    [
+     "issues_fields.parquet",
+     128.8
+    ],
+    [
+     "issues_initial_state.parquet",
+     2.1
+    ],
+    [
+     "issues_raw.parquet",
+     570.1
+    ]
+   ],
+   "n_total": 7
+  }
+ ],
+ "befunde": [
+  {
+   "text": "Prüfsummen stimmen überein: Issues, Änderungen, Kommentare und Links sind vollständig exportiert.",
+   "klassen": [
+    "P1",
+    "P4"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Wiederhergestellt wurde nur die Collection `Jira` (7,6 GB statt ~60 GB für alle 16 Instanzen). Die Parquet-Dateien sind 1.144 MB groß und lassen sich ohne MongoDB lesen.",
+   "klassen": [
+    "P6"
+   ],
+   "art": "Fakt"
+  }
+ ],
+ "extra": {}
+}

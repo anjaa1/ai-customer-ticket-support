@@ -1,0 +1,9 @@
+feature,with,without,share_with
+Expected vs actual result,0.082,0.163,0.069
+Steps to reproduce,0.13,0.162,0.146
+Code / noformat block,0.156,0.158,0.1
+Screenshot referenced,0.162,0.157,0.109
+Contains a URL,0.132,0.165,0.223
+Stack trace,0.179,0.157,0.035
+Environment field filled*,0.196,0.145,0.249
+Affects Version filled*,0.194,0.127,0.457

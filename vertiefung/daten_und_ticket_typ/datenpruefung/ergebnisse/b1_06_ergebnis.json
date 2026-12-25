@@ -1,0 +1,26 @@
+{
+ "pandas": "3.0.6",
+ "dtype": "str",
+ "desc": {
+  "tickets": 121100,
+  "abweichend": 1161,
+  "mit_nbsp": 19648,
+  "abweichend_und_nbsp": 1160,
+  "beispiele": [
+   "SRCTREEWIN-13671",
+   "SRCTREEWIN-13513",
+   "SRCTREEWIN-13331"
+  ]
+ },
+ "title": {
+  "tickets": 121100,
+  "abweichend": 0,
+  "mit_nbsp": 72,
+  "abweichend_und_nbsp": 0,
+  "beispiele": []
+ },
+ "D2_beschreibungen": {
+  "n": 38553,
+  "abweichend": 355
+ }
+}

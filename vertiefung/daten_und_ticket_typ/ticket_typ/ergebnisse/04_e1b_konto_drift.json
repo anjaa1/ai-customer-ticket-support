@@ -1,0 +1,275 @@
+{
+ "daten": "eigener Export 29.11.2026 (Standard-Import, Zeilenreihenfolge ≠ Original-Spike, Stichprobe daher anders als im Spike)",
+ "train_n": {
+  "2015-2019": 20780,
+  "2018-2019": 6578
+ },
+ "kein_bug_%": {
+  "train 2015-2019": 22.8,
+  "train 2018-2019": 12.9,
+  "cal": 7.8,
+  "test": 8.0
+ },
+ "kein_bug_%_test_nach_herkunft": {
+  "Kunde": 10.8,
+  "Bearbeiter": 7.0
+ },
+ "R immer echter Bug": {
+  "test": {
+   "macro_f1": 0.479,
+   "accuracy": 0.92,
+   "fehlerkosten_je_100": 8.0,
+   "ece": 0.0796,
+   "positiv": "kein Bug",
+   "auroc": 0.5,
+   "top10_praezision_%": 8.8,
+   "top10_recall_%": 11.0,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.479,
+   "accuracy": 0.918,
+   "fehlerkosten_je_100": 8.2,
+   "ece": 0.082
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.471,
+   "accuracy": 0.892,
+   "fehlerkosten_je_100": 10.8,
+   "ece": 0.1083,
+   "positiv": "kein Bug",
+   "auroc": 0.5,
+   "top10_praezision_%": 17.9,
+   "top10_recall_%": 16.7,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.482,
+   "accuracy": 0.93,
+   "fehlerkosten_je_100": 7.0,
+   "ece": 0.0704,
+   "positiv": "kein Bug",
+   "auroc": 0.5,
+   "top10_praezision_%": 5.7,
+   "top10_recall_%": 8.2,
+   "basisrate_%": 7.0
+  }
+ },
+ "K1 Basis": {
+  "test": {
+   "macro_f1": 0.489,
+   "accuracy": 0.918,
+   "fehlerkosten_je_100": 8.2,
+   "ece": 0.0342,
+   "positiv": "kein Bug",
+   "auroc": 0.612,
+   "top10_praezision_%": 16.7,
+   "top10_recall_%": 20.9,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.49,
+   "accuracy": 0.916,
+   "fehlerkosten_je_100": 8.4,
+   "ece": 0.0323
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.499,
+   "accuracy": 0.884,
+   "fehlerkosten_je_100": 11.6,
+   "ece": 0.0451,
+   "positiv": "kein Bug",
+   "auroc": 0.615,
+   "top10_praezision_%": 21.4,
+   "top10_recall_%": 20.0,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.0307,
+   "positiv": "kein Bug",
+   "auroc": 0.599,
+   "top10_praezision_%": 16.1,
+   "top10_recall_%": 23.0,
+   "basisrate_%": 7.0
+  }
+ },
+ "K1 + Konto": {
+  "test": {
+   "macro_f1": 0.519,
+   "accuracy": 0.92,
+   "fehlerkosten_je_100": 8.0,
+   "ece": 0.0289,
+   "positiv": "kein Bug",
+   "auroc": 0.615,
+   "top10_praezision_%": 16.7,
+   "top10_recall_%": 20.9,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.512,
+   "accuracy": 0.917,
+   "fehlerkosten_je_100": 8.3,
+   "ece": 0.0282
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.576,
+   "accuracy": 0.892,
+   "fehlerkosten_je_100": 10.8,
+   "ece": 0.0443,
+   "positiv": "kein Bug",
+   "auroc": 0.62,
+   "top10_praezision_%": 17.9,
+   "top10_recall_%": 16.7,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.0263,
+   "positiv": "kein Bug",
+   "auroc": 0.594,
+   "top10_praezision_%": 14.9,
+   "top10_recall_%": 21.3,
+   "basisrate_%": 7.0
+  }
+ },
+ "K1 + Konto (Leck)": {
+  "test": {
+   "macro_f1": 0.518,
+   "accuracy": 0.919,
+   "fehlerkosten_je_100": 8.1,
+   "ece": 0.0298,
+   "positiv": "kein Bug",
+   "auroc": 0.626,
+   "top10_praezision_%": 16.7,
+   "top10_recall_%": 20.9,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.511,
+   "accuracy": 0.916,
+   "fehlerkosten_je_100": 8.4,
+   "ece": 0.0277
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.572,
+   "accuracy": 0.888,
+   "fehlerkosten_je_100": 11.2,
+   "ece": 0.0502,
+   "positiv": "kein Bug",
+   "auroc": 0.656,
+   "top10_praezision_%": 25.0,
+   "top10_recall_%": 23.3,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.481,
+   "accuracy": 0.928,
+   "fehlerkosten_je_100": 7.2,
+   "ece": 0.029,
+   "positiv": "kein Bug",
+   "auroc": 0.596,
+   "top10_praezision_%": 14.9,
+   "top10_recall_%": 21.3,
+   "basisrate_%": 7.0
+  }
+ },
+ "K1 jung": {
+  "test": {
+   "macro_f1": 0.479,
+   "accuracy": 0.92,
+   "fehlerkosten_je_100": 8.0,
+   "ece": 0.0117,
+   "positiv": "kein Bug",
+   "auroc": 0.667,
+   "top10_praezision_%": 15.8,
+   "top10_recall_%": 19.8,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.479,
+   "accuracy": 0.918,
+   "fehlerkosten_je_100": 8.2,
+   "ece": 0.0147
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.471,
+   "accuracy": 0.892,
+   "fehlerkosten_je_100": 10.8,
+   "ece": 0.0355,
+   "positiv": "kein Bug",
+   "auroc": 0.745,
+   "top10_praezision_%": 35.7,
+   "top10_recall_%": 33.3,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.482,
+   "accuracy": 0.93,
+   "fehlerkosten_je_100": 7.0,
+   "ece": 0.0095,
+   "positiv": "kein Bug",
+   "auroc": 0.627,
+   "top10_praezision_%": 9.2,
+   "top10_recall_%": 13.1,
+   "basisrate_%": 7.0
+  }
+ },
+ "K1 jung + Konto": {
+  "test": {
+   "macro_f1": 0.49,
+   "accuracy": 0.921,
+   "fehlerkosten_je_100": 7.9,
+   "ece": 0.0124,
+   "positiv": "kein Bug",
+   "auroc": 0.668,
+   "top10_praezision_%": 17.5,
+   "top10_recall_%": 22.0,
+   "basisrate_%": 8.0
+  },
+  "stichprobe": {
+   "macro_f1": 0.479,
+   "accuracy": 0.918,
+   "fehlerkosten_je_100": 8.2,
+   "ece": 0.0138
+  },
+  "gruppe Kunde": {
+   "n": 277,
+   "macro_f1": 0.505,
+   "accuracy": 0.895,
+   "fehlerkosten_je_100": 10.5,
+   "ece": 0.0413,
+   "positiv": "kein Bug",
+   "auroc": 0.75,
+   "top10_praezision_%": 28.6,
+   "top10_recall_%": 26.7,
+   "basisrate_%": 10.8
+  },
+  "gruppe Bearbeiter": {
+   "n": 866,
+   "macro_f1": 0.482,
+   "accuracy": 0.93,
+   "fehlerkosten_je_100": 7.0,
+   "ece": 0.0144,
+   "positiv": "kein Bug",
+   "auroc": 0.625,
+   "top10_praezision_%": 10.3,
+   "top10_recall_%": 14.8,
+   "basisrate_%": 7.0
+  }
+ }
+}

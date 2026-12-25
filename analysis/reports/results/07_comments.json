@@ -1,0 +1,329 @@
+{
+ "id": "07_comments",
+ "title": "Kommentare und Interaktion",
+ "crisp": "Explore Data",
+ "bezug": [
+  "P4",
+  "P5",
+  "P6"
+ ],
+ "frage": "Wie viel Interaktion braucht ein Ticket, und wie oft fehlen Informationen?",
+ "metrics": [
+  {
+   "key": "n_comments",
+   "label": "Kommentare gesamt",
+   "value": 779083,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "with_comment",
+   "label": "Issues mit mindestens einem Kommentar",
+   "value": 75.4,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "median_comments",
+   "label": "Median Kommentare je Issue (mit Kommentar)",
+   "value": 2.0,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "p90_comments",
+   "label": "90. Perzentil Kommentare je Issue",
+   "value": 5.0,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "export_vs_field",
+   "label": "Abweichung Kommentarzahl Tabelle vs. Feld n_comments",
+   "value": 0,
+   "unit": "Issues",
+   "note": "Prüfung des Exports"
+  },
+  {
+   "key": "participants",
+   "label": "Median verschiedene Kommentierende je Issue (mit Kommentar)",
+   "value": 1.0,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "key": "share_reporter",
+   "label": "Kommentare vom Reporter selbst",
+   "value": 11.2,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "questions",
+   "label": "Issues mit Rückfrage an den Reporter (Heuristik)",
+   "value": 18.4,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "answered",
+   "label": "davon mit späterer Antwort des Reporters",
+   "value": 30.9,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "gap_median",
+   "label": "Median Abstand zwischen Kommentaren",
+   "value": 138.1,
+   "unit": "h",
+   "note": ""
+  },
+  {
+   "key": "first_comment",
+   "label": "Median Zeit bis zum ersten Kommentar",
+   "value": 319.6,
+   "unit": "h",
+   "note": ""
+  }
+ ],
+ "charts": [
+  {
+   "id": "07_comments_dist",
+   "title": "Kommentare je Issue nach Typ",
+   "kind": "bar",
+   "x": [
+    "0",
+    "1",
+    "2",
+    "3–4",
+    "5–9",
+    "10–19",
+    "20–49",
+    "≥ 50"
+   ],
+   "series": [
+    {
+     "name": "Suggestion",
+     "y": [
+      24.4,
+      39.5,
+      14.0,
+      10.7,
+      6.5,
+      2.7,
+      1.5,
+      0.8
+     ]
+    },
+    {
+     "name": "Bug",
+     "y": [
+      25.0,
+      32.5,
+      15.4,
+      13.6,
+      9.1,
+      3.1,
+      1.1,
+      0.2
+     ]
+    },
+    {
+     "name": "Support Request",
+     "y": [
+      3.1,
+      43.9,
+      18.7,
+      19.5,
+      11.7,
+      2.8,
+      0.2,
+      0.0
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "",
+   "ylabel": "Anteil Issues in %"
+  },
+  {
+   "id": "07_comments_questions_type",
+   "title": "Issues mit Rückfrage je Typ",
+   "kind": "bar",
+   "x": [
+    "Suggestion",
+    "Bug",
+    "Support Request"
+   ],
+   "series": [
+    {
+     "name": "Anteil (%)",
+     "y": [
+      15.0,
+      21.4,
+      58.0
+     ]
+    }
+   ],
+   "caption": "Rückfrage = Kommentar einer anderen Person mit Frage oder Bitte um Informationen.",
+   "xlabel": "",
+   "ylabel": "Anteil in %"
+  },
+  {
+   "id": "07_comments_year",
+   "title": "Kommentare je Jahr",
+   "kind": "bar",
+   "x": [
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "series": [
+    {
+     "name": "Kommentare",
+     "y": [
+      14170,
+      14084,
+      18095,
+      22171,
+      26780,
+      27392,
+      32092,
+      45947,
+      79180,
+      73891,
+      71283,
+      71134,
+      52539,
+      52186,
+      57596,
+      46634,
+      59010,
+      1766
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "",
+   "ylabel": "Kommentare"
+  }
+ ],
+ "tables": [
+  {
+   "id": "07_comments_by_res",
+   "title": "Kommentare je Lösung",
+   "caption": "",
+   "columns": [
+    "resolution",
+    "issues",
+    "mittel",
+    "median"
+   ],
+   "rows": [
+    [
+     "Fixed",
+     76250,
+     3.7,
+     1.0
+    ],
+    [
+     "Won't Fix",
+     38317,
+     2.1,
+     1.0
+    ],
+    [
+     "Duplicate",
+     24714,
+     1.8,
+     1.0
+    ],
+    [
+     "Timed out",
+     15400,
+     1.6,
+     1.0
+    ],
+    [
+     "Won't Do",
+     12612,
+     2.1,
+     1.0
+    ],
+    [
+     "Answered",
+     11244,
+     2.8,
+     2.0
+    ],
+    [
+     "Obsolete",
+     10561,
+     2.2,
+     1.0
+    ],
+    [
+     "Invalid",
+     5293,
+     1.9,
+     1.0
+    ],
+    [
+     "Support Request",
+     4553,
+     2.0,
+     1.0
+    ],
+    [
+     "Cannot Reproduce",
+     3641,
+     2.5,
+     2.0
+    ]
+   ],
+   "n_total": 10
+  }
+ ],
+ "befunde": [
+  {
+   "text": "75 % der Issues haben Kommentare (Median 2). Bei 18,4 % der Issues fragt jemand beim Reporter nach; 31 % davon beantwortet der Reporter. Unvollständige Tickets sind ein messbarer Aufwandstreiber.",
+   "klassen": [
+    "P4"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Kommentare entstehen nach der Erstellung. Als Eingabe für Klassifikation und Routing sind sie Leakage; als Messgröße für Aufwand und Interaktion sind sie nutzbar.",
+   "klassen": [
+    "P4",
+    "P5"
+   ],
+   "art": "Bewertung"
+  },
+  {
+   "text": "11 % der Kommentare stammen vom Reporter. Viele Kommentare in Suggestions sind Kundenstimmen („+1“), keine Bearbeitung. Die Kommentaranzahl ist daher kein reines Aufwandsmaß.",
+   "klassen": [
+    "P4",
+    "P7"
+   ],
+   "art": "Bewertung"
+  }
+ ],
+ "extra": {}
+}

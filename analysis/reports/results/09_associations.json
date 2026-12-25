@@ -1,0 +1,594 @@
+{
+ "id": "09_associations",
+ "title": "Zusammenhänge Merkmale ↔ Zielvariablen",
+ "crisp": "Explore Data",
+ "bezug": [
+  "P1",
+  "P2",
+  "P3",
+  "P5"
+ ],
+ "frage": "Welche Merkmale hängen mit welcher Zielvariable zusammen, und welche Merkmale sind Leakage?",
+ "metrics": [
+  {
+   "key": "maxv_Issue-Typ",
+   "label": "Max. Cramér's V eines Strukturmerkmals: Issue-Typ",
+   "value": 0.616,
+   "unit": "",
+   "note": "Schwellwert geeignet: ≥ 0,1"
+  },
+  {
+   "key": "maxv_Bug-Priorität",
+   "label": "Max. Cramér's V eines Strukturmerkmals: Bug-Priorität",
+   "value": 0.198,
+   "unit": "",
+   "note": "Schwellwert geeignet: ≥ 0,1"
+  },
+  {
+   "key": "maxv_Produktfamilie (Top 10)",
+   "label": "Max. Cramér's V eines Strukturmerkmals: Produktfamilie (Top 10)",
+   "value": 0.296,
+   "unit": "",
+   "note": "Schwellwert geeignet: ≥ 0,1"
+  },
+  {
+   "key": "maxv_Komponente Jira (Top 20)",
+   "label": "Max. Cramér's V eines Strukturmerkmals: Komponente Jira (Top 20)",
+   "value": 0.559,
+   "unit": "",
+   "note": "Schwellwert geeignet: ≥ 0,1"
+  },
+  {
+   "key": "maxv_Ohne Entwicklungsarbeit gelöst",
+   "label": "Max. Cramér's V eines Strukturmerkmals: Ohne Entwicklungsarbeit gelöst",
+   "value": 0.311,
+   "unit": "",
+   "note": "Schwellwert geeignet: ≥ 0,1"
+  },
+  {
+   "key": "maxv_Bug: Symptom Severity",
+   "label": "Max. Cramér's V eines Strukturmerkmals: Bug: Symptom Severity",
+   "value": 0.206,
+   "unit": "",
+   "note": "Schwellwert geeignet: ≥ 0,1"
+  },
+  {
+   "key": "kw_H",
+   "label": "Kruskal-Wallis: Beschreibungslänge × Bug-Priorität (H)",
+   "value": 1659.1,
+   "unit": "",
+   "note": "p = 0.0e+00"
+  },
+  {
+   "key": "sev_fill",
+   "label": "Bugs mit Symptom Severity",
+   "value": 42.1,
+   "unit": "%",
+   "note": ""
+  },
+  {
+   "key": "sev_prio_v",
+   "label": "Cramér's V Symptom Severity × Priorität",
+   "value": 0.321,
+   "unit": "",
+   "note": ""
+  }
+ ],
+ "charts": [
+  {
+   "id": "09_associations_heat",
+   "title": "Cramér's V: Merkmal × Zielvariable",
+   "kind": "heatmap",
+   "x": [
+    "Bug-Priorität",
+    "Bug: Symptom Severity",
+    "Issue-Typ",
+    "Komponente Jira (Top 20)",
+    "Ohne Entwicklungsarbeit gelöst",
+    "Produktfamilie (Top 10)"
+   ],
+   "series": [
+    {
+     "name": "Cramér's V",
+     "y": [
+      "Produktfamilie",
+      "Issue-Typ (Anfang)",
+      "Länge Titel (Quintil)",
+      "Länge Beschreibung (Quintil)",
+      "Code-Block",
+      "Stacktrace/Exception",
+      "environment gefüllt",
+      "Version angegeben",
+      "Erstelljahr",
+      "Wochentag",
+      "Reporter-Aktivität",
+      "Lösung",
+      "Statuskategorie",
+      "Kommentare (Klasse)",
+      "Votes (Klasse)",
+      "Assignee gesetzt",
+      "Fix-Version gesetzt"
+     ],
+     "z": [
+      [
+       0.152,
+       0.2,
+       0.154,
+       null,
+       0.229,
+       null
+      ],
+      [
+       0.024,
+       0.016,
+       null,
+       0.205,
+       0.311,
+       0.228
+      ],
+      [
+       0.081,
+       0.059,
+       0.096,
+       0.058,
+       0.029,
+       0.083
+      ],
+      [
+       0.078,
+       0.075,
+       0.118,
+       0.122,
+       0.19,
+       0.164
+      ],
+      [
+       0.044,
+       0.067,
+       0.211,
+       0.136,
+       0.066,
+       0.106
+      ],
+      [
+       0.095,
+       0.105,
+       0.211,
+       0.202,
+       0.091,
+       0.103
+      ],
+      [
+       0.13,
+       0.186,
+       0.163,
+       0.238,
+       0.014,
+       0.296
+      ],
+      [
+       0.014,
+       0.206,
+       0.616,
+       0.559,
+       0.139,
+       0.279
+      ],
+      [
+       0.198,
+       0.206,
+       0.094,
+       0.153,
+       0.179,
+       0.192
+      ],
+      [
+       0.025,
+       0.024,
+       0.011,
+       0.02,
+       0.033,
+       0.046
+      ],
+      [
+       0.081,
+       0.138,
+       0.1,
+       0.134,
+       0.114,
+       0.241
+      ],
+      [
+       0.185,
+       0.093,
+       0.424,
+       0.129,
+       1.0,
+       0.201
+      ],
+      [
+       0.121,
+       0.072,
+       0.106,
+       0.117,
+       0.009,
+       0.143
+      ],
+      [
+       0.123,
+       0.08,
+       0.061,
+       0.106,
+       0.246,
+       0.099
+      ],
+      [
+       0.072,
+       0.057,
+       0.126,
+       0.158,
+       0.172,
+       0.118
+      ],
+      [
+       0.144,
+       0.033,
+       0.195,
+       0.542,
+       0.422,
+       0.194
+      ],
+      [
+       0.117,
+       0.131,
+       0.165,
+       0.393,
+       0.524,
+       0.365
+      ]
+     ]
+    }
+   ],
+   "caption": "0 = kein Zusammenhang, 1 = vollständig. Untere sieben Zeilen entstehen erst nach dem Eingang (Leakage).",
+   "xlabel": "",
+   "ylabel": "",
+   "height": 620
+  },
+  {
+   "id": "09_associations_len_prio",
+   "title": "Median Länge der Beschreibung je Bug-Priorität",
+   "kind": "bar",
+   "x": [
+    "High",
+    "Highest",
+    "Low",
+    "Medium"
+   ],
+   "series": [
+    {
+     "name": "Median Zeichen",
+     "y": [
+      569.0,
+      472.0,
+      571.0,
+      418.0
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "",
+   "ylabel": "Zeichen"
+  },
+  {
+   "id": "09_associations_sev_prio",
+   "title": "Symptom Severity × Priorität (Bugs)",
+   "kind": "heatmap",
+   "x": [
+    "High",
+    "Highest",
+    "Low",
+    "Medium"
+   ],
+   "series": [
+    {
+     "name": "Issues",
+     "y": [
+      "Major",
+      "Minor",
+      "Severity 1 - Critical",
+      "Severity 2 - Major",
+      "Severity 3 - Minor"
+     ],
+     "z": [
+      [
+       19,
+       8,
+       213,
+       29
+      ],
+      [
+       82,
+       12,
+       1811,
+       183
+      ],
+      [
+       520,
+       496,
+       580,
+       468
+      ],
+      [
+       1408,
+       445,
+       3587,
+       5184
+      ],
+      [
+       1588,
+       469,
+       33779,
+       4062
+      ]
+     ]
+    }
+   ],
+   "caption": "",
+   "xlabel": "Priorität",
+   "ylabel": "Symptom Severity"
+  }
+ ],
+ "tables": [
+  {
+   "id": "09_associations_best",
+   "title": "Stärkste Merkmale zum Erstellungszeitpunkt je Zielvariable",
+   "caption": "",
+   "columns": [
+    "ziel",
+    "merkmal",
+    "cramers_v",
+    "nmi",
+    "n"
+   ],
+   "rows": [
+    [
+     "Issue-Typ",
+     "Version angegeben",
+     0.616,
+     0.33,
+     60000
+    ],
+    [
+     "Komponente Jira (Top 20)",
+     "Version angegeben",
+     0.559,
+     0.065,
+     24088
+    ],
+    [
+     "Ohne Entwicklungsarbeit gelöst",
+     "Issue-Typ (Anfang)",
+     0.311,
+     0.076,
+     60000
+    ],
+    [
+     "Produktfamilie (Top 10)",
+     "environment gefüllt",
+     0.296,
+     0.02,
+     60000
+    ],
+    [
+     "Produktfamilie (Top 10)",
+     "Version angegeben",
+     0.279,
+     0.022,
+     60000
+    ],
+    [
+     "Produktfamilie (Top 10)",
+     "Reporter-Aktivität",
+     0.241,
+     0.04,
+     60000
+    ],
+    [
+     "Komponente Jira (Top 20)",
+     "environment gefüllt",
+     0.238,
+     0.01,
+     24088
+    ],
+    [
+     "Ohne Entwicklungsarbeit gelöst",
+     "Produktfamilie",
+     0.229,
+     0.039,
+     60000
+    ],
+    [
+     "Issue-Typ",
+     "Stacktrace/Exception",
+     0.211,
+     0.034,
+     60000
+    ],
+    [
+     "Issue-Typ",
+     "Code-Block",
+     0.211,
+     0.032,
+     60000
+    ],
+    [
+     "Bug: Symptom Severity",
+     "Version angegeben",
+     0.206,
+     0.028,
+     55174
+    ],
+    [
+     "Bug: Symptom Severity",
+     "Erstelljahr",
+     0.206,
+     0.09,
+     55174
+    ],
+    [
+     "Komponente Jira (Top 20)",
+     "Issue-Typ (Anfang)",
+     0.205,
+     0.09,
+     24088
+    ],
+    [
+     "Bug: Symptom Severity",
+     "Produktfamilie",
+     0.2,
+     0.068,
+     55174
+    ],
+    [
+     "Bug-Priorität",
+     "Erstelljahr",
+     0.198,
+     0.062,
+     60000
+    ],
+    [
+     "Ohne Entwicklungsarbeit gelöst",
+     "Länge Beschreibung (Quintil)",
+     0.19,
+     0.027,
+     60000
+    ],
+    [
+     "Bug-Priorität",
+     "Produktfamilie",
+     0.152,
+     0.035,
+     60000
+    ],
+    [
+     "Bug-Priorität",
+     "environment gefüllt",
+     0.13,
+     0.008,
+     60000
+    ]
+   ],
+   "n_total": 18
+  },
+  {
+   "id": "09_associations_leak",
+   "title": "Stärkste Leakage-Merkmale",
+   "caption": "Diese Merkmale dürfen in einem Modell für den Ticketeingang nicht verwendet werden.",
+   "columns": [
+    "ziel",
+    "merkmal",
+    "cramers_v",
+    "nmi"
+   ],
+   "rows": [
+    [
+     "Ohne Entwicklungsarbeit gelöst",
+     "Lösung",
+     1.0,
+     1.0
+    ],
+    [
+     "Komponente Jira (Top 20)",
+     "Assignee gesetzt",
+     0.542,
+     0.048
+    ],
+    [
+     "Ohne Entwicklungsarbeit gelöst",
+     "Fix-Version gesetzt",
+     0.524,
+     0.212
+    ],
+    [
+     "Issue-Typ",
+     "Lösung",
+     0.424,
+     0.187
+    ],
+    [
+     "Ohne Entwicklungsarbeit gelöst",
+     "Assignee gesetzt",
+     0.422,
+     0.133
+    ],
+    [
+     "Komponente Jira (Top 20)",
+     "Fix-Version gesetzt",
+     0.393,
+     0.036
+    ],
+    [
+     "Produktfamilie (Top 10)",
+     "Fix-Version gesetzt",
+     0.365,
+     0.028
+    ],
+    [
+     "Ohne Entwicklungsarbeit gelöst",
+     "Kommentare (Klasse)",
+     0.246,
+     0.045
+    ],
+    [
+     "Produktfamilie (Top 10)",
+     "Lösung",
+     0.201,
+     0.071
+    ],
+    [
+     "Issue-Typ",
+     "Assignee gesetzt",
+     0.195,
+     0.026
+    ]
+   ],
+   "n_total": 10
+  }
+ ],
+ "befunde": [
+  {
+   "text": "Stärkste Strukturmerkmale zum Erstellungszeitpunkt: Issue-Typ: Version angegeben (V = 0,62), Stacktrace/Exception (V = 0,21), Code-Block (V = 0,21); Bug-Priorität: Erstelljahr (V = 0,20), Produktfamilie (V = 0,15), environment gefüllt (V = 0,13); Produktfamilie (Top 10): environment gefüllt (V = 0,30), Version angegeben (V = 0,28), Reporter-Aktivität (V = 0,24); Komponente Jira (Top 20): Version angegeben (V = 0,56), environment gefüllt (V = 0,24), Issue-Typ (Anfang) (V = 0,20); Ohne Entwicklungsarbeit gelöst: Issue-Typ (Anfang) (V = 0,31), Produktfamilie (V = 0,23), Länge Beschreibung (Quintil) (V = 0,19); Bug: Symptom Severity: Version angegeben (V = 0,21), Erstelljahr (V = 0,21), Produktfamilie (V = 0,20).",
+   "klassen": [
+    "P5",
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "Leakage-Merkmale wie Lösung hängen stark mit der Zielvariable zusammen (V = 1,00 für Ohne Entwicklungsarbeit gelöst). Sie sind für die Aufwands- und Prozessanalyse nutzbar, nicht als Modelleingabe.",
+   "klassen": [
+    "P5",
+    "P1"
+   ],
+   "art": "Fakt"
+  },
+  {
+   "text": "„Version angegeben“ (affected version) ist ein starkes Merkmal, wird aber bei rund 11 % der Issues erst nachträglich gesetzt (Notebook 06). Für Modelle muss der Wert zum Erstellungszeitpunkt aus der Historie rekonstruiert werden. Das Erstelljahr als stärkstes Merkmal der Bug-Priorität zeigt Drift im Prioritätsschema, kein inhaltliches Signal.",
+   "klassen": [
+    "P5",
+    "P2"
+   ],
+   "art": "Bewertung"
+  },
+  {
+   "text": "Strukturmerkmale allein erklären die Zielvariablen nur teilweise. Der Ticket-Text ist die Haupt-Informationsquelle (siehe Notebook 04, Textsignal).",
+   "klassen": [
+    "P5"
+   ],
+   "art": "Bewertung"
+  }
+ ],
+ "extra": {}
+}

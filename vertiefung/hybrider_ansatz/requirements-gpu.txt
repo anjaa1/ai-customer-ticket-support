@@ -1,0 +1,8 @@
+# Install INTO the Python 3.12 GPU environment that already has AMD's ROCm PyTorch.
+# Afterwards check that torch was not replaced:  python -c "import torch; print(torch.__version__)"  -> must end in +rocm...
+sentence-transformers>=3.0
+pandas>=2.1
+pyarrow>=15
+scikit-learn>=1.4
+scipy>=1.11
+tqdm>=4.66
