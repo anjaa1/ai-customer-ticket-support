@@ -36,6 +36,8 @@ Die Fragen stammen aus dem Research Canvas des Teams. Die EDA hat sie in sieben 
 | [spike/](spike/) | Methodenvergleich: alle Verfahren einmal auf allen Aufgaben, Folgeversuche V1–V17 | abgeschlossen |
 | [vertiefung/](vertiefung/) | Vertiefungen, ein Ordner je Thema (Übersicht unten) | abgeschlossen |
 | [praesentation/](praesentation/) | Texte, Zahlentabelle, Business Case und Nachrechnungen zum Foliensatz. Arbeitsstände: Maßgeblich ist der Foliensatz, auch für die Quellen. | abgeschlossen |
+| [Quellen_Foliensatz/](Quellen_Foliensatz/) | Alle 11 Quellen des Foliensatzes mit Verzeichnis (Seiten, belegte Aussage, Folie) | abgeschlossen |
+| [Abgabe_Quellen/](Abgabe_Quellen/) | Beilage zur Abgabe: die Quellen, die nicht dauerhaft oder nicht öffentlich auffindbar sind | abgeschlossen |
 
 ## Herkunft der Dateien
 
